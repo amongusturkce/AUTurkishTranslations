@@ -7,7 +7,6 @@ Complete Turkish translation mod for Among Us (BepInEx 6 IL2CPP / Starlight).
 - Translated cosmetic item names and Cosmicube names
 - Custom-drawn SDF Turkish glyphs (`Ç`, `ç`, `Ğ`, `ğ`, `İ`, `ı`, `Ö`, `ö`, `Ş`, `ş`, `Ü`, `ü`) for all game fonts
 - Localized main menu logo, map signs, and minigame visuals
-- End-game reward labels (`Fasulyeler`, `Podları`, `MENÜYE DÖN`)
 - Optional config entry (`EnglishRoleNames`) to keep special role names in English
 
 ## Building
