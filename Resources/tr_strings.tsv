@@ -1,0 +1,2902 @@
+KEY ID	Korean
+LocalButton	Yerel
+OnlineButton	Çevrimiçi
+HowToPlayButton	Nasıl Oynanır?
+FreePlayButton	Alıştırma
+PublicHeader	Herkese Açık
+PrivateHeader	Özel
+HostHeader	Kurucu
+ExitButton	Çıkış
+BackButton	Geri
+AvailableGamesLabel	Mevcut Oyunlar
+CreateGameButton	Oyun Kur
+FindGameButton	Oyun Bul
+EnterCode	Kod Gir
+GhostIgnoreTasks	Öldün. Kaosun tadını çıkar.
+GhostDoTasks	Öldün. Kazanmak için görevlerini tamamla.
+TotalTasksCompleted	Tüm görevler tamamlandı
+GhostImpostor	Öldün. Sabotaj yapmaya devam edebilirsin.
+ImpostorTask	Sabotaj yap ve herkesi öldür.
+FakeTasks	Sahte Görevler:
+TaskComplete	Görev Tamamlandı!
+ExileTextSP	{0} bir Katildi.
+ExileTextSN	{0} bir Katil Değildi.
+ExileTextPP	{0} bir Katildi.
+ExileTextPN	{0} bir Katil Değildi.
+NoExileSkip	Kimse atılmadı (Pas geçildi)
+NoExileTie	Kimse atılmadı (Berabere)
+ExileTextNonConfirm	{0} atıldı.
+ImpostorsRemainS	{0} Katil kaldı.
+ImpostorsRemainP	{0} Katil kaldı.
+Hallway	Koridor
+Engines	Motorlar
+UpperEngine	Üst Motor
+Cafeteria	Kafeterya
+Weapons	Silahlar
+Reactor	Reaktör
+Security	Güvenlik
+MedBay	Revir
+LifeSupp	Oksijen
+Nav	Navigasyon
+LowerEngine	Alt Motor
+Electrical	Elektrik
+Admin	Yönetim
+Storage	Depo
+Shields	Kalkanlar
+Comms	İletişim
+Decontamination	Dezenfeksiyon
+Launchpad	Fırlatma Rampası
+LockerRoom	Soyunma Odası
+Laboratory	Laboratuvar
+Balcony	Balkon
+Office	Ofis
+Greenhouse	Sera
+DivertPowerTo	Gücü {0}'a Yönlendir
+DivertPower	Gücü Yönlendir
+AcceptDivertedPower	Yönlendirilen Gücü Kabul Et
+SubmitScan	Taramayı Gönder
+PrimeShields	Kalkanları Hazırla
+FuelEngines	Motorlara Yakıt Doldur
+ChartCourse	Rotayı Belirle
+StartReactor	Reaktörü Başlat
+SwipeCard	Kartı Okut
+ClearAsteroids	Asteroitleri Temizle
+DownloadData	Veriyi İndir
+UploadData	Veriyi Yükle
+InspectSample	Örneği İncele
+EmptyChute	Çöpü Boşalt
+EmptyGarbage	Çöpü Boşalt
+AlignEngineOutput	Motor Çıkışını Hizala
+FixWiring	Kabloları Onar
+FixWiringName	Kablolar
+DoorsName	Kapılar
+CalibrateDistributor	Distribütörü Kalibre Et
+UnlockManifolds	Manifoldları Aç
+ResetReactor	Reaktör Erimeden Önce:
+ResetReactorName	Reaktör Erimesi
+FixLights	Işıkları Onar
+FixLightsName	Işıklar
+CleanO2Filter	Oksijen Filtresini Temizle
+FixComms	İletişim Sabotajı
+RestoreOxy	Oksijen Bitmeden Önce:
+RestoreOxyName	Oksijen Tükendi
+StabilizeSteering	Direksiyonu Sabitle
+AssembleArtifact	Eseri Birleştir
+SortSamples	Örnekleri Sırala
+MeasureWeather	Havayı Ölç
+EnterIdCode	ID Kodunu Gir
+BuyBeverage	İçecek Satın Al
+ProcessData	Veriyi İşle
+NumImpostorsS	Aramızda <color=#FF1919FF>1 Katil</color> var.
+NumImpostorsP	Aramızda <color=#FF1919FF>{0} Katil</color> var.
+Crewmate	Mürettebat
+Impostor	Katil
+Victory	Zafer
+Defeat	Yenilgi
+CrewmatesDisconnected	Çoğu Mürettebat\nBağlantısı Kesildi
+ImpostorDisconnected	Katil Oyundan Ayrıldı
+PickAnomaly	Anomaliyi Seç
+WaterPlantsGetCan	Sulama Kabını Al!
+AuthOfficeOkay	Ofis ONAYLI
+AuthCommsOkay	İletişim ONAYLI
+AuthOfficeActive	Ofis AKTİF
+AuthCommsActive	İletişim AKTİF
+AuthOfficeNotActive	Ofis İNAKTİF
+AuthCommsNotActive	İletişim İNAKTİF
+SecLogEntry	{0}, {1} sensörünü geçti.
+SecLogEntryColorblind	{0} ({1}), {2} sensörünü geçti.
+LogNorth	Kuzey
+LogSouthEast	Güneydoğu
+LogSouthWest	Güneybatı
+EnterName	İsim Gir
+SwipeCardPleaseInsert	Lütfen kartı yerleştir.
+SwipeCardPleaseSwipe	Lütfen kartı okut.
+SwipeCardBadRead	Okunamadı. Tekrar dene.
+SwipeCardTooFast	Çok hızlı. Tekrar dene.
+SwipeCardTooSlow	Çok yavaş. Tekrar dene.
+SwipeCardAccepted	Kabul edildi. Teşekkürler.
+ReactorHoldToStop	Erimeyi durdurmak için basılı tut
+ReactorWaiting	Diğer Mürettebat bekleniyor
+ReactorNominal	Reaktör Normal
+MeetingWhoIsTitle	Aramızdaki Katil Kim?
+MeetingVotingBegins	Oylama Başlıyor: {0}sn
+MeetingVotingEnds	Oylama Bitiyor: {0}sn
+MeetingVotingResults	Oylama Sonuçları
+MeetingProceeds	Devam Ediyor: {0}sn
+MeetingHasVoted	{0} oy verdi. {1} kişi kaldı.
+HowToPlayText1	Among Us, takım çalışması ve ihanet oyunudur.
+HowToPlayText2	Çevrimiçi veya yerel WiFi üzerinden 4-15 kişiyle oynanabilir!
+HowToPlayText41	Zaten başka bir platformda Among Us hesabın varsa bu hesabı bağlayabilirsin! Alternatif olarak yepyeni bir hesap da oluşturabilirsin.
+HowToPlayText42	İlk olarak kiminle oynayacağını seç!\n\nÇevrimiçi olarak arkadaşlarınla oynamak istiyorsan, "özel" yap ve oda kodunu paylaş.\n\nDünyanın dört bir yanından insanlarla oynamak istiyorsan "genel" yap.
+HowToPlayText43	Daha fazla görev mi istiyorsun? Daha hızlı hareket etmek mi? Daha fazla Katil mi? Kurucu bu ayarları değiştirebilir. Değişiklikleri diğer oyunculara bildirmeyi unutma.
+HowToPlayText44	Birisi kaba davranıyor veya spam yapıyorsa, kurucu onu uyarabilir, atabilir veya odadan kalıcı olarak engelleyebilir.
+HowToPlayTextMap	Oyuncuların gemide yollarını bulmalarına yardımcı olacak kişisel bir haritası vardır.
+HowToPlayTextCrew1	Hedef: Grup Görev Çubuğunu Doldur veya Katili Bul.
+HowToPlayTextCrew2	Görev çubuğunu doldurmak için görevleri tamamla.
+HowToPlayTextCrew3	Katil Sabotajlarına Tepki Ver.
+HowToPlayTextCrew4	Bir Katil bulduğunda Acil Toplantı çağır.
+HowToPlayTextCrew5	Bir ceset bulduğunda bildir.
+HowToPlayTextCrew6	Şüpheli hareketleri izlemek için Yönetim haritasını ve Güvenlik kameralarını kontrol et.
+HowToPlayTextImp1	Hedef: Mürettebatı öldür.
+HowToPlayTextImp2	Mürettebatın arasına karış.
+HowToPlayTextImp3	Havalandırmaları kullanarak gizlice hareket et.
+HowToPlayTextImp4	Görev yapıyormuş gibi davran.
+HowToPlayTextImp5	Mürettebatı karıştırmak için sabotaj yap.
+HowToPlayTextImp6	Kurbanları tuzağa düşürmek için kapıları kapat.
+HowToPlayTextImp7	Bekleme süresi bittiğinde Mürettebatı öldür.
+HowToPlayText5	Mürettebat ile Katil arasında oyunu adil tutmak amacıyla yüz yüze oynarken konuşmaya izin verilmez.\n\nBir oyuncu Katil tarafından öldürülürse oyun bitene kadar konuşamaz.\n\nHayaletler yine de kendilerine verilen görevleri yaparak Mürettebatın olası zaferi için çalışmayı sürdürür.
+HowToPlayText6	Biri bir ceset bildirdiğinde veya acil toplantı çağırdığında, Mürettebat toplanıp Katil hakkında bildiklerini tartışır.\n\nOyuncular artık Katilin kim olduğunu düşündüklerini ve sahip oldukları bilgileri açıkça tartışabilirler. Yüz yüze oynarken Hayaletler Katilin kim olduğunu zaten bildikleri için konuşamaz.\n\nKatiller masum olduklarını kanıtlamaya veya başka bir mürettebat üyisini suçlamaya çalışır.
+HowToPlayText7	Tartışmadan sonra Katil olduğunu düşündüğün kişiye oy ver.\n\nÇoğunluk oyu alan kişi gemiden atılır; bu yüzden oyunu akıllıca kullan!\n\nYeterli bilgin yoksa ve Mürettebat olarak karar verdiysen, masum birini gemiden atmamak ve daha fazla bilgi toplamak için oyu atlamayı da seçebilirsin.
+HowToPlayText81	Serbest Oyun modunda pratik yapın!
+HowToPlayText82	Bir Mürettebat olarak görevleri öğrenin veya bir Katil olarak öldürme stratejileri geliştirin!
+SettingsGeneral	Genel
+SettingsControls	Kontroller
+SettingsSound	Ses
+SettingsGraphics	Grafikler
+SettingsData	Veri
+SettingsCensorChat	Sohbeti Sansürle
+SettingsMusic	Müzik
+SettingsSFX	SES EFEKTLERİ
+SettingsOn	Açık
+SettingsOff	Kapalı
+SettingsSendTelemetry	Telemetri Gönder
+SettingsControlMode	Kontrol Modu
+SettingsTouchMode	Dokunmatik
+SettingsKeyboardMode	Fare+Klavye
+SettingsFullscreen	Tam Ekran
+SettingsResolution	Çözünürlük
+SettingsApply	Uygula
+SettingsPersonalizeAds	Kişiselleştirilmiş Reklamlar
+SettingsLanguage	Dil
+SettingsJoystickSize	Boyut
+SettingsMouseMode	Sadece Fare
+SettingsStreamerMode	Yayıncı Modu
+MatchMapName	Harita
+MatchLanguage	Sohbet Dili
+MatchImpostors	Katil
+MatchMaxPlayers	Maksimum Oyuncu
+Cancel	İptal
+Confirm	Onayla
+PlayerColor	Renk
+PlayerHat	Şapka
+PlayerSkin	Kaplama
+PlayerPet	Evcil Hayvanlar
+GameSettings	Oyun
+GameRecommendedSettings	Önerilen Ayarlar
+GameCustomSettings	Özel Ayarlar
+GameMapName	Harita
+GameNumImpostors	Katil Sayısı
+GameNumMeetings	Acil Toplantı Sayısı
+GameDiscussTime	Tartışma Süresi
+GameVotingTime	Oylama Süresi
+GamePlayerSpeed	Oyuncu Hızı
+GameCrewLight	Mürettebat Görüşü
+GameImpostorLight	Katil Görüşü
+GameKillCooldown	Öldürme Bekleme Süresi
+GameKillDistance	Öldürme Mesafesi
+GameCommonTasks	Ortak Görevler
+GameLongTasks	Uzun Görevler
+GameShortTasks	Kısa Görevler
+GameEmergencyCooldown	Acil Toplantı Bekleme Süresi
+GameSecondsAbbrev	{0}sn
+GameConfirmImpostor	Atılanları Onayla
+GameVisualTasks	Görsel Görevler
+GameAnonymousVotes	Gizli Oylama
+GameTaskBarMode	Görev Çubuğu Güncellemeleri
+SettingNormalTaskMode	Her Zaman
+SettingMeetingTaskMode	Toplantı
+SettingInvisibleTaskMode	Hiçbir Zaman
+RoomCode	Kod
+RoomCodeInfo	Kopyalamak için tıkla
+LeaveGame	Oyundan Ayrıl
+ReturnToGame	Oyuna Dön
+LocalHelp	Bağlantı sorunu mu yaşıyorsun?\n\n● Herkesin aynı WiFi ağına bağlı olduğundan emin ol\n● Herkesin aynı sürüme sahip olduğundan emin ol (sağ altta)\n● WiFi sinyalinin güçlü olduğundan emin ol\n● Bazen başka birinin oyunu kurması işe yarar\n● Bazen uygulamayı yeniden başlatmak işe yarar...\n● Bazen telefonunu yeniden başlatmak işe yarar...\n● Hâlâ sorun mu var? Bize yazarak bildir: support@innersloth.com!
+OnlineHelp	Nasıl çalışır?\n\n● Bir oyun kurmak, lobi panelinde sana bir oyun kodu verir.\n● Özel bir oda oluşturmak için oyun kodunu arkadaşlarınla paylaş.\n● Ya da "Özel"e dokunarak odayı "Oyun Bul" için genel yap.\n● Kurucu, sohbet müsait olduğunda oyuncuları yasaklayabilir veya atabilir.\n● Hâlâ sorun mu var? Bize yazarak bildir: support@innersloth.com!
+EmergencyCount	{0} MÜRETTEBATIN\n\n\n\nACİL TOPLANTI HAKKIN KALDI
+EmergencyNotReady	MÜRETTEBAT BEKLEMELİ\n\n\n\nSONRAKİ ACİL TOPLANTIDAN ÖNCE
+EmergencyDuringCrisis	ACİL TOPLANTILAR\nKRİZ ANLARINDA ÇAĞRILAMAZ
+EmergencyRequested	ACİL TOPLANTI İSTENDİ\nKURUCU BEKLENİYOR
+AdPolicyTitle	Reklam Politikası
+AdPolicyText	Kişiselleştirilmiş reklamlar sunmak için verilerini kullanabilir miyiz? Eğer 'Evet' dersen, Google AdMob, Unity Ads vb. Reklam ortaklarımız kişiselleştirilmiş reklamlar sağlamak amacıyla cihaz ID'sini ve çerezleri kullanarak otomatik olarak veri toplayabilir. 'Hayır' dersen kişiselleştirilmemiş reklamlar görmeye devam edersin. Tüm reklamları kaldırmak için [httpstore]buradan[] Reklamsız Sürüm satın alabilirsin. Sen Kurucu olduğunda sen ve arkadaşların reklam görmez! Bizim ve reklam ortaklarımızın gizliliğini nasıl işlediğimiz hakkında detaylı bilgi için lütfen [https://www.innersloth.com/privacy-policy/]Gizlilik Politikamızı[] incele. Fikrini Ayarlar menüsündeki "Veri" sekmesinden istediğin zaman değiştirebilirsin.
+Accept	Kabul Et
+RemoveAds	Reklamları Kaldır
+PlainYes	Evet
+PlainNo	Hayır
+PrivacyPolicyTitle	Gizlilik Politikası
+PrivacyPolicyText	Innersloth, Among Us için kişisel verileri işler. Gizlilik uygulamalarımız hakkında daha fazla bilgi için lütfen <link="https://www.innersloth.com/privacy-policy/">Gizlilik Politikamızı</link> oku.\n\nAmong Us oynamadan önce lütfen <link="https://www.innersloth.com/terms-of-use-for-the-games/">Kullanım Koşullarımızı</link> oku.
+ManageDataButton	Veri Toplamayı Yönet
+UnderstandButton	Anladım
+WaterPlants	Bitkileri Sula
+WeatherEta	TAHMİNİ SÜRE: {0}sn
+WeatherComplete	Tamamlandı
+RunDiagnostics	Teşhis Çalıştır
+SettingShort	Kısa
+SettingMedium	Orta
+SettingLong	Uzun
+SamplesPress	Başlamak için Bas
+SamplesAdding	Reaktif Ekleniyor
+SamplesSelect	Anomaliyi Seç
+SamplesThanks	Teşekkürler!
+SamplesComplete	Test Tamamlandı
+AstDestroyed	Yok Edildi: {0}
+TaskTestTitle	Görev Test Edici 2000
+BeginDiagnostics	Teşhise Başla
+UserLeftGame	{0} oyundan ayrıldı.
+GameStarting	Oyun {0} saniye içinde başlıyor
+ChatRateLimit	Çok hızlı. {0} saniye bekle.
+Tasks	Görevler
+MedscanRequested	Tarama İstendi
+MedscanWaitingFor	{0} bekleniyor
+MedscanCompleted	Tarama Tamamlandı!
+MedscanCompleteIn	Tarama {0} saniye içinde tamamlanacak
+StatsTitle	İstatistikler
+StatsBodiesReported	Bildirilen Cesetler:
+StatsEmergenciesCalled	Çağrılan Acil Toplantılar:
+StatsTasksCompleted	Tamamlanan Görevler:
+StatsAllTasksCompleted	Tüm Görevler Tamamlandı:
+StatsSabotagesFixed	Onarılan Sabotajlar:
+StatsImpostorKills	Katil Öldürmeleri:
+StatsTimesMurdered	Öldürülme Sayısı:
+StatsTimesEjected	Atılma Sayısı:
+StatsCrewmateStreak	Mürettebat Serisi:
+StatsGamesImpostor	Katil Olunan Oyunlar:
+StatsGamesCrewmate	Mürettebat Olunan Oyunlar:
+StatsGamesStarted	Başlatılan Oyunlar:
+StatsGamesFinished	Bitirilen Oyunlar:
+StatsImpostorVoteWins	Katil Oylama Zaferleri:
+StatsImpostorKillsWins	Katil Öldürme Zaferleri:
+StatsImpostorSabotageWins	Katil Sabotaj Zaferleri:
+StatsCrewmateVoteWins	Mürettebat Oylama Zaferleri:
+StatsCrewmateTaskWins	Mürettebat Görev Zaferleri:
+MonitorOxygen	Oksijeni Gözlemle
+StoreArtifacts	Eserleri Depola
+FillCanisters	Kutuları Doldur
+InsertKeys	Anahtarları Yerleştir
+ResetSeismic	Sismik Sabitleyicileri Sıfırla
+SeismicHoldToStop	Sismik Aktiviteyi Sabitlemek için Basılı Tut
+SeismicNominal	Sismik Aktivite Normal
+ScanBoardingPass	Biniş Kartını Okut
+FixWeatherNode	Hava Durumu Düğümünü Onar
+OpenWaterways	Su Yollarını Aç
+ReplaceWaterJug	Su Sürahisini Değiştir
+RepairDrill	Matkabı Onar
+AlignTelescope	Teleskobu Hizala
+RecordTemperature	Sıcaklığı Kaydet
+RebootWifi	WiFi'yi Yeniden Başlat
+WifiRebootRequired	Yeniden Başlatma Gerekli
+WifiPleaseWait	Lütfen Bekle
+WifiPleaseReturnIn	Lütfen {0} saniye içinde dön.
+WifiPleasePowerOn	Lütfen Geri Aç.
+WifiRebootComplete	Yeniden Başlatma Tamamlandı
+Outside	Dışarı
+Dropship	İniş Gemisi
+Decontamination2	Üst Dezenfeksiyon
+Specimens	Örnekler
+BoilerRoom	Kazan Dairesi
+GameOverImpostorDead	Normalde Katil öldüğünde Mürettebat kazanır. Serbest oyunda, herkesi canlandırıyoruz.
+GameOverImpostorKills	Normalde Mürettebat artık kazanamayacağı için Katil kazanır. Serbest oyunda, herkesi canlandırıyoruz.
+GameOverTaskWin	Normalde Görev Çubuğu dolduğu için Mürettebat kazanır. Serbest oyunda, biraz daha görev ekliyoruz.
+GameOverSabotage	Normalde Katil kritik sabotaj ile kazanır. Burada ise sabotajı iptal ediyoruz.
+HowToPlayText2Switch	Nintendo Switch Online üyeliği veya yerel WiFi üzerinden çevrimiçi olarak 4-15 kişiyle oynayın!
+VentDirection	Havalandırma Yönü
+VentMove	Havalandırmada İlerle
+MenuNavigate	Gezin
+NsoError	Ağa bağlanılamıyor.
+ErrorServerOverload	Among Us sunucuları dolu.
+ErrorIntentionalLeaving	Bilinçli olarak çıktığın için başka bir oyuna katılmadan önce {0} dakika beklemelisin.
+ErrorFocusLost	Among Us başka bir yazılım tarafından kesintiye uğradığı için bağlantın koptu.
+ErrorBanned	{0} tarafından kalıcı olarak engellendin.
+ErrorKicked	{0} tarafından atıldın.
+ErrorBannedNoCode	Odadan kalıcı olarak engellendin.
+ErrorKickedNoCode	Odadan atıldın.
+ErrorHacking	Hile yaptığın için engellendin.
+ErrorFullGame	Katılmaya çalıştığın oyun dolu.
+ErrorStartedGame	Katılmaya çalıştığın oyun çoktan başlamış.
+ErrorNotFoundGame	Aradığın oyun bulunamadı.
+ErrorInactivity	Sunucu inaktif olduğun için oyununu kapattı.
+ErrorGenericOnlineDisconnect	Sunucuyla bağlantın kesildi.
+ErrorGenericLocalDisconnect	Kurucu ile bağlantın koptu.
+ErrorInvalidName	Sunucu ismini reddetti: {0}
+ErrorUnknown	Bilinmeyen bir hata yüzünden sunucuyla bağlantın kesildi.
+ErrorIncorrectVersion	Oyunun eski bir sürümünü kullanıyorsun.
+Cosmetic.visor_2027nye	Yeni Yıl 2027
+Cosmetic.hat_atla_aang	Aang'ın Dövmesi
+Cosmetic.skin_atla_aang	Aang'ın Cübbesi
+Cosmetic.hat_atla_katara	Katara'nın Örgüleri
+Cosmetic.skin_atla_katara	Katara'nın Tuniği
+Cosmetic.hat_atla_zuko	Zuko'nun Saçı
+Cosmetic.visor_atla_zuko	Zuko'nun Yara İzi
+Cosmetic.skin_atla_zuko	Zuko'nun Cübbesi
+Cosmetic.hat_atla_sokka	Sokka'nın Saçı
+Cosmetic.skin_atla_sokka	Sokka'nın Kıyafeti
+Cosmetic.hat_atla_toph	Toph'un Saçı
+Cosmetic.skin_atla_toph	Toph'un Kıyafeti
+Cosmetic.hat_atla_tagah	Tagah'ın Örgüsü
+Cosmetic.visor_atla_tagah	Tagah'ın Sakalı
+Cosmetic.skin_atla_tagah	Tagah'ın Kıyafeti
+Cosmetic.nameplate_atla_fire	Ateş Ulusu
+Cosmetic.nameplate_atla_air	Hava Ulusu
+Cosmetic.nameplate_atla_earth	Toprak Ulusu
+Cosmetic.nameplate_atla_water	Su Ulusu
+MatchInfoGuideRoleChance	{0} rol · %{1} ihtimal
+ServerNA	Kuzey Amerika
+ServerEU	Avrupa
+ServerAS	Asya
+ServerSA	Güney Amerika
+LangEnglish	Türkçe
+PlayerName	Oyuncu
+MyTablet	Tabletim
+Headquarters	Karargah
+DownloadTestEstTimeS	Tahmini süre: {0} sn
+DownloadTestEstTimeMS	Tahmini süre: {0} dk {1} sn
+DownloadTestEstTimeHMS	Tahmini süre: {0} sa {1} dk {2} sn
+DownloadTestEstTimeDHMS	Tahmini süre: {0} gün {1} sa {2} dk {3} sn
+DownloadComplete	Tamamlandı
+GrabCoffee	KENDİNE BİR KAHVE AL
+TakeBreak	BİRAZ ARA VER
+DontNeedWait	BURADA BEKLEMENE GEREK YOK
+DoSomethingElse	GİT VE BAŞKA BİR ŞEYLE UĞRAŞ
+NodeTB	Düğüm_TB
+NodeIRO	Düğüm_IRO
+NodeGI	Düğüm_GI
+NodePD	Düğüm_PD
+NodeCA	Düğüm_CA
+NodeMLG	Düğüm_MLG
+Vending	SATIŞ MAKİNESİ
+OtherLanguage	Diğer (Türkçe)
+ImposterAmtAny	Herhangi
+VitalsORGN	TURUNCU
+VitalsBLUE	MAVİ
+VitalsRED	KIRMIZI
+VitalsBRWN	KAHVERENGİ
+VitalsGRN	YEŞİL
+VitalsPINK	PEMBE
+VitalsWHTE	BEYAZ
+VitalsYLOW	SARI
+VitalsBLAK	SİYAH
+VitalsPURP	MOR
+VitalsCYAN	CAM GÖBEĞİ
+VitalsLIME	AÇIK YEŞİL
+ColorOrange	TURUNCU
+ColorBlue	MAVİ
+ColorRed	KIRMIZI
+ColorBrown	KAHVERENGİ
+ColorGreen	YEŞİL
+ColorPink	PEMBE
+ColorWhite	BEYAZ
+ColorYellow	SARI
+ColorBlack	SİYAH
+ColorPurple	MOR
+ColorCyan	CAM GÖBEĞİ
+ColorLime	AÇIK YEŞİL
+ColorMaroon	BORDO
+ColorRose	GÜL RENGİ
+ColorBanana	MUZ RENGİ
+ColorGray	GRİ
+ColorTan	TABA RENGİ
+ColorCoral	MERCAN
+MedC	RENK:
+MedHT	BOY:
+MedBT	KAN:
+MedWT	KİLO:
+MedETA	TAHMİNİ: {0}
+MedHello	MERHABA!
+LobbySizeWarning	Among Us 4 kişiyle de oynanabilir ancak 5 veya daha fazla kişiyle oynanması tavsiye edilir.
+Okay	Tamam
+OkayDontShow	Tamam, tekrar gösterme
+Nevermind	Boşver
+CamEast	Doğu
+CamCentral	Merkez
+CamNortheast	Kuzeydoğu
+CamSouth	Güney
+CamSouthwest	Güneybatı
+CamNorthwest	Kuzeybatı
+LoadingFailed	Yükleme Başarısız:
+PetFailFetchData	Evcil hayvan verisi alınamadı
+BadResult	KÖTÜ SONUÇ
+More	{0} DAHA
+Processing	İşleniyor
+ExitGame	Çık
+WaitingForHost	Kurucu Bekleniyor
+LeftGameError	bir hata yüzünden {0} oyundan ayrıldı.
+PlayerWasBannedBy	{0}, {1} tarafından kalıcı olarak engellendi.
+PlayerWasKickedBy	{0}, {1} tarafından atıldı.
+Dummy	Kukla
+Bad	KÖTÜ
+Status	Durum:
+Fine	İYİ
+OK	TAMAM
+SecondsAbbv	{0}sn
+PetTryOn	Biraz hava kat!
+DataPolicyWhat	Neler Toplanır?
+VaultRoom	Kasa
+Cockpit	Kokpit
+Armory	Cephanelik
+Kitchen	Mutfak
+ViewingDeck	Seyir Kulesi
+HallOfPortraits	Portreler Salonu
+Medical	Revir
+CargoBay	Kargo Bölmesi
+Ventilation	Havalandırma
+Showers	Duşlar
+Engine	Motorlar
+Brig	Hücre
+MeetingRoom	Toplantı Odası
+Records	Kayıtlar
+Lounge	Dinlenme Odası
+GapRoom	Ara Oda
+MainHall	Ana Salon
+PolishRuby	Yakutu Parlat
+ResetBreakers	Şalterleri Sıfırla
+Decontaminate	Dezenfekte Et
+MakeBurger	Burger Yap
+UnlockSafe	Kasayı Aç
+SortRecords	Kayıtları Sırala
+PutAwayPistols	Tabancaları Kaldır
+PutAwayRifles	Tüfekleri Kaldır
+FixShower	Duşu Onar
+CleanToilet	Tuvaleti Temizle
+DressMannequin	Mankeni Giydir
+PickUpTowels	Havluları Topla
+RewindTapes	Kasetleri Geri Sar
+StartFans	Fanları Çalıştır
+DevelopPhotos	Fotoğrafları Banyo Et
+GetBiggolSword	Büyük Kılıcı Al
+StopCharles	Çarpışmayı Önle
+RevealCode	Kodu Göster
+DirtyHeader	KİRLİ
+AuthLeftOkay	Sol Onaylı
+AuthRightOkay	Sağ Onaylı
+AuthLeftActive	Sol Aktif
+AuthRightActive	Sağ Aktif
+AuthLeftNotActive	Sol İNAKTİF
+AuthRightNotActive	Sağ İNAKTİF
+PSXBEngagementScreen	Başlamak için herhangi bir tuşa basın.
+DeleteButton	Sil
+QuickChat	Hızlı Sohbet
+QCBuilderHeader	Hızlı Sohbet Menüsü
+QCLocationLaptop	Dizüstü Bilgisayar
+QCSystemsStart	Başla
+QCSystemsKick	At
+QCCrewI	Ben
+QCCrewMe	Beni
+QCBuildingPlaceholder	Cümle kuruluyor...
+QCCrewDead	Ölü
+QCTagSelf	Kendim
+QCInputSelf	Kendi
+QCTagFavorites	Favoriler
+QCInputFavorite	Favori
+QCTagRoles	Roller
+QCInputRole	Rol
+QCTagTasks	Görevler
+QCInputTask	Görev
+QCTagSabotages	Sistemler
+QCInputSabotages	Sabotaj
+QCTagQuickRemarks	Kısa Yorumlar
+QCTagRemarks	Yorum
+QCInputRemark	Yorumlar
+QCTagAccuse	Suçlama!
+QCInputAccusation	Suçlama
+QCTagDefend	Savunma!
+QCInputDefense	Savunma
+QCTagQuestionSingular	Soru
+QCTagQuestion	Sorular?
+QCTagLobby	Lobi
+QCTagImpostor	Katil
+QCTagMeeting	Toplantı
+QCTagHiding	Saklanma
+QCTagFlashlight	El Feneri
+QCSelfVoted	Ben {0} için oy verdim
+QCSelfReportedBody	Cesedi ben bildirdim
+QCSelfCams	Ben kameralardaydım
+QCCrewCams	{0} kameralardaydı
+QCSelfWasProtected	Ben korundum
+QCCrewWasProtected	{0} korundu
+QCSelfWasntMe	Ben değildim
+QCWhoWasAt	{0} kısmında kim vardı?
+QCSelfDoingTask	Ben {0} yapıyordum
+QCWhoIsRole	{0} kim?
+QCSelfFixedSystem	{0} kısmını ben onardım
+QCCrewFixedSystem	{0}, {1} kısmını onardı
+QCSelfAccAtLocation	Ben {0}'in {1}'i {2} kısmında öldürdüğünü gördüm
+QCSelfDidTaskAtLocation	Ben {1} kısmında {0} yaptım
+QCCrewDidTaskAtLocation	{0}, {2} kısmında {1} yaptı
+QCSelfSawCrewVentAtLocation	Ben {0}'in {1} kısmında havalandırma kullandığını gördüm
+QCSelfDidntVent	Ben havalandırma kullanmadım
+QCFollowMe	Beni takip et
+QCItsNotMe	Ben değilim
+QCSelfDoneWithTasks	Görevlerimi bitirdim
+QCGhostsDoYourTasks	Hayaletler lütfen görevlerinizi yapın
+QCSelfNotTheImpostor	Ben Katil değilim
+QCHello	Merhaba
+QCThanks	Teşekkürler
+QCSorry	Özür dilerim
+QCGG	İyi oyundu
+QCBye	Görüşürüz
+QCWhereWasTheBody	Ceset neredeydi?
+QCSelfReady	Ben hazırım
+QCSelfWasRole	Ben {0} idim
+QCWhoWasRole	{0} kimdi?
+QCCoolOutfitCrew	{0}, kıyafetin çok havalı!
+QCCrewReportedBody	{0} cesedi bildirdi
+QCCrewNoOne	Hiç Kimse
+QCResYes	Evet
+QCResNo	Hayır
+QCResDontKnow	Bilmiyorum
+QCResDontKnowNeg	Belki
+QCResVote	Oy Ver
+QCResVoteNeg	Oyu atla
+QCResRip	huzur içinde yat
+QCResRipNeg	oha
+QCResLies	yalan söylüyor
+QCResLiesNeg	tamam
+QCQstWhere	nerede?
+QCQstWho	kim?
+QCQstWhoDidTask	kim {0} kısmını yaptı?
+QCQstBodyOrMeeting	Bu bir ceset mi yoksa acil toplantı mı?
+QCStaDoubleKill	Bu bir çifte cinayetti
+QCStaWasSelfReport	Bu bir kendi bildirmesiydi
+QCStaPleaseDoTasks	Lütfen görevlerinizi yapın
+QCStaBodyWasInA	Ceset {0} kısmındaydı
+QCLocation	Konum
+QCSystems	Sistemler
+QCCrew	Mürettebat
+QCAccusation	Suçlamalar
+QCResponse	Cevaplar
+QCQuestion	Sorular
+QCStatements	İfadeler
+QCSelfWasUsingBinoculars	Dürbün kullanıyordum
+QCSelfSawThroughBinoculars	Dürbünden gördüm
+QCInTheSporeCloud	Spor Bulutunun İçindeydi
+QCHiddenBySporeCloud	Spor Bulutu tarafından gizlenmişti
+CQCrewKilledDeadInSporeCloud	{0}, {1}'i Spor Bulutunda öldürdü
+QCSelfUsingZipline	Teleferik kullanıyordum
+QCSelfSawWhileUsingZipline	Teleferik kullanırken gördüm
+QCCrewWasUsingZipline	{0} teleferik kullanıyordu
+QCDuringMushroomMixup	Mantar Karışımı Sırasında
+ChatType	Sohbet Türü
+QuickChatOnly	Sadece Hızlı Sohbet
+FreeChatOnly	Sadece Serbest Sohbet
+FreeOrQuickChat	Serbest Sohbet
+DateOfBirth	Doğum Tarihi
+DateOfBirthEnter	Lütfen doğum tarihinizi girin.
+Month	Ay
+Day	Gün
+Year	Yıl
+January	Ocak
+February	Şubat
+March	Mart
+April	Nisan
+May	Mayıs
+June	Haziran
+July	Temmuz
+August	Ağustos
+September	Eylül
+October	Ekim
+November	Kasım
+December	Aralık
+Submit	Gönder
+QCAccAKilledB_QCCrewMe_ANY	Ben {1}'i öldürdüm
+QCAccAKilledB_QCCrewMe_QCCrewNoOne	Ben kimseyi öldürmedim
+QCAccAKilledB_ANY_QCCrewMe	{0} beni öldürdü
+QCAccAKilledB	{0}, {1}'i öldürdü
+QCAccAKilledB_ANY_QCCrewNoOne	{0} kimseyi öldürmedi
+QCAccAKilledB_QCCrewNoOne_QCCrewMe	Kimse beni öldürmedi
+QCAccAKilledB_QCCrewNoOne_ANY	Kimse {1}'i öldürmedi
+QCAccAKilledB_QCCrewNoOne_QCCrewNoOne	Kimse kimseyi öldürmedi
+QCAccAKilledBNeg_QCCrewMe_ANY	Ben {0}'i öldürmedim
+QCAccAKilledBNeg_QCCrewMe_QCCrewNoOne	Ben kimseyi öldürmedim
+QCAccAKilledBNeg_QCCrewMe_QCCrewMe	Ben kendimi öldürmedim
+QCAccAKilledBNeg_ANY_QCCrewMe	{0} beni öldürmedi
+QCAccAKilledBNeg	{0}, {1}'i öldürmedi
+QCAccAKilledBNeg_ANY_QCCrewNoOne	{0} kimseyi öldürmedi
+QCAccAKilledBNeg_QCCrewNoOne_QCCrewMe	Kimse beni öldürmedi
+QCAccAKilledBNeg_QCCrewNoOne_ANY	Kimse {1}'i öldürmedi
+QCAccAKilledBNeg_QCCrewNoOne_QCCrewNoOne	Kimse kimseyi öldürmedi
+QCAccAIsSuspicious_QCCrewMe	Ben şüpheliyim
+QCAccAIsSuspicious	{0} şüpheli
+QCAccAIsSuspicious_QCCrewNoOne	Kimse şüpheli değil
+QCAccAIsSuspiciousNeg_QCCrewMe	Ben temizim
+QCAccAIsSuspiciousNeg	{0} temiz
+QCAccAIsSuspiciousNeg_QCCrewNoOne	Herkes şüpheli
+QCAccASawBVent_QCCrewMe_ANY	Ben {0}'in havalandırma kullandığını gördüm
+QCAccASawBVent_QCCrewMe_QCCrewNoOne	Ben kimsenin havalandırma kullandığını görmedim
+QCAccASawBVent_QCCrewMe_QCCrewMe	Ben kendimin havalandırma kullandığını gördüm
+QCAccASawBVent_ANY_QCCrewMe	{0} benim havalandırma kullandığımı gördü
+QCAccASawBVent	{0}, {1}'in havalandırma kullandığını gördü
+QCAccASawBVent_ANY_QCCrewNoOne	{0} kimsenin havalandırma kullandığını görmedi
+QCAccASawBVent_QCCrewNoOne_QCCrewMe	Kimse benim havalandırma kullandığımı görmedi
+QCAccASawBVent_QCCrewNoOne_ANY	Kimse {1}'in havalandırma kullandığını görmedi
+QCAccASawBVent_QCCrewNoOne_QCCrewNoOne	Kimse kimsenin havalandırma kullandığını görmedi
+QCAccASawBVentNeg_QCCrewMe_ANY	Ben {0}'in havalandırma kullandığını görmedim
+QCAccASawBVentNeg_QCCrewMe_QCCrewNoOne	Ben kimsenin havalandırma kullandığını görmedim
+QCAccASawBVentNeg_QCCrewMe_QCCrewMe	Ben kendimin havalandırma kullandığını görmedim
+QCAccASawBVentNeg_ANY_QCCrewMe	{0} benim havalandırma kullandığımı görmedi
+QCAccASawBVentNeg	{0}, {1}'in havalandırma kullandığını görmedi
+QCAccASawBVentNeg_ANY_QCCrewNoOne	{0} kimsenin havalandırma kullandığını görmedi
+QCAccASawBVentNeg_QCCrewNoOne_QCCrewMe	Kimse benim havalandırma kullandığımı görmedi
+QCAccASawBVentNeg_QCCrewNoOne_ANY	Kimse {1}'in havalandırma kullandığını görmedi
+QCAccASawBVentNeg_QCCrewNoOne_QCCrewNoOne	Kimse havalandırma kullanımını görmedi
+QCAccAWasChasingB_QCCrewMe_ANY	Ben {0}'i kovalıyordum
+QCAccAWasChasingB_QCCrewMe_QCCrewNoOne	Ben kimseyi kovalamıyordum
+QCAccAWasChasingB_QCCrewMe_QCCrewMe	Ben kendimi kovalıyordum
+QCAccAWasChasingB_ANY_QCCrewMe	{0} beni kovalıyordu
+QCAccAWasChasingB	{0}, {1}'i kovalıyordu
+QCAccAWasChasingB_ANY_QCCrewNoOne	{0} kimseyi kovalamıyordu
+QCAccAWasChasingB_QCCrewNoOne_QCCrewMe	Kimse beni kovalamıyordu
+QCAccAWasChasingB_QCCrewNoOne_ANY	Kimse {1}'i kovalamıyordu
+QCAccAWasChasingB_QCCrewNoOne_QCCrewNoOne	Kimse kimseyi kovalamıyordu
+QCAccAWasChasingBNeg_QCCrewMe_ANY	Ben {0}'i kovalamıyordum
+QCAccAWasChasingBNeg_QCCrewMe_QCCrewNoOne	Ben kimseyi kovalamıyordum
+QCAccAWasChasingBNeg_QCCrewMe_QCCrewMe	Ben kendimi kovalamıyordum
+QCAccAWasChasingBNeg_ANY_QCCrewMe	{0} beni kovalamıyordu
+QCAccAWasChasingBNeg	{0}, {1}'i kovalamıyordu
+QCAccAWasChasingBNeg_ANY_QCCrewNoOne	{0} kimseyi kovalamıyordu
+QCAccAWasChasingBNeg_QCCrewNoOne_QCCrewMe	Kimse beni kovalamıyordu
+QCAccAWasChasingBNeg_QCCrewNoOne_ANY	Kimse {1}'i kovalamıyordu
+QCAccAWasChasingBNeg_QCCrewNoOne_QCCrewNoOne	Kimse kimseyi kovalamıyordu
+QCAccAIsLying_QCCrewMe	Yalan söylüyorum
+QCAccAIsLying	{0} yalan söylüyor
+QCAccAIsLying_QCCrewNoOne	Kimse yalan söylemiyor
+QCAccAIsLyingNeg_QCCrewMe	Ben doğruyu söylüyorum
+QCAccAIsLyingNeg	{0} doğruyu söylüyor
+QCAccAIsLyingNeg_QCCrewNoOne	Kimse doğruyu söylemiyor
+QCAccVoteA_QCCrewMe	bana oy verin
+QCAccVoteA	{0}'a oy verin
+QCAccVoteA_QCCrewNoOne	kimseye oy vermeyin
+QCAccVoteANeg_QCCrewMe	bana oy vermeyin
+QCAccVoteANeg	{0}'a oy vermeyin
+QCAccVoteANeg_QCCrewNoOne	kimseye oy vermeyin
+QCAccADidntReport_QCCrewMe	Ben cesedi bildirmedim
+QCAccADidntReport	{0} cesedi bildirmedi
+QCAccADidntReport_QCCrewNoOne	Kimse cesedi bildirmedi
+QCResAWas_QCCrewMe	Bendim
+QCResAWas	{0} idi
+QCResAWas_QCCrewNoOne	Kimse değildi
+QCResAWasNeg_QCCrewMe	Ben değildim
+QCResAWasNeg	{0} değildi
+QCResAWasNeg_QCCrewNoOne	Kimse değildi
+QCResADid_QCCrewMe	Ben yaptım
+QCResADid	{0} yaptı
+QCResADid_QCCrewNoOne	Kimse yapmadı
+QCResADidNeg_QCCrewMe	Ben yapmadım
+QCResADidNeg	{0} yapmadı
+QCResADidNeg_QCCrewNoOne	Kimse yapmadı
+QCResAWasAtB_QCCrewMe_ANY	Ben {0} kısmındaydım
+QCResAWasAtB	{0}, {1} kısmındaydı
+QCResAWasAtB_QCCrewNoOne_ANY	Kimse {0} kısmında değildi
+QCResAWasAtBNeg_QCCrewMe_ANY	Ben {0} kısmında değildim
+QCResAWasAtBNeg	{0}, {1} kısmında değildi
+QCResAWasAtBNeg_QCCrewNoOne_ANY	Kimse {1} kısmında değildi
+QCQstWhoWasWith_QCCrewMe	benimle kim vardı?
+QCQstWhoWasWith	{0} ile kim vardı?
+QCQstWhoWasWith_QCCrewNoOne	kim yalnızdı?
+QCQstWhatWasADoing_QCCrewMe	ben ne yapıyordum?
+QCQstWhatWasADoing	{0} ne yapıyordu?
+QCQstWhatWasADoing_QCCrewNoOne	kimse ne yapıyordu?
+QCQstWhereWasA_QCCrewMe	ben neredeydim?
+QCQstWhereWasA	{0} neredeydi?
+QCQstWhereWasA_QCCrewNoOne	kimse neredeydi?
+QCStaASawB_QCCrewMe_ANY	Ben {0}'i gördüm
+QCStaASawB_QCCrewMe_QCCrewNoOne	Ben kimseyi görmedim
+QCStaASawB_QCCrewMe_QCCrewMe	Ben kendimi gördüm
+QCStaASawB_ANY_QCCrewMe	{0} beni gördü
+QCStaASawB	{0}, {1}'i gördü
+QCStaASawB_ANY_QCCrewNoOne	{0} kimseyi görmedi
+QCStaASawB_QCCrewNoOne_QCCrewMe	Kimse beni görmedi
+QCStaASawB_QCCrewNoOne_ANY	Kimse {0}'i görmedi
+QCStaASawB_QCCrewNoOne_QCCrewNoOne	Gören hiç kimse yok
+QCStaAWasWithB_QCCrewMe_ANY	Ben {0} ile birlikteydim
+QCStaAWasWithB_QCCrewMe_QCCrewNoOne	Ben yalnızdım
+QCStaAWasWithB_QCCrewMe_QCCrewMe	Ben kendimle birlikteydim
+QCStaAWasWithB_ANY_QCCrewMe	{0} benimle birlikteydi
+QCStaAWasWithB	{0}, {1} ile birlikteydi
+QCStaAWasWithB_ANY_QCCrewNoOne	{0} yalnızdı
+QCStaAWasWithB_QCCrewNoOne_QCCrewMe	Kimse benimle birlikte değildi
+QCStaAWasWithB_QCCrewNoOne_ANY	Kimse {1} ile birlikte değildi
+QCStaAWasWithB_QCCrewNoOne_QCCrewNoOne	Kimse kimseyle birlikte değildi
+QCStaADidB_QCCrewMe_ANY	Ben {0} kısmını yaptım
+QCStaADidB	{0}, {1} kısmını yaptı
+QCStaADidB_QCCrewNoOne_ANY	Kimse {1} kısmını yapmadı
+QCStaASelfReported_QCCrewMe	Ben kendi öldürdüğümü bildirdim
+QCStaASelfReported	{0} kendi öldürdüğünü bildirdi
+QCStaASelfReported_QCCrewNoOne	Kimse kendi öldürdüğünü bildirmedi
+QCStaACalledMeeting_QCCrewMe	Toplantı çağrısını ben yaptım
+QCStaACalledMeeting	Toplantı çağrısını {0} yaptı
+QCStaACalledMeeting_QCCrewNoOne	Toplantı çağrısını kimse yapmadı
+QCMore	DAHA FAZLA
+QCQstWhy	neden?
+QCCrewSomeone	Birisi
+QCResUrWelcome	rica ederim
+QCResNp	sorun değil
+QCResYikes	eyvah
+QCResRipCrew	huzur içinde yat {0}
+QCResYeetCrew	oha {0}
+QCSelfWasOnVitals	Ben Yaşamsal Belirtilerdeydim
+QCSawDeadCrewOnVitals	Yaşamsal Belirtilerde {0}'in öldüğünü gördüm
+QCSelfSawTwoCrew	İki tane {0} gördüm
+QCCrewShapeshifted	{0} şekil değiştirdi
+QCSelfSawCrewDoVisualTask	{0}'in görsel görev yaptığını gördüm
+QCSelfWasOnDoorlogs	Ben Kapı Kayıtlarındaydım
+QCSelfWasOnAdmin	Ben Yönetim kısmındaydım
+QCSelfAmVotingCrew	Ben {0} için oy veriyorum
+QCCrewWasPretendingTasks	{0} görev yapıyormuş gibi davranıyordu
+QCCrewWasPretendingSabotage	{0}, {1} onarıyormuş gibi davranıyordu
+QCLobbyMoreImpostors	Katil Sayısını Artıralım mı?
+QCLobbyLessImpostors	Katil Sayısını Azaltalım mı?
+QCLobbyConfirmEjects	Atılanları Onaylayalım mı?
+QCLobbyMoreEmergencyMeetings	Acil Toplantı Sayısını Artıralım mı?
+QCLobbyLessEmergencyMeetings	Acil Toplantı Sayısını Azaltalım mı?
+QCLobbyAnonymousVotes	Gizli Oylama Olsun mu?
+QCLobbyMoreEmergencyCooldownTime	Acil Toplantı Bekleme Süresini Artıralım mı?
+QCLobbyLessEmergencyCooldownTime	Acil Toplantı Bekleme Süresini Azaltalım mı?
+QCLobbyMoreDiscussionTime	Tartışma Süresini Artıralım mı?
+QCLobbyLessDiscussionTime	Tartışma Süresini Azaltalım mı?
+QCLobbyMoreVotingTime	Oylama Süresini Artıralım mı?
+QCLobbyLessVotingTime	Oylama Süresini Azaltalım mı?
+QCLobbyFasterPlayerSpeed	Oyuncu Hızını Artıralım mı?
+QCLobbySlowerPlayerSpeed	Oyuncu Hızını Azaltalım mı?
+QCLobbyTaskBarUpdates	Görev Çubuğu Güncellemeleri Nasıl Olsun?
+QCLobbyVisualTasks	Görsel Görevler Olsun mu?
+QCLobbyMoreCrewmateVision	Mürettebat Görüşünü Artıralım mı?
+QCLobbyLessCrewmateVision	Mürettebat Görüşünü Azaltalım mı?
+QCLobbyMoreImpostorVision	Katilin Görüşünü Artıralım mı?
+QCLobbyLessImpostorVision	Katilin Görüşünü Azaltalım mı?
+QCLobbyMoreKillCooldownTime	Öldürme Bekleme Süresini Artıralım mı?
+QCLobbyLessKillCooldownTime	Öldürme Bekleme Süresini Azaltalım mı?
+QCLobbyLongerKillDistance	Öldürme Mesafesini Artıralım mı?
+QCLobbyShorderKillDistance	Öldürme Mesafesini Azaltalım mı?
+QCLobbyMoreCommonTasks	Ortak Görev Sayısını Artıralım mı?
+QCLobbyLessCommonTasks	Ortak Görev Sayısını Azaltalım mı?
+QCLobbyMoreLongTasks	Uzun Görev Sayısını Artıralım mı?
+QCLobbyLessLongTasks	Uzun Görev Sayısını Azaltalım mı?
+QCLobbyMoreShortTasks	Kısa Görev Sayısını Artıralım mı?
+QCLobbyLessShortTasks	Kısa Görev Sayısını Azaltalım mı?
+QCLobbyRoleScientists	Bilim İnsanı Olsun mu?
+QCLobbyRoleGuardianAngels	Koruyucu Melek Olsun mu?
+QCLobbyRoleEngineers	Mühendis Olsun mu?
+QCLobbyRoleShapeshifters	Şekil Değiştirici Olsun mu?
+QCLobbyRoleNone	Roller olmasın
+QCResLess	Daha Az
+QCResMore	Daha Fazla
+QCResNone	Hiçbiri
+QCLobbyHNSMoreHideTime	Saklanma Süresini Artıralım mı?
+QCLobbyHNSLessHideTime	Saklanma Süresini Azaltalım mı?
+QCLobbyHNSMoreFinalHideTime	Son Saklanma Süresini Artıralım mı?
+QCLobbyHNSLessFinalHideTime	Son Saklanma Süresini Azaltalım mı?
+QCLobbyHNSFlashlightMode	El Feneri Modu Kullanılsın mı?
+QCLobbyHNSMoreCrewmateFlashlightSize	Mürettebat El Feneri Boyutunu Artıralım mı?
+QCLobbyHNSLessCrewmateFlashlightSize	Mürettebat El Feneri Boyutunu Azaltalım mı?
+QCLobbyHNSMoreImpostorFlashlightSize	Katil El Feneri Boyutunu Artıralım mı?
+QCLobbyHNSLessImpostorFlashlightSize	Katil El Feneri Boyutunu Azaltalım mı?
+QCLobbyHNSShowNames	İsimler Gösterilsin mi?
+QCLobbyHNSMoreVents	Havalandırma Sayısını Artıralım mı?
+QCLobbyHNSLessVents	Havalandırma Sayısını Azaltalım mı?
+QCLobbyHNSMoreTimeInVent	Havalandırmada Kalma Süresini Artıralım mı?
+QCLobbyHNSLessTimeInVent	Havalandırmada Kalma Süresini Azaltalım mı?
+QCLobbyHNSMoreFinalHideImpostorSpeed	Son Saklanmada Katil Hızını Artıralım mı?
+QCLobbyHNSLessFinalHideImpostorSpeed	Son Saklanmada Katil Hızını Azaltalım mı?
+QCLobbyHNSFinalHideSeekMap	Son Saklanmada Arayıcı Haritası Kullanılsın mı?
+QCLobbyHNSFinalHidePings	Son Saklanma Pingleri Kullanılsın mı?
+QCLobbyHNSMorePingInterval	Ping Aralığını Artıralım mı?
+QCLobbyHNSLessPingInterval	Ping Aralığını Azaltalım mı?
+QCResAgree	Katılıyorum
+QCResDisagree	Katılmıyorum
+QCResNice	İyi
+QCResUhOh	Eyvah
+QCResOops	Ups
+SecurityLogsSystem	Güvenlik Kayıtları
+SecurityCamsSystem	Güvenlik Kameraları
+AdminMapSystem	Yönetim Haritası
+VitalsSystem	Yaşamsal Belirtiler Monitörü
+EngagementScreenSignIn	Giriş yapılıyor...
+EngagementScreen	Başlamak için herhangi bir tuşa basın.
+SaveGameOutOfSpaceMessage	Kaydetmeden devam edilsin mi?
+SaveGameOutOfSpaceConfirm	Devam Et
+SaveGameOutOfSpaceCancel	Yeniden Dene
+Success	Başarılı!
+Failed	Başarısız!
+ErrorCreate	Hesap oluşturulurken bir hata oluştu. Lütfen daha sonra tekrar deneyin.
+SuccessCreate	Hesap oluşturuldu!
+Close	Kapat
+ErrorLogIn	Among Us hesabına giriş yapılamadı.
+SuccessLogIn	Hesaba giriş yapıldı!
+AccountInfo	HESAP BİLGİLERİ
+Account	HESAP
+UserName	KULLANICI ADI
+Height	Boy
+Weight	Kilo
+SignIn	Giriş Yap
+CreateAccount	Hesap Oluştur
+RequestPermission	İzin İste
+RandomizeName	Rastgele İsim
+AccountLinking	Hesap Bağlama
+ChangeName	İsim Değiştir
+LogOut	Çıkış Yap
+GuardianWait	Serbest sohbeti kullanmak ve kullanıcı adını değiştirmek için Velinin onayını beklemelisin.
+EmailEdit	E-postayı Düzenle
+EmailResend	E-postayı Tekrar Gönder
+GuestContinue	Misafir Olarak Devam Et
+GuardianEmailSent	Veli E-postası Gönderildi
+GuardianCheckEmail	Oyunun tüm özelliklerinin kilidini açmak için Velinin e-postasını kontrol etmeli.
+EditName	İsmi Düzenle
+Name	İsim
+CreateAccountQuestion	Hesap Oluşturulsun mu?
+DoYouWantCreate	Bir hesap oluşturmak ister misin?
+PermissionRequired	İzin Gerekli
+NeedPermissionText	Devam etmek için (e-posta yoluyla) veliden izin istemelisin. Veli onay verirse serbest sohbeti kullanabilir ve kullanıcı adını değiştirebilirsin. Bir yetişkinden yardım iste!
+GuardianEmailTitle	Veli E-postası
+Send	Gönder
+Undo	Geri Al
+Clear	Temizle
+NewEmail	Yeni E-posta
+ConfirmEmail	E-postayı Onayla
+EditEmail	E-postayı Düzenle
+Loading	Yükleniyor
+Welcome	HOŞ GELDİN
+GuardianEmail	[veli e-postası]
+BanButton	Kalıcı Engelle
+KickButton	At
+ReportButton	Bildir
+ReportConfirmation	Bu kullanıcıyı bildirdin.
+ReportBadName	Uygunsuz İsim
+ReportBadChat	Uygunsuz Sohbet
+ReportHacking	Hack/Hile
+ReportHarassment	Taciz/Zorbalık
+ReportWhy	Bu kullanıcıyı neden bildiriyorsun?\n\nNot: Türkçe bildirimler dikkate alınmayabilir.
+DLLNotFoundAccountError	Çevrimiçi hizmetlere bağlanırken bir hata oluştu. Bu sorun çözülene kadar yalnızca yerel veya serbest oyun modunda oynayabilirsin. Lütfen daha sonra tekrar dene.
+ContinueOffline	Çevrimdışı Oyna
+WantToLogIn	Şu anda bir hesaba giriş yapmadın.
+GoOffline	Çevrimdışı Ol
+PlayAsGuest	Misafir Olarak Oyna
+LogInTitle	Hesaba Giriş Yap
+LogInInfoText	Among Us hesabına giriş yaparak veya yeni bir hesap oluşturarak aşağıdaki özellikleri kullanabilirsin:\n\n- İlerlemeni seçili cihazlarda kaydetme\n- Serbest Sohbet'e erişme\n- Kozmetikleri bağlama\n- Ve daha fazlası!\n\nBazı özellikler hesap türüne bağlı olarak ebeveyn veya veli onayı gerektirebilir.
+LogInInfoTextSwitch	Tam bir hesaba kaydolursan istediğin zaman o hesaba tekrar giriş yapabilirsin. Hesabın yoksa otomatik olarak bir tane oluşturulacaktır.
+ControllerDisconnectedMessage	Oyun Kumandası Bağlantısı Koptu
+FollowUs	Bizi takip et!
+QuickChatInstructionsStart	Oyun içi sohbet ayarları yalnızca Hızlı Sohbet olarak ayarlanmıştır.
+QuickChatInstructionsChild	Tam sohbeti kullanabilmek için ebeveyninden veya veliden izin istemelisin.
+QuickChatInstructionsGuest	Bu ayarı değiştirmek için giriş yapmalısın.
+QuickChatInstructionsFull	Sadece Hızlı Sohbet kullanan oyuncularla oynayacaksın ve oyun sırasında yalnızca Hızlı Sohbeti kullanabileceksin.
+SwitchEShopBrowseAll	Tümünü Nintendo eShop'ta Görüntüle
+Download	İndir
+Upload	Yükle
+pk05_davehat	Dave'in şapkası
+pk05_Svenhat	Sven'in şapkası
+pk05_Burthat	Burt'un şapkası
+pk05_Ellryhat	Ellry'nin Mohawkı
+pk05_monocles	Çift Monokl
+pk05_cheesetoppat	Peynir silindir şapka
+pk05_Macbethhat	Bay Macbeth'in silindir şapkası
+pk05_HenryToppat	Henry'nin silindir şapkası
+pk05_EllieToppat	Ellie'nin silindir şapkası
+pk05_GeoffreyToppat	Geoffrey'nin silindir şapkası
+InsufficientStorageError	İçerik paketini indirmek için yeterli alan yok. Cihazında yer açtıktan sonra tekrar dene.
+NetworkError	Bir ağ hatası oluştu. Bağlantı ayarlarını kontrol ettikten sonra tekrar dene.
+OtherDownloadError	Oluşan hata: {0}
+DownloadingLabel	{0} İndiriliyor
+DownloadSizeLabel	İndirme Boyutu: {0}MB
+TimeRemaining	Kalan süre: {0}
+DeadLabel	ÖLÜ
+InviteFriends	Arkadaşlarını Davet Et
+NutriLabel	BESİN
+RADLabel	RADYASYON
+WaterLabel	SU
+DoorlogLabel	KAPI KAYITLARI
+VitalsLabel	HAYATİ BULGULAR
+OptionsLabel	KOZMETİKLER
+ProceedLabel	DEVAM ET
+StartLabel	BAŞLA
+UseLabel	KULLAN
+PlayAgain	TEKRAR OYNA
+QuitLabel	OYUNDAN ÇIK
+ReportLabel	BİLDİR
+SabotageLabel	SABOTAJ
+VentLabel	HAVALANDIRMA
+KillLabel	ÖLDÜR
+DiscussLabel	TARTISMA ZAMANI!
+SkippedVoting	OYLAMA ATLANDI
+SkipVoteLabel	OYU ATLA
+EmergencyMeeting	ACİL TOPLANTI
+BodyReported	CESET BİLDİRİLDİ
+SkinLabel	KAPLAMALAR
+HatLabel	ŞAPKALAR
+PetStoreHeader	Evcil Hayvanlar
+PetLabel	EVCİL HAYVANLAR
+AnnouncementLabel	DUYURU
+UploadingLabel	YÜKLENİYOR
+ConnectionLabel	Bağlantı:
+NoneLabel	YOK
+PoorLabel	ZAYIF
+GoodLabel	İYİ
+LogLabel	KAYIT
+ReadingLabel	OKUNUYOR
+WeatherDataDownload	HAVA DURUMU VERİSİ İNDİR
+MiraBundle	MIRA HQ Paketi
+MiraSkinBundle	MIRA HQ Kaplama Paketi
+PolusBundle	Polus Paketi
+PolusSkinBundle	Polus Harita Kaplama Paketi
+AirshipBundle	Airship Paketi
+PetAlien1	Beyinsülügü Evcil Hayvan Paketi
+PetCrewmate	Mini Mürettebat Paketi
+PetAnimal	Hamster Evcil Hayvan Paketi
+PetAlien2	Yatakyengeci Evcil Hayvan Paketi
+PetStickmin	Stickmin Evcil Hayvan Paketi
+PrisonerSkin	Mahkum
+Cyborg_RHM	Yeniden Doğmuş Sağ Kol
+CCC_Officer	KAOS ÖNLEME MERKEZİ MÜDÜRÜ
+BeginLabel	BAŞLA
+QuietLabel	ŞŞŞŞT!
+VentCleaning	Havalandırmayı Temizle
+CleanUp	Temizle
+ProgressLabel	İlerleme:
+TermsOfUseTitle	Kullanım Koşulları
+PPAndToUTitle	Gizlilik Politikası ve Kullanım Koşulları
+ErrorNotAuthenticated	Among Us sunucuları kimliğini doğrulayamadı.\r\n\nÇevrimiçi oynamak için Among Us hesabın olmalı.
+ComePlayDiscord	Discord'da Among Us Benimle Oyna!
+ShowAccountSupportID5	Hesap Destek ID'sini Göster
+ShowAccountSupportID4	Göstermek için 4 kez daha bas
+ShowAccountSupportID3	Bu ID'yi Kimseyle Paylaşma (3)
+ShowAccountSupportID2	Yayın sırasında gösterme (2)
+ShowAccountSupportID1	Şimdi Bu ID'yi Göster (1)
+SupportIDLabel	Destek ID: {0}
+YouAreNotOnline	Çevrimiçi değilsin.
+NoDeadBodiesFound	Ceset Bulunamadı
+SupportEmail	Destek talepleriniz için lütfen support@innersloth.com ile iletişime geçin.
+PerfectLabel	MÜKEMMEL
+PSNErrorSessionFailed	Mevcut oyun oturumunda bir hata oluştu
+PSNErrorSessionJoinFailed	Oyun oturumuna katılamadı
+PSNErrorSessionGetInfoFailed	Oyun oturumu bilgisi alınamadı
+PSNErrorPSNConnectionLost	PlayStation® hizmetleriyle bağlantı koptu
+PSNErrorUserSignedOut	Kullanıcı çıkış yaptı
+CrossPlayTitle	Çapraz Platform
+CrossPlayAllPlatforms	Tüm Platformlar
+CrossPlaySamePlatform	Aynı Platform
+CrossPlayEnabledWarning	Çapraz Platform Etkin: Artık diğer platformlardaki oyuncularla karşılaşabilirsin.
+TimeOutText	Giriş yapmak normalden uzun sürüyor. Çevrimdışı modda oynamak ister misin?
+RetryText	Biraz daha bekle
+Continue	Devam Et
+GameComplete	Oyun Bitti
+LevelShorthand	Seviye {0}
+MaxLevel	Maksimum Seviye
+Cosmetic.hat_AbominalHat	Canavar Kafası
+Cosmetic.hat_Antenna_Black	Anten - Siyah
+Cosmetic.hat_Astronaut-Blue	Uzay Yürüyüşü - Mavi
+Cosmetic.hat_Astronaut-Cyan	Uzay Yürüyüşü - Açık Mavi
+Cosmetic.hat_Astronaut-Orange	Uzay Yürüyüşü - Turuncu
+Cosmetic.hat_Bandana_Blue	Hımmm - Mavi
+Cosmetic.hat_Bandana_Green	Hımmm - Yeşil
+Cosmetic.hat_Bandana_Pink	Hımmm - Pembe
+Cosmetic.hat_Bandana_Red	Hımmm - Kırmızı
+Cosmetic.hat_Bandana_White	Hımmm - Beyaz
+Cosmetic.hat_Bandana_Yellow	Hımmm - Sarı
+Cosmetic.hat_baseball_Black	Beyzbolcu - Siyah
+Cosmetic.hat_baseball_Green	Beyzbolcu - Yeşil
+Cosmetic.hat_baseball_Lightblue	Beyzbolcu - Açık Mavi
+Cosmetic.hat_baseball_LightGreen	Beyzbolcu - Açık Yeşil
+Cosmetic.hat_baseball_Lilac	Beyzbolcu - Lila
+Cosmetic.hat_baseball_Orange	Beyzbolcu - Turuncu
+Cosmetic.hat_baseball_Pink	Beyzbolcu - Pembe
+Cosmetic.hat_baseball_Purple	Beyzbolcu - Mor
+Cosmetic.hat_baseball_Red	Beyzbolcu - Kırmızı
+Cosmetic.hat_baseball_White	Beyzbolcu - Beyaz
+Cosmetic.hat_baseball_Yellow	Beyzbolcu - Sarı
+Cosmetic.hat_Basketball	Smaç
+Cosmetic.hat_Beanie_Black	Bere - Siyah
+Cosmetic.hat_Beanie_Blue	Bere - Mavi
+Cosmetic.hat_Beanie_Green	Bere - Yeşil
+Cosmetic.hat_Beanie_Lightblue	Bere - Açık Mavi
+Cosmetic.hat_Beanie_LightGreen	Bere - Açık Yeşil
+Cosmetic.hat_Beanie_LightPurple	Bere - Açık Pembe
+Cosmetic.hat_Beanie_Pink	Bere - Pembe
+Cosmetic.hat_Beanie_Purple	Bere - Mor
+Cosmetic.hat_Beanie_White	Bere - Beyaz
+Cosmetic.hat_Beanie_Yellow	Bere - Sarı
+Cosmetic.hat_Chocolate	Çikolata Parçası
+Cosmetic.hat_CuppaJoe	Gözetmen Joe
+Cosmetic.hat_Deitied	Sunak
+Cosmetic.hat_Doc_black	Doktor musun? - Siyah
+Cosmetic.hat_Doc_Orange	Doktor musun? - Turuncu
+Cosmetic.hat_Doc_Purple	Doktor musun? - Mor
+Cosmetic.hat_Doc_Red	Doktor musun? - Kırmızı
+Cosmetic.hat_Doc_White	Doktor musun? - Beyaz
+Cosmetic.hat_Dodgeball	Dışarı!
+Cosmetic.hat_Dorag_Black	Korsan - Kömür
+Cosmetic.hat_Dorag_Desert	Korsan - Çöl
+Cosmetic.hat_Dorag_Jungle	Korsan - Orman
+Cosmetic.hat_Dorag_Purple	Korsan - Mor
+Cosmetic.hat_Dorag_Sky	Korsan - Gökyüzü
+Cosmetic.hat_Dorag_Snow	Korsan - Kar
+Cosmetic.hat_Dorag_Yellow	Korsan - Mandalina
+Cosmetic.hat_DrillMetal	Matkap
+Cosmetic.hat_DrillStone	Matkap - Taş
+Cosmetic.hat_DrillWood	Matkap - Ahşap
+Cosmetic.hat_EarmuffGreen	Kulaklık - Yeşil
+Cosmetic.hat_EarmuffsPink	Kulaklık - Pembe
+Cosmetic.hat_EarmuffsYellow	Kulaklık - Sarı
+Cosmetic.hat_EarnmuffBlue	Kulaklık - Mavi
+Cosmetic.hat_Goggles_Black	Kafa Gözlüğü - Siyah
+Cosmetic.hat_Goggles_Chrome	Kafa Gözlüğü - Krom
+Cosmetic.hat_GovtDesert	Askeri Polis - Çöl
+Cosmetic.hat_GovtHeadset	Harika Kulaklık
+Cosmetic.hat_Hardhat_black	BARET - Siyah
+Cosmetic.hat_Hardhat_Blue	BARET - Mavi
+Cosmetic.hat_Hardhat_Green	BARET - Yeşil
+Cosmetic.hat_Hardhat_Orange	BARET - Turuncu
+Cosmetic.hat_Hardhat_Pink	BARET - Pembe
+Cosmetic.hat_Hardhat_Purple	BARET - Mor
+Cosmetic.hat_Hardhat_Red	BARET - Kırmızı
+Cosmetic.hat_Hardhat_White	BARET - Beyaz
+Cosmetic.hat_HardtopHat	Vinç Operatörü
+Cosmetic.hat_headslug_Purple	Kafa Sülüğü - Mor
+Cosmetic.hat_headslug_Red	Kafa Sülüğü - Kırmızı
+Cosmetic.hat_headslug_White	Kafa Sülüğü - Beyaz
+Cosmetic.hat_headslug_Yellow	Kafa Sülüğü - Sarı
+Cosmetic.hat_Heart	Kalp ♥ Seni
+Cosmetic.hat_Helmet	Şövalye Kaskı
+Cosmetic.hat_Herohood_Black	Orman Savaşçısı - Siyah
+Cosmetic.hat_Herohood_Blue	Orman Savaşçısı - Mavi
+Cosmetic.hat_Herohood_Pink	Orman Savaşçısı - Pembe
+Cosmetic.hat_Herohood_Purple	Orman Savaşçısı - Mor
+Cosmetic.hat_Herohood_Red	Orman Savaşçısı - Kırmızı
+Cosmetic.hat_Herohood_White	Orman Savaşçısı - Beyaz
+Cosmetic.hat_Herohood_Yellow	Orman Savaşçısı - Sarı
+Cosmetic.hat_Janitor	Perili Otel
+Cosmetic.hat_MilitaryWinter	Askeri Polis - Kış
+Cosmetic.hat_MinerBlack	Madenci Şapkası - Siyah
+Cosmetic.hat_MinerYellow	Madenci Şapkası - Sarı
+Cosmetic.hat_mira_bush	Elimde tutarım
+Cosmetic.hat_mira_case	Önemli Belgeler
+Cosmetic.hat_mira_cloud	Başı Bulutlarda
+Cosmetic.hat_mira_flower	Egzotik Çiçek
+Cosmetic.hat_mira_flower_red	Kokulu Çiçek
+Cosmetic.hat_mira_gem	Eşsiz Örnek
+Cosmetic.hat_mira_headset_blue	Harika Kulaklık - Mavi
+Cosmetic.hat_mira_headset_pink	Harika Kulaklık - Pembe
+Cosmetic.hat_mira_headset_yellow	Harika Kulaklık - Sarı
+Cosmetic.hat_mira_leaf	Sarma Sık
+Cosmetic.hat_mira_milk	Şeftali İçeceği
+Cosmetic.hat_mira_sign_blue	Islak Zemin - Mavi
+Cosmetic.hat_NewYears2018	Yeni Yıl 2019
+Cosmetic.hat_NoHat	Yok
+Cosmetic.hat_Paperhat_Black	Kağıt Şapka - Siyah
+Cosmetic.hat_Paperhat_Blue	Kağıt Şapka - Mavi
+Cosmetic.hat_Paperhat_Cyan	Kağıt Şapka - Köpük
+Cosmetic.hat_Paperhat_Lightblue	Kağıt Şapka - Gökyüzü
+Cosmetic.hat_Paperhat_Pink	Kağıt Şapka - Pembe
+Cosmetic.hat_Paperhat_Yellow	Kağıt Şapka - Sarı
+Cosmetic.hat_astronaut	Uzay Yürüyüşü
+Cosmetic.hat_pk01_BaseballCap	Beyzbolcu
+Cosmetic.hat_brainslug	Kafa Sülüğü
+Cosmetic.hat_bushhat	Orman D
+Cosmetic.hat_captain	Kaptan
+Cosmetic.hat_doubletophat	Toppat Şefi
+Cosmetic.hat_flowerpot	Saksı Şapka
+Cosmetic.hat_goggles	Kafa Gözlüğü
+Cosmetic.hat_hardhat	Baret
+Cosmetic.hat_military	Askeri Polis
+Cosmetic.hat_paperhat	Kağıt Şapka
+Cosmetic.hat_partyhat	Parti Şapkası
+Cosmetic.hat_police	Polis
+Cosmetic.hat_stethescope	Doktor musun?
+Cosmetic.hat_tophat	Toppat Er
+Cosmetic.hat_towelwizard	Banyo Büyücüsü
+Cosmetic.hat_russian	Wall Uşankası
+Cosmetic.hat_viking	Viking
+Cosmetic.hat_wallcap	Duvar Şapkası
+Cosmetic.hat_whitetophat	Toppat Beyaz Versiyon
+Cosmetic.hat_pk02_Crown	Taç
+Cosmetic.hat_pk02_Eyebrows	Stickmin Kaşları
+Cosmetic.hat_pk02_HaloHat	Masum
+Cosmetic.hat_pk02_HeroCap	Orman Savaşçısı
+Cosmetic.hat_pk02_PipCap	Küçük Jim
+Cosmetic.hat_pk02_PlungerHat	Pompa
+Cosmetic.hat_pk02_ScubaHat	Sinorkel
+Cosmetic.hat_pk02_StickminHat	Stickmin Sürücüsü
+Cosmetic.hat_pk02_StrawHat	Serengeti
+Cosmetic.hat_pk02_TenGallonHat	Kovboy
+Cosmetic.hat_pk02_ThirdEyeHat	Üçüncü Göz
+Cosmetic.hat_pk02_ToiletPaperHat	Son Rulo
+Cosmetic.hat_pk02_Toppat	Yeni Şef
+Cosmetic.hat_pk03_Fedora	Tatlı Fedora
+Cosmetic.hat_pk03_Goggles	Önce Güvenlik
+Cosmetic.hat_pk03_Headphones	Harika Kulaklık
+Cosmetic.hat_pk03_Security1	Artırılmış Güvenlik
+Cosmetic.hat_pk03_StrapHat	Bahçıvan
+Cosmetic.hat_pk03_Traffic	Trafik Sıkışıklığı
+Cosmetic.hat_traffic_purple	Trafik Sıkışıklığı - Mor
+Cosmetic.hat_pk04_Antenna	Anten
+Cosmetic.hat_pk04_Archae	Sibirya James
+Cosmetic.hat_pk04_Balloon	Hepimiz Havada Süzülürüz
+Cosmetic.hat_pk04_Banana	Muz Kabuğu
+Cosmetic.hat_pk04_Bandana	Hımmm
+Cosmetic.hat_pk04_Beanie	Bere
+Cosmetic.hat_pk04_Bear	Ayıcık
+Cosmetic.hat_pk04_BirdNest	Bir Yuvada İki Yumurta
+Cosmetic.hat_pk04_CCC	Kaos Önleme
+Cosmetic.hat_pk04_Chef	Benim Adım Şef
+Cosmetic.hat_pk04_DoRag	Korsan
+Cosmetic.hat_pk04_Fez	Fes
+Cosmetic.hat_pk04_GeneralHat	Generalin Sözü
+Cosmetic.hat_pk04_JungleHat	Siper Al
+Cosmetic.hat_pk04_MinerCap	Madenci Şapkası
+Cosmetic.hat_pk04_MiniCrewmate	Mini Mürettebat
+Cosmetic.hat_pk04_Pompadour	Pompadour
+Cosmetic.hat_pk04_RamHorns	Koç Boynuzu
+Cosmetic.hat_pk04_Slippery	Islak Zemin
+Cosmetic.hat_pk04_Snowman	Kar Dostu
+Cosmetic.hat_pk04_Vagabond	Gizemli Serseri
+Cosmetic.hat_pk04_WinterHat	Soğuk Hava Şapkası
+Cosmetic.hat_pk05_Burthat	Ben Burt
+Cosmetic.hat_pk05_Cheese	Peynir Kokusu
+Cosmetic.hat_pk05_cheesetoppat	Muwenster
+Cosmetic.hat_pk05_Cherry	Kiraz Süsü
+Cosmetic.hat_pk05_davehat	Müze Güvenliği
+Cosmetic.hat_pk05_Egg	Yumurtellent
+Cosmetic.hat_pk05_Ellie	Kızıl Saçlı Haydut
+Cosmetic.hat_pk05_EllieToppat	Ellie Katıldı
+Cosmetic.hat_pk05_Ellryhat	Punk Füzyon
+Cosmetic.hat_pk05_Fedora	Noir Akşam
+Cosmetic.hat_pk05_Flamingo	Flamingo Simidi
+Cosmetic.hat_pk05_FlowerPin	Papatya
+Cosmetic.hat_pk05_GeoffreyToppat	Büyük Kafa
+Cosmetic.hat_pk05_Helmet	Şövalye Kaskı
+Cosmetic.hat_pk05_HenryToppat	Henry Katıldı
+Cosmetic.hat_pk05_Macbethhat	Bay Macbeth
+Cosmetic.hat_pk05_Plant	Büyüyen Filiz
+Cosmetic.hat_pk05_Wizardhat	Gerçek Büyücü
+Cosmetic.hat_pk06_Candycanes	Baston Şeker
+Cosmetic.hat_pk06_ElfHat	Oyuncakçı Arkadaş
+Cosmetic.hat_pk06_Lights	Işıklandır
+Cosmetic.hats_newyears2018	Yeni Yıl 2019
+Cosmetic.hat_pk06_Present	Hediye Paketi
+Cosmetic.hat_pk06_Reindeer	Geyik Boynuzu
+Cosmetic.hat_pk06_Santa	Hediye Veren Arkadaş
+Cosmetic.hat_pk06_Snowman	Donmuş
+Cosmetic.hat_pk06_tree	Herdemyeşil
+Cosmetic.hat_pkHW01_BatWings	Yarasa
+Cosmetic.hat_pkHW01_CatEyes	Kedi Gözü
+Cosmetic.hat_pkHW01_Horns	İblis Boynuzu
+Cosmetic.hat_pkHW01_Machete	Pala
+Cosmetic.hat_pkHW01_Mohawk	Mohawk
+Cosmetic.hat_pkHW01_Pirate	Korsan
+Cosmetic.hat_pkHW01_Pumpkin	Kabak
+Cosmetic.hat_pkHW01_ScaryBag	Canavar Maskesi
+Cosmetic.hat_pkHW01_Witch	Cadı
+Cosmetic.hat_pkHW01_Wolf	Kurtadam
+Cosmetic.hat_Plunger_Blue	Pompa - Mavi
+Cosmetic.hat_Plunger_Yellow	Pompa - Siyah
+Cosmetic.hat_Ponytail	Sarışın
+Cosmetic.hat_Pot	Kazı Kaskı
+Cosmetic.hat_Prototype	Prototip Kask
+Cosmetic.hat_Ramhorn_Black	Koç Boynuzu - Siyah
+Cosmetic.hat_Ramhorn_Red	Koç Boynuzu - Kırmızı
+Cosmetic.hat_Ramhorn_White	Koç Boynuzu - Beyaz
+Cosmetic.hat_Records	Kayıt Tutucu
+Cosmetic.hat_RockIce	Rockçı - Buz Şapkası
+Cosmetic.hat_RockLava	Rockçı - Lav Püskürmesi
+Cosmetic.hat_Rubberglove	Horoz İbiği Eldiven
+Cosmetic.hat_SnowbeanieGreen	Kışın Gelişi - Yeşil
+Cosmetic.hat_SnowbeanieOrange	Kışın Gelişi - Turuncu
+Cosmetic.hat_SnowBeaniePurple	Kışın Gelişi - Mor
+Cosmetic.hat_SnowbeanieRed	Kışın Gelişi
+Cosmetic.hat_Soccer	Kafa Vuruşu
+Cosmetic.hat_TenGallon_Black	Kovboy - Siyah
+Cosmetic.hat_TenGallon_White	Kovboy - Beyaz
+Cosmetic.hat_ThomasC	Thomas Şapkası
+Cosmetic.hat_ToppatHair	Havalı Katie
+Cosmetic.hat_Traffic_Blue	Trafik Sıkışıklığı - Mavi
+Cosmetic.hat_Traffic_Red	Trafik Sıkışıklığı - Kırmızı
+Cosmetic.hat_Traffic_Yellow	Trafik Sıkışıklığı - Sarı
+Cosmetic.hat_Unicorn	Tek Boynuzlu At
+Cosmetic.hat_Visor	Vizör Şapka
+Cosmetic.hat_Voleyball	Smaç
+Cosmetic.hat_WilfordIV	Lord Wilford IV
+Cosmetic.hat_Winston	Yozlaşmış Memur
+Cosmetic.hat_WinterGreen	Soğuk Hava Şapkası - Yeşil
+Cosmetic.hat_WinterHelmet	Siper Al - Kış
+Cosmetic.hat_WinterRed	Soğuk Hava Şapkası - Kırmızı
+Cosmetic.hat_WinterYellow	Soğuk Hava Şapkası - Sarı
+Cosmetic.hat_Zipper	Mürettebat Kıyafetleri
+Cosmetic.nameplate_airship_CCC	Kaos Önleme Merkezi
+Cosmetic.nameplate_airship_Diamond	Elmas!
+Cosmetic.nameplate_airship_Emerald	Zümrüt!
+Cosmetic.nameplate_airship_Gems	Gökyüzü Kasası
+Cosmetic.nameplate_airship_government	En İyi İsimlik
+Cosmetic.nameplate_Airship_Hull	Airship Gövdesi
+Cosmetic.nameplate_airship_Ruby	Yakut!
+Cosmetic.nameplate_airship_Sky	Bulutların Ötesinde
+Cosmetic.nameplate_airship_Toppat	Toppat Airship
+Cosmetic.nameplate_is_dig	Çin'e Kazı
+Cosmetic.nameplate_is_game	SPOR
+Cosmetic.nameplate_is_ghost	Hayalet Kulesi
+Cosmetic.nameplate_is_green	İlahın Çimleri
+Cosmetic.nameplate_is_sand	Tanrının lütfu
+Cosmetic.nameplate_is_trees	Ağaçlar
+Cosmetic.nameplate_is_yard	Kazı Alanı
+Cosmetic.nameplate_Mira_Cafeteria	Günün Menüsü: Pizza Suyu
+Cosmetic.nameplate_Mira_Glass	Aşağıdaki Gökyüzü
+Cosmetic.nameplate_Mira_Tiles	Bir silaha ihtiyacım var
+Cosmetic.nameplate_Mira_Vines	Bu Sarmaşıklar Kimin?
+Cosmetic.nameplate_Mira_Wood	Şu Ahşaba Bak
+Cosmetic.nameplate_NoPlate	Yok
+Cosmetic.nameplate_Polus_Colors	Polus Paleti
+Cosmetic.nameplate_Polus_DVD	Stan
+Cosmetic.nameplate_Polus_Ground	Mor Gezegen
+Cosmetic.nameplate_Polus_Lava	Lav
+Cosmetic.nameplate_Polus_Planet	Polus Gezegeni
+Cosmetic.nameplate_Polus_Snow	Karlı Zemin
+Cosmetic.nameplate_Polus_SpecimenBlue	Örnek - Mavi
+Cosmetic.nameplate_Polus_SpecimenGreen	Örnek - Yeşil
+Cosmetic.nameplate_Polus_SpecimenPurple	Örnek - Mor
+Cosmetic.nameplate_Polus-Skyline	Polus Ufku
+Cosmetic.nameplate_Polus-Snowmates	Polus'un Kardan Dostları
+Cosmetic.pet_Alien	Kafa Sülüğü
+Cosmetic.pet_Bedcrab	Yatak Yengeci
+Cosmetic.pet_Bush	Çalı Arkadaş
+Cosmetic.pet_Charles	Charles'ın Helikopteri
+Cosmetic.pet_Charles_Red	Toppat Helikopteri
+Cosmetic.pet_Crewmate	Mini Mürettebat
+Cosmetic.pet_Cube	Tanrılaşmış Arkadaş
+Cosmetic.pet_Doggy	Köpek
+Cosmetic.pet_EmptyPet	Yok
+Cosmetic.pet_test	Hata
+Cosmetic.pet_Lava	Lav Arkadaşı
+Cosmetic.pet_Snow	Kartopu
+Cosmetic.pet_Squig	Kalamar
+Cosmetic.skin_Abominalskin	Kardan Arkadaş
+Cosmetic.skin_Archae	Kazı Ekibi
+Cosmetic.skin_Astro	Astronot
+Cosmetic.skin_Astro_blue	Astronot - Mavi
+Cosmetic.skin_Astro_cyan	Astronot - Açık Mavi
+Cosmetic.skin_Astro_orange	Astronot - Turuncu
+Cosmetic.skin_Bling	Şatafat
+Cosmetic.skin_Bushskin	Sızmak
+Cosmetic.skin_BusinessFem-Aquaskin	Etek - Su Rengi
+Cosmetic.skin_BusinessFemskin	Etek
+Cosmetic.skin_BusinessFem-Tanskin	Etek - Taba Rengi
+Cosmetic.skin_Capt	Uçuş Lisansı
+Cosmetic.skin_CCC	Kaos Önleme Mürettebatı
+Cosmetic.skin_D2Cskin	Kazıcı
+Cosmetic.skin_Hazmat	Tehlikeli Madde
+Cosmetic.skin_Hazmat-Blackskin	Tehlikeli Madde - Siyah
+Cosmetic.skin_Hazmat-Blueskin	Tehlikeli Madde - Mavi
+Cosmetic.skin_Hazmat-Greenskin	Tehlikeli Madde - Yeşil
+Cosmetic.skin_Hazmat-Pinkskin	Tehlikeli Madde - Pembe
+Cosmetic.skin_Hazmat-Redskin	Tehlikeli Madde - Kırmızı
+Cosmetic.skin_Hazmat-Whiteskin	Tehlikeli Madde - Beyaz
+Cosmetic.skin_JacketGreenskin	Ceketini Al - Yeşil
+Cosmetic.skin_JacketPurpleskin	Ceketini Al - Mor
+Cosmetic.skin_JacketYellowskin	Ceketini Al - Sarı
+Cosmetic.skin_Janitorskin	Temizlik Görevi
+Cosmetic.skin_Mech	Bunu Onarırım
+Cosmetic.skin_MechanicRed	Airship Mühendisi
+Cosmetic.skin_Military	Subay Üniforması
+Cosmetic.skin_MilitaryDesert	Subay - Çöl
+Cosmetic.skin_MilitarySnowskin	Subay - Kar
+Cosmetic.skin_Miner	Madenci
+Cosmetic.skin_MinerBlackskin	Madenci - Siyah
+Cosmetic.skin_None	Yok
+Cosmetic.skin_Police	Polis Üniforması
+Cosmetic.skin_prisoner	Mahkum 2112
+Cosmetic.skin_PrisonerBlue	Mahkum 2112 - Mavi
+Cosmetic.skin_PrisonerTanskin	Mahkum 2112 - Taba Rengi
+Cosmetic.skin_rhm	Yenilenmiş Sağ Kol
+Cosmetic.skin_RockIceskin	Buz Adam
+Cosmetic.skin_RockLavaskin	Lav Adam
+Cosmetic.skin_Science	Bilimsel Teori
+Cosmetic.skin_Scientist-Blueskin	Doktor
+Cosmetic.skin_Scientist-Darkskin	Karanlık Bilim İnsanı
+Cosmetic.skin_Security	Güvenliği Sağlayalım
+Cosmetic.skin_Skin_SuitRedskin	Toppat Üniforması
+Cosmetic.skin_SportsBlueskin	Spor Takımı Mavi
+Cosmetic.skin_SportsRedskin	Spor Takımı Kırmızı
+Cosmetic.skin_SuitB	Şık Giyinmiş
+Cosmetic.skin_SuitW	Çok Havalı
+Cosmetic.skin_SweaterBlueskin	Kazak - Mavi
+Cosmetic.skin_SweaterPinkskin	Kazak - Pembe
+Cosmetic.skin_Sweaterskin	Kazak
+Cosmetic.skin_SweaterYellowskin	Kazak - Sarı
+Cosmetic.skin_Tarmac	Buraya İn
+Cosmetic.skin_ToppatSuitFem	Toppat Eteği
+Cosmetic.skin_ToppatVest	Güzel Yelek
+Cosmetic.skin_Wall	Wall Gardiyanı
+Cosmetic.skin_Winter	Ceketini Al
+Cosmetic.visor_BillyG	Bay Fare
+Cosmetic.visor_Blush	Ahaha
+Cosmetic.visor_Bomba	Bombastik
+Cosmetic.visor_Carrot	Mutluluk
+Cosmetic.visor_Crack	Among Us Çatlağı 2021
+Cosmetic.visor_D2CGoggles	Köstebek
+Cosmetic.visor_Dirty	Bunu Sil
+Cosmetic.visor_Dotdot	nokta nokta nokta
+Cosmetic.visor_EmptyVisor	Yok
+Cosmetic.visor_EyepatchL	Göz Bandı
+Cosmetic.visor_EyepatchR	Göz Bandı
+Cosmetic.visor_Galeforce	Galeforce Sakalı
+Cosmetic.visor_is_beard	Sakal
+Cosmetic.visor_JanitorStache	Hayalet Bıyık
+Cosmetic.visor_Lava	Erimiş Kask
+Cosmetic.visor_LolliBlue	Lolipop - Mavi
+Cosmetic.visor_LolliBrown	Lolipop - Kahverengi
+Cosmetic.visor_LolliOrange	Lolipop - Turuncu
+Cosmetic.visor_LolliRed	Lolipop
+Cosmetic.visor_mira_card_blue	Giriş Kartı - Mavi
+Cosmetic.visor_mira_card_red	Giriş Kartı - Kırmızı
+Cosmetic.visor_mira_glasses	Gözlük
+Cosmetic.visor_mira_mask_black	Zehir Koruyucu - Siyah
+Cosmetic.visor_mira_mask_blue	Zehir Koruyucu - Mavi
+Cosmetic.visor_mira_mask_green	Zehir Koruyucu - Yeşil
+Cosmetic.visor_mira_mask_purple	Zehir Koruyucu - Mor
+Cosmetic.visor_mira_mask_red	Zehir Koruyucu - Kırmızı
+Cosmetic.visor_mira_mask_white	Zehir Koruyucu - Beyaz
+Cosmetic.visor_Mouth	Solucan
+Cosmetic.visor_PiercingL	Delinmiş
+Cosmetic.visor_PiercingR	Delinmiş
+Cosmetic.visor_pk01_AngeryVisor	ö f k e l i
+Cosmetic.visor_pk01_DumStickerVisor	Kendine Not
+Cosmetic.visor_pk01_FredVisor	Harika Kaleci
+Cosmetic.hat_geoff	Benim Adım Geoff
+Cosmetic.visor_pk01_HazmatVisor	Zehirli Maddeleri Engeller
+Cosmetic.visor_pk01_MonoclesVisor	Çift Monokl
+Cosmetic.visor_pk01_PaperMaskVisor	Güvenli Olsun, Pişmanlık Olmasın
+Cosmetic.visor_pk01_PlagueVisor	Vebalı
+Cosmetic.visor_pk01_RHMVisor	Sağ Kol Bıyığı
+Cosmetic.visor_pk01_Security1Visor	Güneş Gözlüğü
+Cosmetic.visor_polus_ice	Buz Saçağı Gözyaşları
+Cosmetic.visor_Reginald	Reginald Bıyığı
+Cosmetic.visor_Scar	Yaralı
+Cosmetic.visor_SciGoggles	Önce Güvenlik
+Cosmetic.visor_shopglasses	Buradan Alışveriş Yap
+Cosmetic.visor_SkiGoggleBlack	Pistlere Çık - Siyah
+Cosmetic.visor_SKiGogglesOrange	Pistlere Çık - Turuncu
+Cosmetic.visor_SkiGogglesWhite	Pistlere Çık
+Cosmetic.visor_SmallGlasses	Minik Gözlükler
+Cosmetic.visor_SmallGlassesBlue	Minik Gözlükler - Mavi
+Cosmetic.visor_SmallGlassesRed	Minik Gözlükler - Kırmızı
+Cosmetic.visor_Stickynote_Cyan	Kendine Not - Açık Mavi
+Cosmetic.visor_Stickynote_Green	Kendine Not - Yeşil
+Cosmetic.visor_Stickynote_Orange	Kendine Not - Turuncu
+Cosmetic.visor_Stickynote_Pink	Kendine Not - Pembe
+Cosmetic.visor_Stickynote_Purple	Kendine Not - Mor
+Cosmetic.visor_Straw	Vay Be
+Cosmetic.visor_WinstonStache	Ön Koltuk
+Visor	Vizör
+EquipLabel	Kullan
+NamePlate	İsimlik
+Visors	Vizörler
+NamePlates	İsimlikler
+Cosmicube	Kozmik Küp
+Cosmicubes	Kozmik Küpler
+Activate	Etkinleştir
+Deactivate	Devre Dışı Bırak
+Owned	Sahip Olunan
+Purchase	Satın Al
+CosmicubeProgression	%{0} tamamlandı
+ViewCube	Küpü Görüntüle
+ConfirmPurchaseHeader	Satın Almayı Onayla
+ConfirmPurchaseText	{0} üzerindeki şu dalı satın almak istiyor musun?
+DeactivateCube	Devre Dışı Bırak
+ActivateCube	Etkinleştir
+Bundles	Paketler
+Stars	Yıldızlar
+Wardrobe	Gardırop
+PlayerLevel	Seviye
+PlayerLevelExtremeShorthand	Sv
+Max	Maks.
+Colors	Renkler
+CopiedText	Metin kopyalandı!
+LinkAccount	Hesap Bağla
+CreateNewAccount	Yeni Hesap Oluştur
+LinkExistingAccount	Mevcut Hesabı Bağla
+LinkAccountExplanation	Başka bir platformda zaten bir Among Us hesabın varsa, bu hesabı bağlayabilirsin!\nAlternatif olarak yepyeni bir hesap da oluşturabilirsin.
+LinkAccountCode	Aşağıdaki kodu <link="{0}">{1}</link> adresine gir.\n<size=+2>{2}</size>
+ErrorLink	Hesap bağlanırken bir sorun oluştu. Lütfen daha sonra tekrar dene.
+UnlinkAccount	Hesap Bağlantısını Kaldır
+ConfirmUnlinkAccount	Hesap Bağlantısını Kaldırmayı Onayla
+UnlinkAccountExplain	{0} hesabının bağlantısını kaldırmak, verilerini silecek ve yeni bir {0} hesabı oluşturacaktır.\n- {0} hesabında aldığın veya açtığın tüm eşyaları kaybedeceksin.\n- 1. seviyeden ve 0 XP'den başlayacaksın.
+UnlinkAccountExplainConfirm	Lütfen bu ID'yi ileride kullanmak üzere kaydet:\n\n{0}\n\nHesabının bağlantısını kaldırırsan ve bu ID'ye sahip değilsen, ilerlemeni geri getiremeyiz ve bir hata olması durumunda sana yardımcı olamayız.
+UnlinkError	Hesap bağlantısı kaldırılırken bir sorun oluştu. Lütfen daha sonra tekrar dene.
+UnlinkSuccess	{0} hesabının ana Among Us hesabınla bağlantısı başarıyla kaldırıldı!
+ConfirmLinkExistingAccount	Mevcut Hesaba Bağlamayı Onayla
+LinkExistingAccountExplain	Farklı bir hesaba bağlanmak bu platformdaki tüm verilerin üzerine yazacaktır. Bu, {0} Among Us hesabının diğer hesapla değiştirileceği anlamına gelir.\n- {0} hesabında açtığın tüm eşyaların üzerine yazılacaktır.\n- {0} hesabında kazandığın tüm XP'nin üzerine yazılacaktır.\n- Tüm Fasulyeler, Kozmik Küpler ve Yıldızların üzerine yazılacaktır.
+LinkExistingAccountExplainConfirm	Onayla seçeneğine bastığın anda farklı bir hesaptan verileri içe aktarmaya hazırlanmak için {0} Among Us hesabını sıfırlayacağız.\n\n<color=#{1}>İŞLEME DEVAM ETMEDEN ÖNCE BU HESABI BAĞLAMAK İSTEDİĞİN BAŞKA BİR HESABIN OLDUĞUNDAN EMİN OL.</color>\n\n{0} hesabını sıfırlamak tüm XP, Fasulye, Kozmik Küp ve eşyalarını 0'a indirir. Bu işlemi GERİ ALAMAYIZ.
+ResetAccount	Hesabı Sıfırla
+PurchasingLabel	Öge Satın Alınıyor
+ErrorInternalServer	Dahili Sunucu Hatası (Kod {0})
+ErrorPlatformLock	Bu odanın kurucusu odayı kendi platformuna kilitledi.
+ErrorLobbyInactivity	Sunucu, hareketsizlik nedeniyle odayı kapattı
+ErrorMatchmakerInactivity	Sunucu, hareketsizlik nedeniyle bağlantını kesti
+ErrorInvalidGameOptions	Alınan oyun seçenekleri geçersiz. Kayıtlı verileri temizleyip oyunu yeniden başlatman gerekebilir.
+ErrorNoServersAvailable	Kullanılabilir sunucu yok. Lütfen daha sonra tekrar dene.
+ErrorQuickmatchDisabled	Hızlı eşleşme şu anda kullanılamıyor. Bunun yerine bir oyuna katılmayı dene.
+ErrorTooManyGames	Çok fazla oyun var. Bunun yerine bir oyuna katılmayı dene.
+Bundle.hat_holiday2018	Holiday Şapka Paketi 2018
+Bundle.hats_bundle2	1M İndir Şapka Paketi
+Bundle.hats_halloween2019	Halloween Şapka Paketi 2019
+Bundle.hats_newyears2018	Yeni Yıl Şapka Paketi 2018
+Bundle.map_airship	Airship Paketi
+Bundle.map_mira	MIRA Paketi
+Bundle.map_polus	Polus Paketi
+Bundle.pet_alien1	Brainslug Evcil Hayvan Paketi
+Bundle.pet_alien2	Bedcrab Evcil Hayvan Paketi
+Bundle.pet_animal	Animal Evcil Hayvan Paketi
+Bundle.pet_crewmate	Mürettebat Evcil Hayvan Paketi
+Bundle.pet_stickmin	Stickmin Evcil Hayvan Paketi
+StoreComingSoon	Yakında...
+StartCosmicubeLabel	BAŞLAT
+Bundle.star_bundle	Yıldız Paketi
+ErrorPlatformParentalControlsBlock	Senin veya katılmaya çalıştığın oyuncuların ebeveyn denetimleri birlikte oynamanıza izin vermiyor.
+ErrorPlatformParentalControlsBlockPS	Senin veya katılmaya çalıştığın oyuncuların ebeveyn denetimleri birlikte oynamanıza izin vermiyor.
+FailPurchase	Eyvah! Bu işlem işlenirken bir sorun oluştu. Lütfen oyunu yeniden başlat. Sorun devam ederse daha sonra tekrar dene.
+FailPurchaseUnknown	Hata Kodu {0}
+FailPurchaseAlreadyOwn	Bu eşyaya zaten sahipsin.
+FailPurchaseCurrency	Bu eşyayı satın almak için yeterli para birimin yok.
+FailPurchaseCubeOwn	Bu Kozmik Küp sana ait değil.
+Locked	KİLİTLİ
+Active	ETKİN
+Crewmates	Mürettebat
+XboxShopBrowseAll	Microsoft Store'daki tüm eşyaları görüntüle
+PSShopBrowseAll	PlayStation™ Store'daki tüm eşyaları görüntüle
+Equipped	Kullanımda
+MouseMovement	Fare Hareketi
+KeyboardOptions	Klavye Seçenekleri
+RemapBindings	Tuş Atamalarını Değiştir...
+KeyboardBindingsHeader	Tuş Atamaları
+HowToPlayText_Consoles	4 ila 15 oyuncuyla çevrimiçi oyna!
+StarDisclaimer	Among Us Yıldızları satın alarak yepyeni bir özelleştirme galaksisinin kilidini aç! Özel kozmetikler ve benzersiz Kozmik Küpler almak için Yıldızlarını oyun içi mağazada harca. Buradan satın alınan Yıldızlar PlayStation® veya Nintendo Switch™ üzerinde kullanılamaz.
+Commsdisabled	[İLETİŞİM DEVRE DIŞI]
+ErrorQuickChatMode	Yanlış sohbet modu: Bu oda {0} için oluşturuldu. Ayarın {1}.
+ErrorLobbyUsersBlocked	Katılınamadı: Lobide engellenmiş bir oyuncu var veya oyuncu seni engellemiş. Lütfen başka bir lobi dene.
+SteamNotInitialized	Steam düzgün başlatılamadı. Lütfen oyunu Steam üzerinden yeniden başlatıp tekrar dene.
+LoggedInErrorStarPurchase	Yıldız satın almak için hesabına giriş yapmış olman gerekir
+ErrorDisconnectPacket	Sunucuyla bağlantın kesildi.
+AndroidAssetBundleWarning	Among Us, kurulumu tamamlamak için ek içerik indirmeli. Devam etmek için "Kabul Et" seçeneğine bas.
+ItchNoStars	Maalesef itch.io üzerinde Yıldız satın almak kullanılamıyor. Ancak itch.io hesabını başka bir platforma bağlarsan (örneğin diğer bilgisayar sürümlerine) yıldızları oradan satın alabilir ve kullanabilirsin! Not: Nintendo Switch™ üzerinde satın alınan Yıldızlar çapraz platform değildir ve başka bir platformda kullanılamaz.
+Roles	Roller
+RolesSettings	Rol Ayarları
+ScientistRole	Bilim İnsanı
+EngineerRole	Mühendis
+GuardianAngelRole	Koruyucu Melek
+ShapeshifterRole	Şekil Değiştirici
+ScientistBlurb	İstediğin zaman hayati bulgulara bak
+EngineerBlurb	Havalandırmaları kullanabilir
+GuardianAngelBlurb	Hayatta kalan mürettebatı korur
+ShapeshifterBlurb	Kendini gizle
+CrewmateBlurb	Görevlerini yap
+ImpostorBlurb	Öldür ve sabotaj yap
+RolesHelp_CrewmateRole	Mürettebat Rolü: {0}
+RolesHelp_ImpostorRole	Katil Rolü: {0}
+RolesHelpIntro_01	Roller, Klasik oyuna yepyeni bir aldatmaca ve strateji seviyesi ekler!
+RolesHelpIntro_02	Kurucunun seçtiği Oyun Ayarlarına bağlı olarak hem Mürettebat hem de Katiller rastgele Rol alabilir.
+RolesHelp_Scientist_01	Bilim İnsanı, mürettebatın durumunu kontrol etmek için her yerden taşınabilir hayati bulgular paneline erişebilir.
+RolesHelp_Scientist_02	Ancak panelin şarj edilmesi gerekir. Pilini doldurmak için görevlerini tamamlaması gerekir.
+RolesHelp_Engineer_01	Mühendis, daha hızlı hareket etmek için havalandırmaları kullanabilen ve havalandırmayı kullanan Katilleri suçüstü yakalayabilen bir Mürettebattır.
+RolesHelp_Engineer_02	Ancak havalandırmada sonsuza kadar kalamazsın ve bu oldukça şüpheli görünür. Kimin havalandırmayı kullandığına dikkat et...
+RolesHelp_GuardianAngel_01	Koruyucu Melek, bir Mürettebatın Hayaletidir. Diğer yaşayan Mürettebatı geçici olarak kalkanla sarıp koruyabilir.
+RolesHelp_GuardianAngel_02	Yeteneğini doğru zamanda kullan ve Katillerin hedeflerini öldürmesini engelle. Şanslısın!
+RolesHelp_Shapeshifter_01	Şekil Değiştirici, görünüşünü değiştirebilir ve diğer Mürettebatların kılığına girebilir. Bunu iyi yaparak diğer Mürettebatları suçlu gibi gösterebilir ve gerçek Katilin kim olduğu konusunda kafa karışıklığı yaratabilirsin.
+RolesHelp_Shapeshifter_02	Ancak dikkatli ol; kılık sonsuza kadar sürmez ve geride kanıt bırakır.
+RolesHelpOutro_01	Roller özelleştirilebilir! Oyun Kurucuları bir Mühendisin kaç kez havalandırma kullanabileceğini, Şekil Değiştirici bekleme süresini ve daha fazlasını seçebilir. Ayrıca bu Rollerin Oyun içinde ortaya çıkma olasılığını da belirleyebilirler. Bir Rolün açık olup olmadığını Oyun Lobi Ayarlarında görebilirsin.
+RolesHelpOutro_02	En iyi lobini oluşturmak için sevdiğin ayarlarla oyna veya bir lobije katıl ve nasıl bir kaos çıkarabileceğini gör. Oyuna yeni roller ekleyebiliriz; gerektiğinde burayı tekrar kontrol et. İyi eğlenceler!
+YourRoleIs	Senin rolün:
+ShapeshiftAbility	DÖNÜŞ
+VitalsAbility	HAYATİ BULGULAR
+ProtectAbility	Koru
+VentAbility	Havalandırma
+ShapeshiftAbilityUndo	Dönüşümü Geri Al
+RoleChanceAndQuantity	{0} adet - %{1}
+CheckingPurchasesLabel	Satın Alımlar Denetleniyor...
+ProtectedRecently	Koruyucu Melek az önce birini korudu...
+ScientistBlurbMed	Hayati bulgulara istediğin zaman bak.\nPilini doldurmak için görevleri tamamla.
+ScientistBlurbLong	Bilim İnsanı, mürettebatın durumunu kontrol etmek için her yerden taşınabilir hayati bulgular paneline erişebilir. Ancak bu panelin şarj edilmesi gerekir; pilini doldurmak için görevlerini tamamlaması gerekir.
+EngineerBlurbMed	Havalandırmaları kullanabilir.
+EngineerBlurbLong	Mühendis, daha hızlı hareket etmek için havalandırmaları kullanabilen ve havalandırmayı kullanan Katilleri suçüstü yakalayabilen bir Mürettebattır. Ancak içeride sonsuza kadar kalamazsın; kimin havalandırmayı kullandığına dikkat et...
+GuardianAngelBlurbMed	Hayatta kalan mürettebatın etrafına koruma kalkanı oluştur.
+GuardianAngelBlurbLong	Koruyucu Melek, ölen ilk Mürettebatın Hayaletidir. Diğer yaşayan Mürettebatı geçici olarak koruyabilir. Yeteneğini doğru zamanda kullanırsan Katillerin hedeflerini öldürmesini engelleyebilirsin. Şanslısın!
+ShapeshifterBlurbMed	Diğer Mürettebatlara dönüşerek kendini gizle.
+ShapeshifterBlurbLong	Şekil Değiştirici, görünüşünü değiştirebilir ve diğer Mürettebatların kılığına girebilir. Bunu iyi yaparak diğer Mürettebatları suçlu gibi gösterebilir ve gerçek Katilin kim olduğu konusunda kafa karışıklığı yaratabilirsin. Ancak dikkatli ol; kılık sonsuza kadar sürmez ve geride kanıt bırakır.
+RoleHint	İpucusu:
+ScientistBatteryCharge	Pil Süresi
+ScientistCooldown	Hayati Bulgular Bekleme Süresi
+ShapeshifterCooldown	Dönüşüm Bekleme Süresi
+ShapeshifterDuration	Dönüşüm Süresi
+ShapeshifterLeaveSkin	Şekil Değiştirme Kanıtı Bırak
+EngineerCooldown	Havalandırma Kullanım Bekleme Süresi
+EngineerInVentCooldown	Havalandırmada Maks. Süre
+GuardianAngelCooldown	Koruma Bekleme Süresi
+GuardianAngelDuration	Koruma Süresi
+OracleRole	Kahin
+OracleBlurb	Katil olmayan bir Mürettebatı bilir
+OracleBlurbMed	Bir Katil olmayan Mürettebatı kesin olarak bilir.
+OracleBlurbLong	Kahin, bir Mürettebatın kesinlikle Katil olmadığını bilen bir Mürettebattır.
+Cosmetic.hat_heim	Heimerdinger'in Saçı
+Cosmetic.hat_enforcer	Enforcer Miğferi
+Cosmetic.hat_caitlin	Caitlyn'in Şapkası
+Cosmetic.hat_clagger	Claggor'un Gözlüğü
+Cosmetic.hat_vi	Vi'nin Saçı
+Cosmetic.hat_jinx	Jinx'in Saçı
+Cosmetic.hat_jayce	Jayce'nin Saçı
+Cosmetic.visor_heim	Heimerdinger'ın Bıyığı
+Cosmetic.visor_jinx	Jinx'in Gözlüğü
+Cosmetic.skin_heim	Heimerdinger'in Kıyafeti
+Cosmetic.skin_jayce	Jayce'nin Konsey Kıyafeti
+Cosmetic.skin_enforcer	Enforcer Zırhı
+Cosmetic.skin_caitlin	Caitlyn'in Üniforması
+Cosmetic.skin_jinx	Jinx'in Kıyafeti
+Cosmetic.skin_vi	Vi'nin Kıyafeti
+Cosmetic.pet_poro	Heimerdinger'in Porosu
+RedeemPurchasedItemsTitle	Satın Alınan Ögeleri Kullan
+RedeemPurcahsedItemsExplain	Yepyeni bir envanter sistemimiz var; böylece eşyalarına platformlar arasında erişebilirsin! Bu platformda daha önce satın alınan eşyalar yeni envanter sistemimize SADECE BİR KEZ aktarılabilir.\nEğer bu senin ana Among Us hesabınsa (Among Us'ı en çok oynadığın platform), güvenle "devam et"e tıklayıp satın aldığın DLC'yi yeni envanter sistemine aktarabilirsin. Eğer bu hesabı ana hesabına bağlamayı düşünüyorsan, yalnızca bağladıktan sonra aktarım yapmalısın!\n\nHesap ID: {0}
+RedeemProceed	Devam Et
+RedeemNotYet	Şimdi Değil
+RedeemNever	Bir Daha Sorma
+AccountIDDisplay	Hesap Kimliği: {0}
+Cosmetic.hat_witch_white	Cadı Şapkası - Beyaz
+Cosmetic.hat_witch_pink	Cadı Şapkası - Pembe
+Cosmetic.hat_witch_murky	Cadı Şapkası - Bulanık
+Cosmetic.hat_witch_green	Cadı Şapkası - Yeşil
+Cosmetic.hat_papermask	Canavar Maskesi - Açık
+Cosmetic.hat_mohawk_rainbow	Mohikan - Gökkuşağı
+Cosmetic.hat_mohawk_purple_green	Mohikan - Moryeşil
+Cosmetic.hat_mohawk_bumblebee	Mohikan - Arı
+Cosmetic.hat_devilhorns_yellow	Şeytansı - Altın
+Cosmetic.hat_devilhorns_white	Şeytansı - Beyaz
+Cosmetic.hat_devilhorns_murky	Şeytansı - Bulanık
+Cosmetic.hat_devilhorns_green	Şeytansı - Yeşil
+Cosmetic.hat_devilhorns_crewcolor	Şeytansı - Mürettebat Rengi
+Cosmetic.hat_devilhorns_black	Şeytansı - Siyah
+Cosmetic.hat_cat_grey	Yarasa Fasulye - Gri
+Cosmetic.hat_cat_snow	Yarasa Fasulye - Kar
+Cosmetic.hat_cat_pink	Yarasa Fasulye - Pembe
+Cosmetic.hat_cat_orange	Yarasa Fasulye - Turuncu
+Cosmetic.hat_wolf_grey	Kurt Adam - Gri
+Cosmetic.hat_wolf_murky	Kurt Adam - Bulanık
+Cosmetic.hat_bat_ice	Yarasa Kafa - Buz
+Cosmetic.hat_bat_green	Yarasa Kafa - Yeşil
+Cosmetic.hat_bat_crewcolor	Yarasa Kafa - Mürettebat Rengi
+Cosmetic.skin_mummy	Mumyamı İstiyorum
+Cosmetic.visor_mummy	Sargı Tamam
+Cosmetic.hat_mummy	Mumya Modu
+Cosmetic.hat_candycorn	Sekercorny
+Cosmetic.hat_clown_purple	Palyaço Kasabası
+Cosmetic.hat_fairywings	Peri Kanatları
+Cosmetic.hat_fishhed	Balık Kafa
+Cosmetic.hat_frankenbolts	Franken Cıvataları
+Cosmetic.hat_frankenbride	Franken'in Eşi
+Cosmetic.visor_clownnose	Palyaçoluk
+Cosmetic.visor_masque_blue	Maskeli - Mavi
+Cosmetic.visor_masque_green	Maskeli - Yeşil
+Cosmetic.visor_masque_red	Maskeli - Kırmızı
+Cosmetic.visor_masque_white	Maskeli - Beyaz
+Cosmetic.nameplate_hw_pumpkin	Bal Kabağı Fener
+Cosmetic.nameplate_hw_candy	Şeker Zamanı
+Cosmetic.nameplate_hw_woods	Ürkütücü Orman
+Cosmetic.hat_axe	Çatlayan Baş Ağrısı
+Cosmetic.visor_eyeball	Gözüm Sende
+Cosmetic.hat_tombstone	Parçalara Ayrıl
+Cosmetic.hat_bone	Kemik Kafa
+Cosmetic.hat_arrowhead	Oklanmış
+Cosmetic.hat_glowstick	Sabaha Kadar Parti
+Cosmetic.skin_clown	Palyaço Crewbo
+Cosmetic.skin_fairy	Peri Anne Mürettebat
+Cosmetic.skin_fishmonger	Balıkçı
+Cosmetic.skin_pumpkin	Büyük Kabak Pantolonları
+Cosmetic.skin_vampire	Dişlerini Bile
+Cosmetic.skin_witch	Şakacı Cadı
+Cosmetic.pet_frankendog	Frankenköpek
+Cosmetic.hat_mohawk_bubblegum	Mohikan - Sakız
+AvailableFor	Kalan süre\n{0}g {1}sa {2}dk {3}sn
+GuardianAngelImpostorSeeProtect	Koruma Katillere Görünür
+Cosmetic.hat_pkHW01_PlagueHat	Vebalı
+QCAccIsRole	{0}, {1}
+QCAccIsRole_QCCrewMe_ANY	Ben {0}
+QCAccIsRoleNeg	{0}, {1} değil
+QCAccIsRoleNeg_QCCrewMe_ANY	Ben {0} değilim
+QCAccIsRoleNeg_QCCrewNoOne_ANY	Kimse {1} değil
+QCAccShapeshited	{0} {1} şekline dönüştü
+QCAccShapeshited_QCCrewMe_ANY	Ben {1} şekline dönüştüm
+QCStaShapeshifterSkin	{0} kısmında şekil değiştirici kaplaması bulundu
+QCResIsBeingFramed	{0} suçlu gösteriliyor
+QCResIsBeingFramed_QCCrewMe	Ben suçlu gösteriliyorum
+QCResCloseTo	{0}, {1} yakınındaydı
+QCResCloseTo_QCCrewMe_ANY	Ben {0} yakınındaydım
+QCResCloseTo_ANY_QCCrewMe	{0} bana yakındı
+QCResIsRoleMaybe	{0} belki {1} olabilir
+QCResIsRoleMaybe_QCCrewMe_ANY	Belki ben {1} olabilirim
+QCResProtected	{0}, {1} kişisini korudu
+QCResProtected_QCCrewMe_ANY	{1} kişisini korudum
+QCResProtected_ANY_QCCrewMe	{0} beni korudu
+QCRoles	Roller
+GuestProgressionWarning	Bir Misafir Hesapta oturum açtın! \n\nKazandığın tüm XP, Pod ve Fasulye yalnızca bu Misafir Hesaba işlenir. Misafir Hesaplar yalnızca bu cihazına bağlıdır ve cihaz değiştirdiğinde kaybolur. \n\nKazandığın tüm para birimlerine ve satın alımlarına erişmek için lütfen ana menüden Hesap sekmesine gidip Among Us Hesabınla oturum aç.
+ErrorFailedToCreateGame	Oyun oturumu oluşturulamadı. Daha sonra tekrar dene.
+ErrorFailedToJoinCreatedGame	Oluşturulan oyun oturumuna katılamadı. Daha sonra tekrar dene.
+ErrorDisconnectBeforeJoining	Oyun oturumuna katılmadan bağlantı kesildi.
+PSEULA_SIEA	Satın alınan ve kullanılan eşyalar PlayStation Hizmet Şartları'na tabidir. Bu çevrimiçi hizmet Sony Interactive Entertainment America tarafından sana alt lisansla sunulmuştur.
+PSEULA_SIEE	Oyun içi mağazadan satın alınan içerikler Sony Interactive Entertainment Network Europe Limited ("SIENE") tarafından satın alınır ve PlayStation Store'da bulunan PlayStation Hizmet Şartları'na tabidir. Her satın alımın kullanım haklarını kontrol et; bunlar eşyadan eşyaya değişebilir. Aksi belirtilmedikçe, oyun içi mağazadaki içerikler oyunla aynı yaş derecelendirmesine sahiptir.
+ErrorCrossPlatformCommunication	İletişim ayarların, bir oyuna katılmanı engelliyor. Bu oyuna katılmak için çapraz platform iletişimini etkinleştir.
+ErrorCrossPlat	Katıldığın oda çapraz platform kullanıyor, ancak yerel ayarlarında çapraz platformu devre dışı bırakmışsın.
+ErrorDuplicateConnection	Aynı hesapla ikinci bir giriş algılandı.
+ErrorLobbyFailedGettingBlockedUsers	Katılınamadı: Engellenenler listesi alınırken sunucu hatası oluştu.
+MaxVentUses	Maks. Havalandırma Kullanımı
+MaxTimeInVent	Havalandırmada Maks. Süre
+MinCrewmatesForVitals	Hayati Bulgular İçin En Az Hayatta Kalan Mürettebat
+ShowAccountID	Hesap Kimliğini Göster
+HideAccountID	Hesap Kimliğini Gizle
+HiddenAccountID	[Hesap Kimliği Gizli]
+AllTasksComplete	Tüm görevler tamamlandı!
+EscapePrompt	Mürettebatın kaçmasına kalan:
+FlashlightFov	El Feneri Görüş Alanı
+SteamOverlayDisabled	Yıldız Paketlerini satın almak için Steam kaplamasının etkin olması gerekir. Oyun içi Steam kaplamanı etkinleştir ve oyunu yeniden başlat.
+Cosmetic.hat_pk05_RHM	Sağ El Şapkası
+Cosmetic.skin_w21_deer	Ren Canım
+Cosmetic.skin_w21_elf	Noel Baba'nın Yardımcısı
+Cosmetic.skin_w21_msclaus	Bayan Noel
+Cosmetic.skin_w21_nutcracker	Fındıkkıran
+Cosmetic.skin_w21_santa	İşte Noel Baba!
+Cosmetic.skin_w21_snowmate	Kar Arkadaşı
+Cosmetic.hat_w21_snowman	Bulduğumuz O Eski Silindir Şapka
+Cosmetic.hat_w21_gingerbread	Zencefilli Mürettebat
+Cosmetic.hat_w21_holly	Salonları Süsle
+Cosmetic.hat_w21_log	Giriş Yapman Gerekecek
+Cosmetic.hat_w21_mistletoe	Beni Öp
+Cosmetic.hat_w21_mittens	Eldivenli ve Aşık
+Cosmetic.hat_w21_nutcracker	Çıtırtı Zamanı
+Cosmetic.hat_w21_pinecone	Senin için yanıp tutuşuyorum
+Cosmetic.hat_w21_winterpuff	Rahat Ponpon
+Cosmetic.hat_w21_snowflake	Kar Tanesi
+Cosmetic.visor_w21_carrot	Havuç Burun
+Cosmetic.visor_w21_nutstache	Çıtır Bıyık
+Cosmetic.visor_w21_santabeard	Santa'nın Sakalı
+Cosmetic.nameplate_w21_snow	Kar Parıldıyor
+Cosmetic.nameplate_w21_tree	Yıldızlar Işıl Işıl Parlıyor
+Cosmetic.nameplate_w21_fireplace	Özenle Şöminenin Yanında
+Cosmetic.visor_w21_nye	MUTLU YILLAR - 2021
+Cosmetic.hat_w21_elf_pink	Yardımcı Şapkası - Pembe
+Cosmetic.hat_w21_elf_swe	Yardımcı Şapkası - Mavi
+Cosmetic.hat_w21_lights_white	Yılbaşı Işıltısı - Beyaz
+Cosmetic.hat_w21_lights_yellow	Yılbaşı Işıltısı - Sarı
+Cosmetic.hat_w21_present_evil	Hediye Paketi - Kırmızı/Siyah
+Cosmetic.hat_w21_present_redwhite	Hediye Paketi - Kırmızı/Beyaz
+Cosmetic.hat_w21_present_whiteblue	Hediye Paketi - Beyaz/Mavi
+Cosmetic.hat_w21_santa_evil	Hediyeci - Yaramaz
+Cosmetic.hat_w21_santa_yellow	Hediyeci - Yaldızlı
+Cosmetic.hat_w21_santa_green	Hediyeci - Orman Yeşili
+Cosmetic.hat_w21_santa_mint	Hediyeci - Nane
+Cosmetic.hat_w21_santa_pink	Hediyeci - Pembe
+Cosmetic.hat_w21_santa_white	Hediyeci - Buzlu
+Cosmetic.hat_w21_snowman_swe	Kardan Adam - Mavi/Sarı
+Cosmetic.hat_w21_snowman_evil	Kardan Adam - Yaramaz
+Cosmetic.hat_w21_snowman_greenred	Kardan Adam - Yeşil
+Cosmetic.hat_w21_snowman_redgreen	Kardan Adam - Kırmızı/Yeşil
+Cosmetic.hat_w21_present_greenyellow	Hediye Paketi - Yeşil/Sarı
+Cosmetic.hat_w21_candycane_blue	Baston Şeker - Yaban Mersini
+Cosmetic.hat_w21_candycane_bubble	Baston Şeker - Sakız
+Cosmetic.hat_w21_candycane_chocolate	Baston Şeker - Naneli Çikolata
+Cosmetic.hat_w21_candycane_mint	Baston Şeker - Nane
+Cosmetic.skin_w21_tree	Dalların Ne Kadar Yeşil
+StatsRoleWins	{0} Rol Zaferleri:\t
+StatsEngineerVents	Mühendis Havalandırmaları:\t
+StatsScientistChargesGained	Bilim İnsanı Şarj Kazanımları:\t
+StatsGuardianAngelCrewmatesProtected	Koruyucu Melek Tarafından Başarıyla Korunan Mürettebat:\t
+StatsShapeshifterShiftedKills	Şekil Değiştirici Şekil Değiştirirken Öldürmeleri:\t
+QCOnlyInfo	Oynarken sadece Hızlı Sohbet kullanabileceksin ve sadece diğer Hızlı Sohbet kullanıcılarıyla oynayacaksın.
+FreeChatInfo	Oynarken Serbest Sohbet ve Hızlı Sohbet kullanabileceksin ve sadece diğer Serbest Sohbet kullanıcılarıyla oynayacaksın.
+FreeChatWarning	Serbest Sohbet'i kullanmak için giriş yapmalısın. Reşit olmayan bir hesapla giriş yaptıysan, Serbest Sohbet'i etkinleştirmek için Hesap sekmesine gidip veliden izin alman gerekir.
+FreeChatLinkWarning	URL göndermeye izin verilmiyor! Mesajın gönderilmedi.
+ScreenShakeOption	Ekran Sarsıntısı
+StreamingTwitch	Twitch Yayınını Başlat
+AnnouncementFailFetchData	Duyuru alınamadı.
+AnnouncementFailFetchData_LastKnown	Duyuru alınamadı. Son Bilinen:
+Cosmetic.hat_halospartan	Spartan Miğferi
+Cosmetic.hat_ratchet	Ratchet'ın Şapkası
+Cosmetic.skin_halospartan	Spartan Zırhı
+Cosmetic.skin_ratchet	Ratchet'ın Tulumu
+Cosmetic.skin_screamghostface	Scream Cübbesi
+Cosmetic.hat_screamghostface	Scream Maskesi
+AmongUsFriends	Among Us Arkadaşları
+FriendsGuestWarning	Bu özelliği kullanmak için giriş yapmış olmalısın.
+PlatformFriends	Platform Arkadaşları
+BlockedPlayers	Engellenen Oyuncular
+RecentPlayers	Son Oynananlar
+LobbyLabel	Lobi
+FriendCodeExplanation	Among Us'ın artık bir Arkadaş Listesi var! Arkadaş veya Oyun istekleri gönderip almak için aşağıdan benzersiz bir Arkadaş Kodu seç.
+FriendCodeSuccess	Arkadaş Kodun: {0}
+FriendRequestReceived	Arkadaşlık İsteği Alındı
+FriendRequestSent	Arkadaşlık İsteği Gönderildi
+GameLobbyInviteSent	Oyun Daveti Gönderildi
+GameLobbyInviteReceived	Oyun Daveti Alındı
+BlockPlayerConfirm	Oyuncu Engellensin mi?
+RemoveFriendConfirm	Arkadaşlıktan Çıkarılsın mı?
+InviteToLobbyConfirm	Oyun Daveti Gönderilsin mi?
+FriendCodeLabel	Arkadaş Kodu
+FriendCodeCreationTitle	Arkadaş Kodu Seç
+FriendRequestSentFailed	Arkadaşlık İsteği Gönderilemedi
+ErrorBadUsername	Geçersiz Arkadaş Kodu formatı. Tekrar denemek için tam bir Arkadaş Kodu gir (örn. SmallBeans#0001)
+ErrorUserNotFound	Arkadaş Kodu mevcut değil
+ErrorPlatformFriends	Platform arkadaşların alınamadı
+ErrorThisIsYou	Kendini arkadaş olarak ekleyemezsin. Üzgünüm.
+ErrorFriendRequestExists	Bu kullanıcıya zaten bir arkadaşlık isteği gönderdin
+ErrorAlreadyFriends	Bu kullanıcıyla zaten arkadaşsın. Yaşasın!
+GameLobbyInviteSentFailed	Oyun Daveti Gönderilemedi
+BlockedPlayerFailed	Oyuncu engellenemedi
+BlockedPlayer	Oyuncu engellendi
+AlreadyBlocked	Bu oyuncu zaten engellenmiş
+FriendList	Arkadaş Listesi
+NoNewRequests	Gelen istek yok
+AddFriendPrompt	Kod ile arkadaş ekle
+NewRequests	{0} yeni istek!
+Requests	İstekler
+AddFriend	Arkadaş Ekle
+StreamWarning	Herkesin Arkadaş Kodunu bilmesini istemiyorsan bunu herkese açık bir şekilde gösterme!
+FriendsListPermissionsWarning	Bu özelliği kullanmak için veliden izin alman gerekiyor.
+AddFriendConfirm	{0} adlı kullanıcıya arkadaşlık isteği gönderilsin mi?
+UnfriendConfirm	{0} arkadaşlıktan çıkarılsın mı?
+UnblockConfirm	{0} engeli kaldırılsın mı?
+SettingsEnableFriendInvites	Arkadaş ve Lobi Davetleri
+ErrorTooManyRequests	Çok fazla lobi isteği. Lütfen tekrar denemeden önce birkaç dakika bekle.
+TempDisabled	Geçici Olarak Devre Dışı
+TempDisabledLinkExplain	Hesaplar üzerinde değişiklikler yapılıyor. Mevcut hesapları birbirine bağlama özelliğini geçici olarak kısıtladık. Bu, gelecek güncellemelerde yakında düzeltilecek!
+RedeemPopup	İşte mürettebattan bir hediye!\n{0}.
+RedeemButton	Kullan
+ErrorMaxFriends	Arkadaş listen dolu.
+ErrorPlayerBlockedYou	Hata: Kullanıcı engellenenler listende veya kullanıcı seni engelliyor.
+ErrorRecipientMaxFriendRequests	Hata: Kullanıcı maksimum arkadaşlık isteğine ulaştı ve daha fazlasını alamıyor.
+ErrorSenderMaxFriendRequests	Hata: Çok fazla giden arkadaşlık isteğin var.
+ErrorRecipientMaxFriends	Hata: Kullanıcının arkadaş listesi dolu.
+ViewRequests	İstekleri Görüntüle
+ParentPortalButton	İzin İste
+FriendsListEmailSent	Az önce ebeveynine veya veline ek Arkadaş Listesi izinleri isteyen bir e-posta gönderdik. Lütfen e-postalarını kontrol etmelerini sağla.
+Decontamination3	Alt Dezenfeksiyon
+ErrorCommunications	İletişim ayarların bu oyuna katılmanı engelliyor. Bu oyuna katılmak için lütfen diğerleriyle iletişimi etkinleştir.
+SettingsColorblind	Renk Körlüğü Metni
+MergeGuestAccountText	Görünüşe göre bu cihazda bir <link="https://www.innersloth.com/merging-guest-accounts/">misafir Hesap</link> var! Artık misafir hesaplarını desteklemiyoruz ve misafir Hesabındaki tüm eşyaları, para birimlerini ve deneyimi bu {0} hesaba aktaracağız.\n\nBu cihazı (bilgisayar, telefon vb.) başka kişilerle paylaşıyorsan, bu cihazı kullanan herkesin bu misafir Hesabını paylaştığını unutma. Devam edersen bu cihazdaki diğer kullanıcılar bu misafir Hesabını birleştiremeyecek ve bu misafir Hesabı yalnızca bir kez birleştirebilirsin. Bu misafir Hesabına bağlı eşya, para birimi ve deneyimi daha sonra yeniden dağıtamazsın.\n\nBu misafir Hesabını bu {0} hesapla birleştirmek istediğini lütfen Onayla.
+MergeGuestAccountTitle	Misafir Hesabı Birleştir
+ManageAccountTitle	Hesabı Yönet
+ManageAccountText	Hesabını yönetmek, birleştirmek veya herhangi bir sorun yaşıyorsan <link="https://accounts.innersloth.com/">https://accounts.innersloth.com</link> adresini ziyaret et.
+CurrencyBeans	Fasulyeler
+CurrencyPods	{MapName} Kozmik Küp
+Cosmetic.visor_BaconVisor	Seni Gördüğüme Çok Sevindim
+Cosmetic.hat_Baguette	Ekmek Yok, Sadece Acı
+Cosmetic.skin_Bananaskin	Fıstık Ezmeli Reçel Zamanı
+Cosmetic.visor_BananaVisor	Kaydım Gitti
+Cosmetic.nameplate_BlimeyPlate	Vay Canına!
+Cosmetic.skin_BlueApronskin	Siparişini Alayım - Kolaylık
+Cosmetic.skin_BlueSuspskin	Limon Delikanlı
+Cosmetic.hat_BreadLoaf	O Ekmeği Al
+Cosmetic.nameplate_BreadPlate	Ekmek En İyisidir.
+Cosmetic.visor_BubbleBumVisor	Lezzetli Jelibon
+Cosmetic.hat_Butter	Tereyağı Gibi
+Cosmetic.skin_ChefBlackskin	Ne Pişiriyorsun? - Siyah
+Cosmetic.visor_CucumberVisor	Güzellik Uykusu
+Cosmetic.nameplate_EggPlate	Yumurtalı Heyecan!
+Cosmetic.visor_IceCreamChocolateVisor	Üzgün Top - Çikolata
+Cosmetic.visor_IceCreamMintVisor	Üzgün Top - Nane
+Cosmetic.visor_IceCreamStrawberryVisor	Üzgün Top - Çilek
+Cosmetic.visor_IceCreamUbeVisor	Üzgün Top - Ube
+Cosmetic.hat_OrangeHat	Clementine Bunu Hatırlayacak
+Cosmetic.skin_OrangeSuspskin	Mandalina Rüyası
+Cosmetic.hat_PancakeStack	Kat Kat Pankek
+Cosmetic.hat_Pineapple	Ananas Gibi
+Cosmetic.skin_PinkApronskin	Siparişini Alayım - Cupcake
+Cosmetic.nameplate_PinkPlate	Pembe Düşün
+Cosmetic.nameplate_PizzaPlate	Bir Dilim Al
+Cosmetic.hat_PizzaSliceHat	Pizza Şapkası
+Cosmetic.visor_PizzaVisor	Benden bir dilim ister mısın?
+Cosmetic.nameplate_PlatePlate	İsim Levhası
+Cosmetic.hat_StrawberryLeavesHat	Utangaç Çilek
+Cosmetic.hat_ToastButterHat	Daha Tereyağlı Günlere
+Cosmetic.visor_ToastVisor	Okula Geç Kaldım
+Cosmetic.skin_YellowApronskin	Siparişini Alayım - Bar
+Cosmetic.skin_YellowSuspskin	Limon Kız
+Cosmetic.skin_PinkSuspskin	Greyfurt Takım
+Cosmetic.hat_BananaGreen	Soyulmuş - Ham
+Cosmetic.hat_BananaPurple	Soyulmuş - Fungushia
+Cosmetic.hat_cheeseBleu	Peynirli - Rokfor
+Cosmetic.hat_cheeseMoldy	Peynirli - Kokulu
+Cosmetic.hat_cheeseSwiss	Peynirli - İsviçre
+Cosmetic.hat_ChefWhiteBlue	Adım Chef - Beyaz Şef Kıyafeti
+Cosmetic.hat_cherryOrange	Pastanın kirazı - Rainier
+Cosmetic.hat_cherryPink	Pastanın Kirazı - Pembe
+Cosmetic.hat_chocolateCandy	Top - Sakız
+Cosmetic.hat_chocolateMatcha	Top - Matcha
+Cosmetic.hat_chocolateVanillaStrawb	Top - Çilek Vanilya
+Cosmetic.hat_croissant	Çıtır Kruvasan
+Cosmetic.hat_eggGreen	Yumurtastik - Yeşil
+Cosmetic.hat_eggYellow	Yumurtellent - Sarı Tarafı Yukarı
+Cosmetic.skin_ApronGreen	Siparişini Alayım - Latte
+Cosmetic.skin_ChefBlue	Ne Pişiriyorsun? - Mavi
+Cosmetic.skin_ChefRed	Ne Pişiriyorsun?
+Cosmetic.hat_IceCreamMatcha	İki Top - Maça
+Cosmetic.hat_IceCreamMint	İki Top - Naneli
+Cosmetic.hat_IceCreamNeo	İki Top - Neapoliten
+Cosmetic.hat_IceCreamStrawberry	İki Top - Çilek
+Cosmetic.hat_IceCreamUbe	İki Top - Ube
+Cosmetic.hat_IceCreamVanilla	İki Top - Vanilya
+Cosmetic.visor_lollipopCrew	Lolipop - Mürettebat Rengi
+Cosmetic.visor_lollipopLemon	Lolipop - Ananas
+Cosmetic.visor_lollipopLime	Lolipop - Ekşi Elma
+Cosmetic.nameplate_Croissant	Kruvasan(lar)ımı Düşürdüm
+Cosmetic.nameplate_Lemon	Limonlar Sana Hayat Verdiğinde
+Cosmetic.nameplate_Orange	Beni gördüğüne sevinmedin mi?
+Cosmetic.hat_sausage	Sosis Düğümü
+SignInIssueTitle	{0} Hesap Hatası
+SignInIssueText	{0}'daki yaş kısıtlamaları nedeniyle Among Us Hesabı Oluşturmak için {0} hesabın kullanılamaz.\n\nBu cihazda Among Us Oynamaya Devam Edebilirsin, ancak güvenliğin için bazı özellikler kısıtlanacak: hesap bağlama, Yıldız satın alımları ve eşyaları yeni bir cihaza aktarma. Herhangi bir sorun olursa lütfen support@innersloth.com adresine e-posta gönder.
+FriendListUnavailable	Arkadaş Listesi Kullanılamıyor
+ErrorSanction	{0} nedeniyle, hesabın {1} yasaklandı.
+SanctionDuration	{0} tarihine kadar
+SanctionPermanent	kalıcı olarak
+SanctionConduct	\r\nLütfen davranışlarını düşünmek ve <link="https://www.innersloth.com/code-of-conduct/">Davranış Kurallarımızı</link> hatırlamak için bu süreyi değerlendir!
+SanctionSexualMisconduct	cinsel içerikli uygunsuz davranışlarda bulunmak
+SanctionDoxing	kişisel bilgileri paylaşmak veya paylaşmakla tehdit etmek (doxing)
+SanctionIllegalActivity	yasa dışı faaliyetleri teşvik etmek veya bunlara katılmak
+SanctionHarassment	nefret dolu, ayrımcı veya aşağılayıcı sohbet mesajları göndermek
+SanctionSelfHarmPromotion	kendine zarar vermeyi veya intiharı teşvik etmek
+SanctionCheatingHacking	hile yapmak/hacklemek
+SanctionSpamming	sohbeti spam mesajlarla doldurmak
+SanctionUnsportsmanlikeConduct	sportmenliğe aykırı davranış sergilemek
+SanctionInappropriateChatDating	uygunsuz flört içerikli sohbet mesajları göndermek
+SanctionBullying	zorbalık yapmak
+SanctionInappropriateChatPersonalInfo	kişisel bilgi içeren uygunsuz sohbet mesajları göndermek
+SanctionImpersonationDevelopers	bir geliştiriciyi taklit etmek
+SanctionImpersonationCeleb	ünlüleri taklit etmek
+SanctionWeaponizingRules	kuralların kötüye kullanılması
+SanctionInappropriateNameDerogatory	aşağılayıcı bir isim kullanmak
+SanctionInappropriateNameNsfw	müstehcen (uygunsuz) bir isim kullanmak
+SanctionInappropriateNameUnsportsmanlike	sportmenliğe aykırı bir isim kullanmak
+SanctionRepeatOffender3	tekrarlanan ihlaller
+SanctionRepeatOffender10	tekrarlanan ihlaller
+SanctionUnknown	davranış kurallarımızın ihlali
+FeaturedItems	Öne Çıkanlar
+FeaturedBundles	Öne Çıkan Paketler
+FeaturedCubes	Öne Çıkan Kozmik Küpler
+AbbreviatedDay	{0} gün
+AbbreviatedHour	{0} sa
+AbbreviatedMinute	{0} dk
+AbbreviatedSecond	{0} sn
+BugReportCategoryGeneral	Genel Soru
+BugReportCategoryAccountManagement	Hesap Yönetimi
+BugReportCategoryGameplayIssue	Oynanış Sorunu/Hata
+BugReportCategoryServerIssues	Sunucu Sorunları
+BugReportCategoryBilling	Faturalama ve Ödeme Yardımı
+BugReportPopUpSubmittedText	Teşekkürler! Geri bildirimin başarıyla gönderildi.
+BugReportPopUpSubmissionFailedText	Çok yakın zamanda bir geri bildirim gönderdin. Lütfen daha sonra tekrar dene.
+BugReportPopUpCategoryLabel	Kategori
+BugReportPopUpDescriptionLabel	Soruna yol açan şeyi ayrıntılı olarak açıkla. Daha fazla yardıma ihtiyacın olursa, lütfen support@innersloth.com adresine e-posta gönder.
+BugReportPopUpTitle	Uh oh! Bir sorun oluştu!
+BugReportIssueButton	Sorun Bildir
+BugReportPopUpAttachScreenshotLabel	Ekran Görüntüsü Alınsın mı?
+BugReportPopUpAttachScreenshotDesc	Mevcut Oyun içi ekranının bir ekran görüntüsü alınacak (yardım penceresi hariç) ve geri bildiriminize eklenecektir.
+Email	E-posta
+SettingsHelp	Yardım
+UserIdTokenError	Kullanıcı Kimlik Doğrulaması Süresi Doldu. Bu durum devam ederse lütfen oyunu yeniden başlat.
+Cosmetic.hat_hl_korone	Inugami Korone Şapkası
+Cosmetic.hat_hl_okayu	Nekomata Okayu Şapkası
+Cosmetic.hat_hl_gura	Gawr Gura Şapkası
+Cosmetic.hat_hl_mio	Ookami Mio Şapkası
+Cosmetic.hat_hl_fubuki	Shirakami Fubuki Şapkası
+Cosmetic.hat_hl_risu	Ayunda Risu Şapkası
+Cosmetic.hat_hl_moona	Moona Hoshinova Şapkası
+Cosmetic.hat_hl_pekora	Usada Pekora Şapkası
+Cosmetic.hat_hl_marine	Houshou Marine Şapkası
+Cosmetic.hat_hl_watson	Watson Amelia Şapkası
+Cosmetic.skin_hl_korone	Inugami Korone Kıyafeti
+Cosmetic.skin_hl_okayu	Nekomata Okayu Kıyafeti
+Cosmetic.skin_hl_gura	Gawr Gura Kıyafeti
+Cosmetic.skin_hl_mio	Ookami Mio Kıyafeti
+Cosmetic.skin_hl_fubuki	Shirakami Fubuki Kıyafeti
+Cosmetic.skin_hl_risu	Ayunda Risu Kıyafeti
+Cosmetic.skin_hl_moona	Moona Hoshinova Kıyafeti
+Cosmetic.skin_hl_pekora	Usada Pekora Kıyafeti
+Cosmetic.skin_hl_marine	Houshou Marine Kıyafeti
+Cosmetic.skin_hl_watson	Watson Amelia Kıyafeti
+Cosmetic.visor_hl_nothoughts	Düşünce Yok
+Cosmetic.visor_hl_sweepy	Uykulu
+Cosmetic.visor_hl_smug	Kendini Beğenmiş Aura
+Cosmetic.visor_hl_hmph	Hıh!
+Cosmetic.visor_hl_teehee	Kıkır!
+Cosmetic.visor_hl_bored	Sıkıldım
+Cosmetic.visor_hl_nudge	Dürt Dürt
+Cosmetic.visor_hl_marine	Marine'ın Göz Bandı
+Cosmetic.visor_hl_wrong	Haha Ne Yanlış Olabilir Ki?
+AccountDeleteHelp	Onayla butonuna basarak, tüm Among Us Verilerinin silinmesini talep ediyorsun. Bu işlem 7-14 gün sürecek ve tüm Yıldızların, XP'nin, Fasulyelerin, Podların ve satın alınan Kozmetiklerin silinmesiyle sonuçlanacak. Hesabın tamamen silindikten sonra bu işlemi geri alamayız. Silme işlemi tamamlanana kadar hesabın normal şekilde çalışmaya devam eder.\n\nHerhangi bir hata yaşarsan lütfen support@innersloth.com adresiyle iletişime geç.
+DeleteAccount	Hesabı Sil
+DoNotDeleteAccount	Hesap Silme İşlemini İptal Et
+AccountUnDeleteHelp	Onayla butonuna basarak, hesap silme işlemini durduracaksın. Hesabını Silmek istersen, yeniden talep etmen gerekecek.\n\nHerhangi bir hata yaşarsan lütfen support@innersloth.com adresiyle iletişime geç.
+ConfirmDelete	Onaylamak için DELETE yaz
+ConfirmDeleteAccounts	Bu hesabın ve bağlantılı olanların ({0}) silineceğini anladığını onaylamak için bu kutuyu işaretle.
+ConfirmDeleteAccountsEmpty	Bu hesabın ve bağlantılı olanların silineceğini anladığını onaylamak için bu kutuyu işaretle.
+AccountRequestDelete	Hesap Silme Beklemede
+UserVersionError	Hatalı Sürüm: Bu oda Among Us {0} ile oluşturuldu
+Cosmetic.visor_vr_Vr-Black	Sanal Gerçeklik - Siyah
+Cosmetic.visor_vr_Vr-White	Sanal Gerçeklik - Beyaz
+GameType	Oyun Türü
+GameTypeError	Hata!
+GameTypeClassic	Klasik
+GameTypeHideAndSeek	Saklambaç
+ShowCrewmateNames	İsimleri Göster
+HideActionButton	Gizlen
+HasBeenKilled	Öldürüldü
+Random	Rastgele
+Ghost	Hayalet
+CurrentlyHaunting	Şu Anda İzliyor:
+RoundRobin	Sırayla
+RuleOneCrewmates	Süre bitene kadar hayatta kal.\nGörevleri tamamlamak süreyi azaltır.
+RuleTwoCrewmates	Gizlenmek için havalandırmaları ve Tehlike Ölçerini kullan!
+RuleThreeCrewmates	Süre dolduğunda Katil seni takip edebilir!
+RuleOneImpostor	Mürettebatı süre dolmadan öldür!
+RuleTwoImpostor	Hızlı davran: Görüşün sınırlı ve havalandırmalara erişemezsin.
+RuleThreeImpostor	Son anlarda daha hızlı hareket eder ve hedeflerini bulmana yardımcı ipuçları alırsın!
+RuleOneCrewmatesTitle	Görevleri tamamla
+RuleTwoCrewmatesTitle	İyi saklan
+RuleThreeCrewmatesTitle	Son Saklanma
+RuleOneImpostorTitle	Hızlı öldür
+RuleTwoImpostorTitle	Av
+PetAction	EVCİL HAYVANINI SEV
+EscapeTime	Saklanma Süresi
+FinalEscapeTime	Son Saklanma Süresi
+UseFlashlight	El Feneri Modu
+CrewmateFlashlightSize	Mürettebat El Feneri Boyutu
+ImpostorFlashlightSize	Katil El Feneri Boyutu
+SeekerFinalSpeed	Son Saklanmada Katil Hızı
+SeekerFinalMap	Son Saklanma Arayıcı Haritası
+SeekerPings	Son Saklanma Pingleri
+MaxPingTime	Ping Aralığı
+TagsTitle	Etiketler
+FiltersTitle	Filtreler
+TagFiltersTitle	Filtreler
+FiltersAppliedSingular	{0} Filtre Uygulandı
+FiltersAppliedPlural	{0} Filtre Uygulandı
+TagsFilteredSingular	{0} Etiket Gerekli
+TagsFilteredPlural	{0} Etiket Gerekli
+TagsAppliedSingular	{0} Etiket Uygulandı
+TagsAppliedPlural	{0} Etiket Uygulandı
+TagFiltersHelpFindGame	Filtreler açılır listesinden etiketleri seçerek oyun aramalarını filtreleyebilirsin. Seçtiğin filtreler arama sonuçlarıyla <i>tam olarak</i> eşleşir.\n\nÖrnek: <b>Gündelik</b> ve <b>Uzman</b> seçersen yalnız <b>Gündelik</b> ve <b>Uzman</b> filtreleriyle işaretlenmiş oyunları bulursun.
+TagFiltersHelpCreate	Oyununuzu, oyuncuların bulmasına yardımcı olacak filtrelerle etiketleyebilirsiniz. Seçtiğiniz filtreler arama sonuçlarıyla <i>Tam olarak</i> eşleşir.\n\nÖrnek: Yalnızca <b>Gündelik</b> ve <b>Uzman</b> etiketlerini seçerseniz, iki etiketi de arayan oyuncular oyununuzu görür.
+MapFiltersSelected	{0} Harita Seçildi
+FindGameNeedsRefresh	Filtre ayarları değişti\n\nLütfen yenile
+CreateLabel	Oluştur
+NewGameMode	Yeni Oyun Modu!
+NewModeInfo	Bu nefes kesen Oyun modunda riskler büyük! \nAma bekle - bu sıradan bir Saklambaç değil...
+HideSeekHowToPlayCaptionOne	Çok basit!
+HideSeekHowToPlayCaptionTwo	Mürettebat!
+HideSeekHowToPlayCaptionThree	Katiller!
+HideSeekHowToPlayPageOne	<color=#38F25D><b>Mürettebat:</b></color> Görevleri tamamlayarak süreyi hızlandır, katilden kaç ve süre dolana kadar hayatta kal.\n\n<color=#FF3131><b>Katil:</b></color> Mürettebatı bul ve öldürmeye başla.
+HideSeekHowToPlaySubtextOne	Burada sosyal çıkarım yok, sadece dehşet içinde çığlıklar.
+HideSeekHowToPlayCrewmateInfoOne	Hayatta kalmak için saklanma ve gizlenme becerilerinde ustalaş.
+HideSeekHowToPlayCrewmateInfoTwo	Bu modda Havalandırmaları kullanabilirsin ve Katil yaklaştığında seni uyaran yüksek teknolojili bir Tehlike Metreye sahip olursun. Katilin görüş alanı sınırlıdır; akıllıca davran, havalandırmaları ve vizörleri kullanarak ondan kaç!
+HideSeekHowToPlayImpostorInfoOne	Katiller bu modda Havalandırma kullanamaz, bu yüzden avını yakalamak için hızlı davranman gerekecek. Dışarısı çok karanlık! Neyse ki bir el fenerin var; bu, bir sonraki kurbanlarını bulmana yardımcı olacak.
+HideSeekHowToPlayFinalHide	Sonnn sayyyim. Oyunun son anlarında Katil bir güç artısı alır - daha hızlıdır, özel bir Arama Haritasına sahip olur ve hayatta kalan Mürettebatın yönünü gösteren bir işaret alır.\n\nHızlı düşün ve kazanmak için stratejik olarak kaç!
+HideSeekHowToPlayFlashlightMobile	Işığını yönlendirmek ve Bulabildiğin tüm Mürettebatı öldürmek için ekranının sağ tarafındaki El Feneri sanal joystick'ini kullan!
+HideSeekHowToPlayFlashlightDefault	Işığını yönlendirmek ve Bulabildiğin tüm Mürettebatı öldürmek için farenizi kullanın!
+HideSeekHowToPlayFlashlightConsoles	Işığını yönlendirmek ve Bulabildiğin tüm Mürettebatı öldürmek için Sağ Çubuğu kullan!
+HideSeekHowToPlayFlashlightPlayStation	Işığını yönlendirmek ve Bulabildiğin tüm Mürettebatı öldürmek için Sağ Çubuğu kullan!
+HideSeekHowToPlayFlashlightSwitch	Işığını yönlendirmek ve Bulabildiğin tüm Mürettebatı öldürmek için Sağ Çubuğu kullan!
+OptionUnavailablePublicLobby	Herkese açık lobilerde kullanılamaz
+Cosmetic.nameplate_ballPit	Bir Saat Daha Lütfen
+Cosmetic.nameplate_cafeteria	Seninle oturabilir mıyım?
+Cosmetic.nameplate_deadbodyfound	İhbar Edildi!
+Cosmetic.nameplate_ejected	Çığlığını Kimse Duyamaz
+Cosmetic.nameplate_flagAce	Aseksüel Onur Bayrağı
+Cosmetic.nameplate_flagAgend	Cinsiyetsiz Onur Bayrağı
+Cosmetic.nameplate_flagBi	Biseksüel Onur Bayrağı
+Cosmetic.nameplate_flagGendF	Akışkan Cinsiyet Onur Bayrağı
+Cosmetic.nameplate_flagGendQ	Genderqueer Onur Bayrağı
+Cosmetic.nameplate_flagNonbinary	Non-binary Onur Bayrağı
+Cosmetic.nameplate_flagPan	Panseksüel Onur Bayrağı
+Cosmetic.nameplate_flagPride	Kapsayıcı Onur Bayrağı
+Cosmetic.nameplate_flagLesbian	Lezbiyen Onur Bayrağı
+Cosmetic.nameplate_flagRainbow	Gey Onur Bayrağı
+Cosmetic.nameplate_flagTrans	Trans Onur Bayrağı
+Cosmetic.nameplate_flashlight	Kim Var Orada?
+Cosmetic.nameplate_impostor	Sabotaj Yaklaşıyor
+Cosmetic.nameplate_ninjas	Gölgede Saklanmak
+Cosmetic.nameplate_polus	Polus'ta Takılmak
+Cosmetic.nameplate_reactor	Mürettebat Tepkisi
+Cosmetic.nameplate_ripple	Dalga Etkisi
+Cosmetic.nameplate_seeker	Bir Şüphenin Gölgesi
+Cosmetic.nameplate_shhh	Şşşşşşşşşş
+Cosmetic.pet_nuggetPet	Nugget
+Cosmetic.visor_Candycane	Şeker Baston Avcısı
+Cosmetic.nameplate_candyCanePlate	Noel Şekeri
+Cosmetic.skin_greedygrampaskin	Açgözlü Dede
+Cosmetic.visor_IceBeard	Ben de Bir Buz Adam'ım
+Cosmetic.hat_Igloo	Buz Şapkası
+Cosmetic.hat_Present	Kutu Kafa
+Cosmetic.skin_presentskin	Hediye Kostümü
+Cosmetic.visor_Rudolph	Parlak Burun
+Cosmetic.skin_scarfskin	Sıcacık Atkı
+Cosmetic.hat_Scrudge	Hey Oradaki, Evlat!
+Cosmetic.hat_Snowman	Kardan Kılık
+Cosmetic.nameplate_SnowmiesPlate	Karlı dostlarımla takılıyorum
+Cosmetic.hat_StarTopper	Yıldız benim
+Cosmetic.skin_uglysweaterskin	Çirkin Tembel Hayvan Kazağı
+Cosmetic.nameplate_winterForestPlate	Çam Kokulu
+Cosmetic.nameplate_WrappingPaperPlate	İşte, Paket Bu Kadar!
+Cosmetic.hat_crownBean	Fasulye Baronu
+Cosmetic.hat_crownDouble	Çifte Taç
+Cosmetic.hat_crownTall	Uzun Saltanat
+Cosmetic.hat_wigJudge	Kibirli Kişi
+Cosmetic.hat_wigTall	Pudralı Kişi
+Cosmetic.hat_cashHat	Yüzlükler
+Cosmetic.hat_tinFoil	Bu bir komplooo, dostummm
+Cosmetic.hat_mareLwyd	Ürkütücü At
+Cosmetic.hat_schnapp	Kendine Gel
+Cosmetic.hat_Sorry	Üzgünüm
+Cosmetic.visor_wash	Kir
+Cosmetic.visor_anime	Anime Gözü
+Cosmetic.visor_teary	Ben Yapmadım
+Cosmetic.visor_tvColorTest	Yayın Sonu
+Cosmetic.visor_beautyMark	Güzellik Beni
+Cosmetic.visor_Stealthgoggles	Sinsi Vizör
+Cosmetic.visor_Plsno	hayır lütfen
+Cosmetic.hat_NewYear2023	Yeni Yıl 2023
+Cosmetic.pet_HolidayHamPet	Yılbaşı Hammy
+Cosmetic.skin_Box1skin	Paketlendi
+Cosmetic.skin_BubbleWrapskin	Kırılacak Eşya
+Cosmetic.skin_Burlapskin	Çuval Şıklığı
+Cosmetic.skin_BushSign1skin	Sadece Bir Çalı
+Cosmetic.skin_Horse1skin	Korkunç At Cübbesi
+Cosmetic.skin_Sack1skin	Patates Çuvalı
+Cosmetic.hat_babybean	Fasulye Bebek
+Cosmetic.skin_Astronaut-Blueskin	Astronot - Mavi
+Cosmetic.skin_Astronaut-Cyanskin	Astronot - Açık Mavi
+Cosmetic.skin_Astronaut-Orangeskin	Astronot - Turuncu
+HauntAbilityName	İzle
+RestorePurchases	Satın Alımları Geri Yükle
+StatsHidenSeekGamesCrewmateSurvived	Saklambaç Hayatta Kalınan Oyunlar:\t
+StatsHidenSeekTimesVented	Saklambaçta Kullanılan Havalandırmalar:\t
+StatsTimesPettedPet	Evcil Hayvan Aksiyonları:\t
+StatsImpostorKills_HideAndSeek	Saklambaç Katil Öldürmeleri:	
+StatsFastestCrewmateWin_HideAndSeek	Saklambaç En Hızlı Mürettebat Zaferi:\t
+StatsFastestImpostorWin_HideAndSeek	Saklambaç En Hızlı Katil Zaferi:	
+StatsHideAndSeekImpostorVictory	Saklambaç Katil Zaferleri:	
+StatsHideAndSeekCrewmateVictory	Saklambaç Mürettebat Zaferleri:\t
+SeekButton	Ara
+ScrollList	Kaydırma Listesi
+ScrollNews	Haberleri Kaydır
+AmongUsAnnouncements	Among Us Duyuruları - İngilizce
+Cosmetic.hat_osiris	Osiris'in Miğferi
+Cosmetic.skin_D2Osiris	Osiris'in Zırhı
+Cosmetic.hat_saint14	14 Numaralı Aziz'in Miğferi
+Cosmetic.skin_D2Saint14	Saint-14'ün Zırhı
+Cosmetic.hat_shaxx	Shaxx'ın Miğferi
+Cosmetic.skin_D2Shaxx	Shaxx'in Zırhı
+Cosmetic.hat_titan	Titan'ın Miğferi
+Cosmetic.hat_warlock	Warlock'un Miğferi
+Cosmetic.hat_hunter	Hunter'ın Kapüşonu
+Cosmetic.skin_D2Titan	Titan'ın Zırhı
+Cosmetic.skin_D2Warlock	Warlock'un Zırhı
+Cosmetic.skin_D2Hunter	Hunter'ın Zırhı
+Cosmetic.hat_starhorse	Yıldız At
+Cosmetic.hat_savathun	Savathûn'un Tacı
+Cosmetic.visor_savathun	Savathûn'un Gözleri
+Cosmetic.hat_caiatl	Caiatl'ın Miğferi
+Cosmetic.visor_eliksni	Eliksni Yüz Plakası
+Cosmetic.hat_pyramid	Piramitler
+Cosmetic.visor_erisBandage	Eris Morn'un Bandajı
+Cosmetic.hat_chalice	Calus'un Kadehi
+Cosmetic.pet_D2WormPet	Solucan
+Cosmetic.pet_D2GhostPet	Hayalet
+Cosmetic.nameplate_titan	Titan'ın Gururu
+Cosmetic.nameplate_warlock	Warlock'un Gururu
+Cosmetic.nameplate_hunter	Hunter'ın Gururu
+AnnouncementErrorSubtitle	Eyvah! Duyuru Sabotajı!
+AnnouncementErrorText	Görünüşe göre bir sorun oluştu. En son Among Us bilgilerini ve düzeltmelerini alabilmek için lütfen oyununun çevrimiçi olduğundan ve en son sürüme güncellendiğinden emin ol.\n\nSorun devam ederse support@innersloth.com adresine destek talebi gönder.
+ReadMoreLabel	duyurunun tamamını görüntüle!
+ReturnToList	Listeye dön
+NavigateLinks	Bağlantılarda Gezin
+HttpErrorContextNone	Sunucuya ulaşırken bir sorun oluştu
+HttpErrorContextAuthenticate	Kimlik doğrulanırken bir sorun oluştu
+HttpErrorContextRequestGameCode	Bir oyun kodu bulunurken bir sorun oluştu
+HttpErrorContextFindHostServer	Kurucu sunucu bulunurken bir sorun oluştu
+HttpErrorContextRequestGamesList	Oyun listesi istenirken bir sorun oluştu
+HttpErrorUnknown	Bilinmeyen hata
+HttpErrorBadRequest	Geçersiz istek. Kod: 400
+HttpErrorUnauthorized	Yetkisiz. Kod: 401
+HttpErrorForbidden	Erişim yasak. Kod: 403
+HttpErrorNotFound	Bulunamadı. Kod: 404
+HttpErrorMethodNotAllowed	Yönteme izin verilmiyor. Kod: 405
+HttpErrorRequestTimeout	İstek zaman aşımı. Kod: 408
+HttpErrorTooManyRequests	Çok fazla istek. Kod: 429
+HttpErrorInternalServerError	Sunucu iç hatası. Kod: 500
+HttpErrorBadGateway	Ağ geçidi hatası. Kod: 502
+HttpErrorServiceUnavailable	Service kullanılamıyor. Kod: 503
+HttpErrorGatewayTimeout	Geçit zaman aşımı. Kod: 504
+AgeVerificationTitle	Yaş Doğrulama
+AgeVerificationInfoTitle	Yaş doğrulaması nedir?
+AgeVerificationInfo	Among Us'a erişim sağlamadan önce yaş doğrulaması gereklidir. Doğum tarihinizi saklamıyoruz.
+AgeVerificationMoreInfo	Gizlilik uygulamalarımız hakkında daha fazla bilgi için lütfen şu adresi ziyaret et:\n <link="https://www.innersloth.com/privacy-policy/">https://www.innersloth.com/privacy-policy/</link>
+EditLabel	Düzenle
+VerifyAgeText	Bu tarih doğru doğum tarihin mi?
+Cosmetic.nameplate_flagMlm	MLM Onur Bayrağı
+Cosmetic.nameplate_flagAro	Aromantik Onur Bayrağı
+Cosmetic.visor_chimkin	Tavukçuk
+Cosmetic.hat_rabbitEars	Tavşan Sezonu
+Cosmetic.hat_fishCap	Balıklar Benden Korksun
+Cosmetic.hat_bandanaWBY	İşleri Sarıp Bitir!
+PlayLabel	Oyna
+SettingsLabel	Ayarlar
+NewsLabel	Haberler
+AccountLabel	Hesabım
+CreditsLabel	Emeği Geçenler
+ShopLabel	Mağaza
+InventoryLabel	Envanter
+StatsLabel	İstatistikler
+FriendsLabel	Arkadaşlar
+Cosmetic.hat_starBalloon	Beşte beş
+Cosmetic.visor_shuttershadesWhite	Stunner Güneş Gözlüğü - Beyaz
+Cosmetic.visor_shuttershadesPink	Stunner Güneş Gözlüğü - Radman
+Cosmetic.visor_shuttershadesPurple	Stunner Güneş Gözlüğü - Mor
+Cosmetic.visor_shuttershadesBlue	Stunner Güneş Gözlüğü - Mavi
+Cosmetic.visor_shuttershadesLime	Stunner Güneş Gözlüğü - Yeşil
+Cosmetic.visor_shuttershadesYellow	Stunner Güneş Gözlüğü - Sarı
+Cosmetic.hat_glowstickPink	Sabaha Kadar Parti - Pembe
+Cosmetic.hat_glowstickYellow	Sabaha Kadar Parti - Sarı
+Cosmetic.hat_glowstickCyan	Sabaha Kadar Parti - Açık Mavi
+Cosmetic.hat_glowstickOrange	Sabaha Kadar Parti - Turuncu
+Cosmetic.hat_glowstickPurple	Sabaha Kadar Parti - Mor
+Cosmetic.nameplate_pusheen_01	Tek Gökkuşağı Ne Anlama Geliyor
+Cosmetic.nameplate_pusheen_02	Çilek Tarlaları
+Cosmetic.nameplate_pusheen_03	Donut'larımla Dert Etme
+Cosmetic.nameplate_pusheen_04	Orada Ne Tutuyorsun?
+Cosmetic.hat_pusheenGreyHat	Şapka Pusheen
+Cosmetic.hat_PusheenicornHat	Süper Pusheenicorn
+Cosmetic.hat_pusheenMintHat	Nane Pastel Pusheen
+Cosmetic.hat_pusheenPurpleHat	Leylak Pastel Pusheen
+Cosmetic.hat_pusheenPinkHat	Pembe Pastel Pusheen
+Cosmetic.hat_pusheenSitHat	Sığarsam Otururum
+Cosmetic.hat_pusheenSleepHat	Kedi Uykusu
+Cosmetic.hat_SlothHat	Tembel Hayvan
+Cosmetic.visor_pusheenGorgeousVisor	Muhteşem!
+Cosmetic.visor_pusheenKissyVisor	Öpücük Kedi
+Cosmetic.visor_pusheenKoolKatVisor	Havalı Kedi
+Cosmetic.visor_pusheenOmNomNomVisor	Hapır Hupur
+Cosmetic.visor_pusheenSmileVisor	Pusheen Gülüşü
+Cosmetic.visor_pusheenYaaaaaayVisor	Yaşasııııın
+Cosmetic.skin_Pusheenicornskin	Süper Pusheenicorn
+Cosmetic.skin_PusheenMintskin	Nane Pastel Pusheen
+Cosmetic.skin_PusheenPinkskin	Pembe Pastel Pusheen
+Cosmetic.skin_PusheenPurpleskin	Leylak Pastel Pusheen
+Cosmetic.skin_Slothskin	Tembel Hayvan
+Cosmetic.hat_bearyCold	Brr-Ayı
+EosAccountSilentMergeFail	Among Us hesabın tamamlanırken bir sorun oluştu. Lütfen tekrar dene veya misafir bir Hesap ile devam et. Tüm ilerlemen kaydedilecek ancak Among Us'taki tüm özelliklerin tadını çıkarabilmen için bir Hesap oluşturmanı öneririz.\n\nHesap kurulumu yeniden denensin mi?
+AskForEosAccount	Daha önce oluşturulmuş bir Among Us hesabı var mı? (Epic Online Services Hesabı olarak da bilinir.)\n\nEğer daha önce bu cihazda Among Us oynadıysan, 'Evet' seçeneğini seç.
+KwsCreateFail	Eyvah! Veli izin e-postası gönderilirken bir sorun oluştu. Lütfen tekrar dene veya çevrimdışı modda devam et.\n\nTekrar denensin mi?
+MissingGuardianEmailText	Hesabında veli e-posta adresi eksik. Devam edebilmek için veliden (e-posta yoluyla) izin istemeliyiz. Eğer onay verirlerse, çevrimiçi olarak serbest sohbet'i kullanabilecek ve kullanıcı adını değiştirebileceksin. Bunun için bir yetişkinden yardım iste!
+MiningPit	Maden Ocağı
+Jungle	Orman
+BuildSandcastle	Kumdan Kale Yap
+FishingDock	Rıhtım
+CatchFish	Balık Yakala
+CollectShells	Deniz Kabuklarını Topla
+LiftWeights	Ağırlık Kaldır
+RoastMarshmallow	Marshmallow Kızart
+TestFrisbee	Frizbi At
+CollectSamples	Örnekleri Topla
+CollectVegetables	Sebzeleri Topla
+HoistSupplies	Malzemeleri Yukarı Çek
+MineOres	Maden Cevheri Çıkar
+ReplaceParts	Parçaları Değiştir
+HelpCritter	Yaratığa Yardım Et
+RecRoom	Sıçrama Alanı
+Lookout	Gözetleme Noktası
+Beach	Sahil
+Highlands	Kayalıklar
+SleepingQuarters	Yatakhane
+CrankGenerator	Jeneratörü Çalıştır
+FixAntenna	Anteni Onar
+TuneRadio	Sinyali Bul
+MushroomMixupSabotage	Mantar Karışıklığı Etkinleştirildi: {0}
+MushroomMixupName	Mantar Karışıklığı
+CollectStick	Çubuk Topla
+MineOresMine	Kazma Kullan
+PolishGem	Cevheri Parlat
+ExtractFuel	Yakıt Çıkar
+MonitorMushroom	Mantarı Gözlemle
+WipeSand	Kumu Sil
+PlayVideogame	Video Oyunu Oyna
+CookFish	Balık Pişir
+PrepVegetables	Sebzeleri Hazırla
+LobbyTimerExpiringTitle	Lobinin Süresi Doluyor
+LobbyTimerExpiringMsg	Lobi süresi {0} uzatılsın mı?
+LobbyTimerExpiringOk	Uzat
+LobbyTimerExpiringNo	Kapat
+LobbyTimerExpiringUnit	sn
+LobbyTimerExpiringMsg2	Lobi {0} içinde kapanacak.
+LobbyTimerExpiringHud	Lobi süresinin dolmasına: {0}
+Cosmetic.hat_pickaxe	Iskaladın
+Cosmetic.hat_anchor	Demir Al
+Cosmetic.hat_antenna	Anten Kafa
+Cosmetic.hat_sharkfin	Kara Köpekbalığı
+Cosmetic.hat_lilShroom	Sadece Küçük Bir Mantarcık
+Cosmetic.hat_mushbuns	Düğme kadar sevimli
+Cosmetic.hat_bucket	Kumdan kalenin kralı
+Cosmetic.hat_mushroomBeret	Mantar Beresi
+Cosmetic.hat_fungleFlower	Kötü Kokuda Şık
+Cosmetic.hat_fishingHat	Senin Oltacın Olabilirim
+Cosmetic.hat_killerplant	Beni Seviyor
+Cosmetic.hat_shovel	Kazmayı Seviyorum
+Cosmetic.hat_beachball	Her Şey Dengede
+Cosmetic.hat_bucketHat	Buna Moda Denir
+Cosmetic.hat_mysteryBones	Seçecek Çok Kemik Var
+Cosmetic.visor_doubleeyepatch	Çifte Arrrgh
+Cosmetic.visor_marshmallow	Kızarmış
+Cosmetic.visor_starfish	Sana Yapıştım
+Cosmetic.visor_fishhook	Duyguya kapıldım
+Cosmetic.visor_sunscreenv	SPF Sıfır
+Cosmetic.skin_FishSkinskin	Burada İşler Fena
+Cosmetic.skin_FishingSkinskin	İltifat Avcılığı
+Cosmetic.skin_InnerTubeSkinskin	Yüzme Bilmiyorum
+Cosmetic.skin_LifeVestSkinskin	Aşırıya Kaçıyor
+Cosmetic.nameplate_zipline	Hattın Sonu
+Cosmetic.nameplate_grill	Mangal Ustası
+Cosmetic.nameplate_plant	Bitki Bazlı
+Cosmetic.nameplate_sandcastle	Buna Kum Yiyemem
+Cosmetic.nameplate_cliffs	Tortul Mesele
+ReportNotificationHeader	Among Us'ı güvenli ve samimi bir yer olarak tutmaya yardım ettiğin için teşekkürler!
+ReportNotificationBody	Denetim ekibimiz bildirdiğin bilgileri inceleyecek ve Davranış Kurallarımıza dayanarak uygun olan işlemi yapacaktır.
+ErrorClientTimeout	Sunucuyla bağlantın kesildi. Bu durum sunucu sorunlarından, ağ sorunlarından veya cihaz sorunlarından kaynaklanıyor olabilir. Ağ gücünü kontrol et.\n\nBu durum sık sık yaşanıyorsa, cihazın çok eski olabilir veya minimum sistem gereksinimlerini karşılamıyor olabilir. Farklı bir cihazda oynamayı dene.
+ErrorClientTimeoutConsole	Sunucuyla bağlantın kesildi. Bu durum sunucu sorunlarından veya ağ sorunlarından kaynaklanıyor olabilir. Ağ gücünü kontrol et.
+Cosmetic.hat_NewYear2024	Yeni Yıl 2024
+Cosmetic.nameplate_Celeste	Yukarı ve İleri
+Cosmetic.nameplate_flyingStrawberry	Beni Çabuk Yakala
+Cosmetic.hat_madeline	Madeline'nin Saçı
+Cosmetic.hat_badeline	Badeline'nin Saçı
+Cosmetic.visor_theobeard	Theo'nun Sakalı
+Cosmetic.hat_theohair	Theo'nun Saçı
+Cosmetic.hat_bird	Kuşçuk
+Cosmetic.skin_Theoskin	Theo'nun Teçhizatı
+Cosmetic.skin_MadelineSkinskin	Madeline'in Teçhizatı
+Cosmetic.skin_BadelineSkinskin	Badeline'nin Ceketi
+Cosmetic.pet_Strawb	Uçan Çilek
+Cosmetic.hat_undyne	Adaletin At Kuyruğu
+Cosmetic.hat_floweyGood	En İyi Arkadaşın
+Cosmetic.hat_floweyBad	En Kötü Kabusun
+Cosmetic.hat_spear	Adalet Mızrağı
+Cosmetic.hat_duck	Mürettebatı Taşıyan Kuş
+Cosmetic.nameplate_flowers	Bir Zamanlar
+Cosmetic.nameplate_fight	Zorlu Bir Zaman Geçireceksin
+Cosmetic.skin_Undyneskin	Adaletin Gündelik Kıyafeti
+Cosmetic.skin_Sanskin	Bir Adamın Kapüşonlusu
+Cosmetic.nameplate_battlefield	Bir Dövüşe Girelim
+Cosmetic.hat_castleCrasher	Crasher'ın Miğferi
+Cosmetic.hat_hattyHattington	Hatty Hattington'ın Şapkası
+Cosmetic.hat_alienHominid	Uzaylının Antenleri
+Cosmetic.hat_king	Kingley Tacı
+Cosmetic.visor_hattyHattington	Hatty'nin Lezzetli Gözyaşları
+Cosmetic.visor_king	Kingley Haysiyeti
+Cosmetic.visor_alienHominid	Uzaylı Alt Çenesi
+Cosmetic.skin_KingSkinskin	Kingley Cübbesi
+Cosmetic.skin_HattySkinskin	Hatty'nin Harika Kıyafeti
+Cosmetic.skin_CrusaderSkinskin	Crasher'ın Zırhı
+Cosmetic.nameplate_hourglass	Boşa Harcanacak Zaman Yok
+Cosmetic.nameplate_shadows	Sözleşmen Sona Erdi
+Cosmetic.hat_hatkid	Kid'in Şapkası
+Cosmetic.hat_conductor	Kondüktörün Şapkası
+Cosmetic.hat_mustachegirl	Bıyık Kız'ın Kapüşonu
+Cosmetic.hat_bowkid	Bow Kid'in Fiyongu
+Cosmetic.skin_HatKidSkinskin	Kid'in Pelerini
+Cosmetic.skin_MoustacheKidSkinskin	Bıyık Kız'ın Cübbesi
+Cosmetic.skin_Conductorskin	Kondüktörün Üniforması
+Cosmetic.skin_BowKidskin	Bow Kid'in Elbisesi
+Cosmetic.pet_Crow	Deli Karga
+Cosmetic.visor_mustachegirl	Bıyık Kız'ın Bıyığı
+Cosmetic.nameplate_torch	Geceleri Aydınlat
+Cosmetic.nameplate_dungeonFloor	(Ölene Kadar) Dans Et
+Cosmetic.hat_shopkeeper	Frederick'in Şapkası
+Cosmetic.hat_cadence	Cadence'in Bandanası
+Cosmetic.hat_nocturna	Nocturna'nın At Kuyruğu
+Cosmetic.hat_skull	Onu Az Çok Tanırdım
+Cosmetic.skin_FrederickSkinskin	Frederick'in Kıyafeti
+Cosmetic.skin_CadenceSkinskin	Cadence'in Tabardı
+Cosmetic.skin_Nocturnaskin	Nocturna'nın Kanatları
+Cosmetic.visor_shopkeeper	Frederick'in Keçi Sakalı
+Cosmetic.pet_DancingSkeletonPet	Kemik Sallayan
+Cosmetic.nameplate_knife	Barış Hiçbir Zaman Seçenek Olmadı
+Cosmetic.pet_GoosePet	Kaz
+Cosmetic.hat_bell	Altın Çan
+Cosmetic.hat_goosefloaty	Untitled Goose Simidi
+Cosmetic.hat_gardener	Bahçıvanın Şapkası
+Cosmetic.visor_goose	Kaz Gagası
+Cosmetic.visor_gardenernose	Bahçıvanın Burnu
+Cosmetic.visor_wimpglasses	Korkağın Gözlükleri
+Cosmetic.skin_GardenerSkin1skin	Bahçıvanın Ekipmanı
+Cosmetic.skin_Wimpskin	Korkağın Gardırobu
+Cosmetic.hat_shiitakeHat	İşaretli Yer
+Cosmetic.hat_mushmuffsHat	Lo-Fi Fungle Ritimleri
+Cosmetic.hat_shrapnelHat	Zemini Cesetle Buluştur
+Cosmetic.visor_mushroomeyesVisor	Spor Görüşü
+Cosmetic.visor_animesunglassesVisor	Keskin Görünüş
+Cosmetic.visor_starsunglassesmintVisor	Yıldız Gözlü - Nane
+Cosmetic.visor_heartsunglassesgoldVisor	Seni Görmek Ne Güzel - Sarı
+Cosmetic.nameplate_binocularsNameplate	Fungle Devriyesi
+Cosmetic.nameplate_DeadSunsetNameplate	Günün Sonunda
+Cosmetic.skin_Skins14_5skin	Fungle'a Hazır
+Cosmetic.hat_lny_soupSpoon	Güzel Çorba
+Cosmetic.hat_lny_lantern	Yolu Aydınlat
+Cosmetic.hat_lny_dancerHead	Hattın en önü
+Cosmetic.hat_lny_dancerBody	Seninle Ortada Sıkışıp Kaldım
+Cosmetic.hat_lny_dancerTail	Sondan Gelmek
+Cosmetic.nameplate_lny_monkey	Maymun yılı
+Cosmetic.nameplate_lny_tiger	Kaplan yılı
+Cosmetic.nameplate_lny_horse	At yılı
+Cosmetic.nameplate_lny_goat	Keçi yılı
+Cosmetic.nameplate_lny_rooster	Horoz yılı
+Cosmetic.nameplate_lny_snake	Yılan yılı
+Cosmetic.nameplate_lny_dragon	Ejderha yılı
+Cosmetic.nameplate_lny_boar	Yaban domuzu yılı
+Cosmetic.nameplate_lny_dog	Köpek yılı
+Cosmetic.nameplate_lny_rabbit	Tavşan yılı
+Cosmetic.nameplate_lny_ox	Öküz yılı
+Cosmetic.nameplate_lny_cat	Kedi yılı
+Cosmetic.nameplate_lny_rat	Sıçan yılı
+Cosmetic.nameplate_lny_lanterns	Bütün ışıklar
+Cosmetic.nameplate_lny_incense	Tütsü Keyfi
+Cosmetic.skin_lny_dragonDancer	Dans Et Ejderha, Dans Et
+Cosmetic.nameplate_lny_beanDragon	Fasulye Ejderhasının Efsanesi
+Cosmetic.nameplate_lny_clouds	Bereketli Hava
+Cosmetic.nameplate_lny_redPackets	Bol Bol Yağdır
+Cosmetic.pet_lny_dragon	Skeld'in İssizliği
+Cosmetic.hat_lny_ox	İnatçı Öküz
+Cosmetic.hat_lny_dog	Yanlış Kapıyı Çalmak
+Cosmetic.hat_lny_horse	Komşum Olur Musun
+Cosmetic.hat_lny_pig	Saçma Domuz
+Cosmetic.hat_lny_rat	Gıcır Gıcır
+Cosmetic.hat_lny_cat	Miyav mı?
+Cosmetic.hat_lny_monkey	Kulak Kesildim
+Cosmetic.hat_lny_rooster	Acılı Kanat
+Cosmetic.hat_lny_goat	G.O.A.T. (En İyisi)
+Cosmetic.hat_lny_dragon	Ejderha İşlerinden Uzak Dur
+Cosmetic.hat_lny_tiger	Kaplanın kulağı
+Cosmetic.hat_lny_rabbit	18 Ayar Havuç
+Cosmetic.visor_lny_rat	Peyniri Kim Kesti
+Cosmetic.visor_lny_snake	Tıssssssss
+Cosmetic.visor_lny_pig	Domuz Radyo
+Cosmetic.visor_lny_tiger	Haydi Kaplan, Göster Kendini
+Cosmetic.visor_lny_dragon	Ya Ejderha Olsaydı, Düşünsene
+Cosmetic.nameplate_lny_goldCrewmate	Bol Şans
+Cosmetic.nameplate_lny_goldImpostor	Altın Talihsizlik
+AprilFoolsModeToggle	1 Nisan Modu (Sınırlı Kozmetikler)
+ErrorAuthNonceFailure	Sabotaj! Among Us sunucuları seni doğrularken bir sorunla karşılaştı. Lütfen tekrar dene.\n\nSorun devam ederse lütfen bize bir <link="https://innersloth.zendesk.com/hc/en-us/requests/new">destek talebi</link> gönder.
+Cosmetic.nameplate_crewmatesBlue	Ateşli Takım - Mavi
+Cosmetic.nameplate_crewmatesRed	Ateşli Takım - Kırmızı
+Cosmetic.nameplate_horseHeaven	Artık Atlarla Sakalaşmıyoruz
+Cosmetic.nameplate_horsemateField	Çayır Keyfi
+Cosmetic.hat_fluffyHat	Rahat Palyaço
+Cosmetic.hat_topHatMinimate	Mini Şık Mürettebat
+Cosmetic.hat_triplePartyHat	Üçlü Parti
+Cosmetic.visor_happyMouthNote	Eğleniyorum
+Cosmetic.visor_thatFace	M E R H A B A
+Cosmetic.hat_bb1_bucketHatBee	Buna Moda Denir - Arı
+Cosmetic.hat_bb1_bucketHatBlack	Buna Moda Denir - Siyah
+Cosmetic.hat_bb1_bucketHatCamo	Buna Moda Denir - Kamuflaj
+Cosmetic.hat_bb1_bucketHatFlowers	Buna Moda Denir - Çiçekli
+Cosmetic.hat_bb1_bucketHatWhite	Buna Moda Denir - Haki
+Cosmetic.hat_bb1_bunnyBlack	Tavşan Sezonu - Siyah
+Cosmetic.hat_bb1_sunHatGreen	Güneşli Günler Geldi - Nane
+Cosmetic.hat_bb1_sunHatYellow	Güneşli Günler Geldi - Sarı
+Cosmetic.hat_bb1_lilShroomRed	Biraz Mantar Adam - Kırmızı
+Cosmetic.hat_bb1_lilShroomBlue	Biraz Mantar Adam - Mavi
+Cosmetic.hat_bb1_lilShroomGlowing	Biraz Mantar Adam - Parıltı
+Cosmetic.skin_bb1_rainbowTube	Yüzme Bilmiyorum - Gökkuşağı
+Cosmetic.skin_bb1_fungleDress	Çiçek Açıyor
+Cosmetic.nameplate_bb1_disco	Sonunda...Cuma
+Cosmetic.nameplate_bb1_hackerman	Ana Sisteme Giriliyor
+Cosmetic.nameplate_bb1_ram	Koç Gibi Sonuçlar
+Cosmetic.nameplate_bb1_rave	Çılgınca Bir Yorum
+Cosmetic.nameplate_bb1_zen	Zen Oldum!
+ViewLabel	Görüntüle
+ViewingLabel	Oyun Ayarlarını Görüntüle...
+RoomCodeLabel	Oda Kodu
+RoomCodeCopied	Oda Kodu Kopyalandı!
+RoomSettingsLabel	Oda Ayarları
+ModeLabel	Hazır Ayar
+PrivacyLabel	Gizlilik
+CapacityLabel	Kapasite
+GameSettingsLabel	Oyun Ayarları
+RoleSettingsLabel	Rol Ayarları
+GamePresetsLabel	Oyun Hazır Ayarları
+GamePresetsDescription	Lobiniz için önerilen ayarları uygula.
+GamePresetsPopupTitle	Uyarı!
+GamePresetsPopupText	Oyun ayarlarında yaptığınız değişiklikler seçilen hazır ayarla değiştirilecek!
+GamePresetsPopupContinue	Yine De Devam Et
+GamePresetsPopupBack	Geri Dön
+StandardRulesPresetDescription	Dengeli oyun ayarları ve roller olmadan kullanılan hazır ayar.
+RolesRulesPresetDescription	Roller içeren bir lobi için önerilen ayarlar.
+StandardRulesPresetDescriptionHideAndSeek	El feneri görüşü kapalıyken ideal Saklambaç Ayarları için kullanılan hazır ayar.
+FlashlightRulesPresetDescription	Mürettebatın el feneri görüşüne sahip olduğu dengeli Oyun Ayarları için kullanılan hazır ayar.
+GameSettingsDescription	Oyun lobinizin ayrıntılı ayarlarını düzenleyin.
+RoleSettingsDescription	Oyun lobinizin rol ayarlarını düzenleyin.
+GameModeStandard	Temel Ayarlar
+GameModeStandardRoles	Bol Rollü
+GameModeFlashlight	El Fenerleri
+GameModeCustom	Özel
+GameModeStandardSeek	Zifiri Karanlık
+ImpostorsCategory	Katiller
+RolesCategory	Roller
+MeetingsCategory	Toplantılar
+PlayersCategory	Mürettebat
+TasksCategory	Görevler
+InfoLabel	Bilgi
+RoleQuotaLabel	Rol Sayıları
+OverviewCategory	Genel Bakış
+LobbyChangeSettingNotification	{0}, {1} olarak ayarlandı.
+LobbyChangeSettingNotificationRole	{0}, {1} olarak ayarlandı, Olasılık: {2}.
+CrewmateRolesHeader	Mürettebat Rolleri
+ImpostorRolesHeader	Katil Rolleri
+LocalLobbyLabel	Yerel Lobi
+NumberRoleHeader	Rol Sayısı
+ChanceRoleHeader	Olasılık %
+WaitingForPlayers	Oyuncular Bekleniyor
+FinalHideCategory	Son Saklanma
+QCLobbyRoleNoisemakers	Gürültücüler?
+QCLobbyRoleTrackers	Takipçiler?
+QCLobbyRolePhantoms	Sinsiler?
+QCSelfWasTracking	{0}'i takip ediyordum
+QCSelfGoingToNoisemaker	Gürültücüye gidiyordum
+QCSelfSawRoleInLocation	{0} kişisini {1} kısmında gördüm
+NoisemakerRole	Gürültücü
+NoisemakerBlurb	Öldürüldüğünde alarm gönder
+NoisemakerBlurbMed	Öldürüldüğünde konumunu tüm Mürettebata bildir.
+NoisemakerBlurbLong	Gürültücü sıradan bir Mürettebat Rolü değildir. Diğer Roller gibi kullanabileceği bir yeteneği yoktur. Bunun yerine bir Katil tarafından öldürüldüğünde otomatik olarak alarm gönderir. Bu alarm Katili paniğe sürükler. Arkadaşlarının suç mahalline koşup katili yakalamaya ve ölümünün intikamını almaya çalışmasını izle!
+NoisemakerImpostorAlert	Katiller alarm alır
+NoisemakerAlertDuration	Alarm süresi
+PhantomAbility	Yok Ol
+PhantomAbilityUndo	Görünür Ol
+PhantomRole	Sinsi
+PhantomBlurb	Görünmez ol
+PhantomBlurbMed	Gizlice hareket etmek veya bir cinayetten kaçmak için görünmez ol.
+PhantomBlurbLong	Sinsi, yakalanmadan bir Mürettebata gizlice yaklaşmak veya suç mahallinden ayrılmak için görünmez olabilir. Görünmezken öldüremez ama merdivenleri ve halat hatlarını kullanabilir. Görünmez olmak ve tekrar görünür olmak büyük bir duman bulutu oluşturur; bu yüzden bölgede Mürettebat olmadığından emin ol! Görünmezlik sonsuza kadar sürmez, bu yüzden yeteneği doğru zamanda kullan.
+PhantomCooldown	Görünmezlik Bekleme Süresi
+PhantomDuration	Görünmezlik Süresi
+TrackerRole	Takipçi
+TrackerAbility	TAKİP ET
+TrackerAbilityUndo	TAKİBİ BIRAK
+TrackerBlurb	Haritanla bir Mürettebatı takip et
+TrackerBlurbMed	Bir Mürettebatın üzerine takip cihazı yerleştir ve\nhareketlerini Haritanda izle.
+TrackerBlurbLong	Takipçi, bir Mürettebatın konumunu mini haritasında görebilir. Takip cihazını yerleştirmek için önce başka bir Mürettebatın yanında olması gerekir. Diğer Mürettebata yaklaşırken fazla şüpheli görünmemeye dikkat et. Takip yalnızca birkaç saniye sürer, bu yüzden hedefini dikkatli seç. Ayrıca mini haritaya çok uzun süre bakarken yakalanma; bu seni bir Katil karşısında savunmasız bırakır!
+TrackerCooldown	Takip Bekleme Süresi
+TrackerDuration	Takip Süresi
+TrackerDelay	Takip Gecikmesi
+RolesHelp_Noisemaker_01	Gürültücü sıradan bir Mürettebat Rolü değildir. Diğer Roller gibi kullanabileceği bir yeteneği yoktur. Bunun yerine bir Katil tarafından öldürüldüğünde otomatik olarak alarm gönderir.
+RolesHelp_Noisemaker_02	Bu alarm Katili paniğe sürükler. Arkadaşlarının suç mahalline koşup katili yakalamaya ve ölümünün intikamını almaya çalışmasını izle!
+RolesHelp_Tracker_01	Takipçi, bir Mürettebatın konumunu mini haritasında görebilir. Takip cihazını yerleştirmek için önce başka bir Mürettebatın yanında olması gerekir. Diğer Mürettebata yaklaşırken fazla şüpheli görünmemeye dikkat et.
+RolesHelp_Tracker_02	Takip yalnızca birkaç saniye sürer, bu yüzden hedefini dikkatli seç. Ayrıca mini haritaya çok uzun süre bakarken yakalanma; bu seni bir Katil karşısında savunmasız bırakır!
+RolesHelp_Phantom_01	Sinsi, yakalanmadan bir Mürettebata gizlice yaklaşmak veya suç mahallinden ayrılmak için görünmez olabilir. Görünmezken öldüremez ama merdivenleri ve halat hatlarını kullanabilir.
+RolesHelp_Phantom_02	Görünmez olmak ve tekrar görünür olmak büyük bir duman bulutu oluşturur; bu yüzden bölgede Mürettebat olmadığından emin ol! Görünmezlik sonsuza kadar sürmez, bu yüzden yeteneği doğru zamanda kullan.
+HostYouLabel	(Sen!)
+HostNounLabel	Kurucu:
+RoleSettingsAll	TÜMÜ
+QCCoreSettings	Çekirdek Ayarlar Hazır Ayarı Kullanılsın mı?
+QCRolesGalore	Bol Roller Hazır Ayarı Kullanılsın mı?
+QCPitchDark	Zifiri Karanlık Hazır Ayarı Kullanılsın mı?
+QCFlashlight	El Fenerleri Hazır Ayarı Kullanılsın mı?
+QCPleaseWait	Lütfen başlatmak için bekle
+QCWaitMinute	Lütfen başlatmak için bir dakika bekle
+QCLobbyClosing	Lobi yakında kapanıyor
+QCChangeCosmetics	Kozmetiklerimi değiştirmem lazım
+QCWaitingPlayers	Daha fazla oyuncu bekleniyor…
+QCLetsWaitPlayers	Daha fazla oyuncu bekleyelim mi?
+Cosmetic.hat_nott	Nott'un Kapüşonu
+Cosmetic.hat_chetney	Chetney'ın Saç Bandı
+Cosmetic.hat_jester	Jester'ın Boynuzları
+Cosmetic.hat_laudna	Laudna'nın Saçı
+Cosmetic.hat_molly	Mollymauk'un Boynuzları
+Cosmetic.hat_artagan	Artagan'ın Saçı
+Cosmetic.hat_fearne	Fearne'ın Saçı
+Cosmetic.hat_vax	Vax'ın Saçı
+Cosmetic.hat_fcg	FCG'nin Kafası
+Cosmetic.hat_sprinkle	Sprinkle "İyi"
+Cosmetic.hat_orthax	Orthax Belirdi
+Cosmetic.hat_scanlan	Scanlan'ın Eli
+Cosmetic.nameplate_eyes	Lucien'in Dokuz Gözü
+Cosmetic.nameplate_cupcake	Lezzet Tozu
+Cosmetic.nameplate_moons	Exandria Üzerinde Aylar
+Cosmetic.nameplate_tea	Caduceus ile Çay Saati
+Cosmetic.pet_Pate	Paté
+Cosmetic.skin_Nott	Nott'un Pelerini
+Cosmetic.skin_Chetney	Chetney'nin Eşofmanı
+Cosmetic.skin_Jester	Jester'ın Elbisesi
+Cosmetic.skin_Laudna	Laudna'nın Elbisesi
+Cosmetic.skin_Molly	Mollymauk'un Kıyafeti
+Cosmetic.skin_artagan	Artagan'ın Pelerini
+Cosmetic.skin_Fearne	Fearne'ün Elbisesi
+Cosmetic.skin_Vax	Vax'ın Zırhı
+Cosmetic.visor_nott	Nott'un Maskesi
+Cosmetic.visor_chetney	Chetney'ın Kaşları
+Cosmetic.visor_artagan	Artagan'ın İnanılmaz Kaşları
+GuardianNewPermissionUpdate	Oyunun {0} sürümü itibarıyla, yeni çocuk güvenliği yasalarının getirdiği gereksinimler nedeniyle, tüm Çocuk Hesapları için Among Us'a tam erişim sağlamak adına bir ebeveyn veya veli izni gerekmektedir. Oyun Verileriniz ve eşyalarınız bundan etkilenmemiştir, ancak hesabınıza tam erişim sağlayabilmeniz için önce incelenmesi gerekmektedir.\n\nEbeveyniniz veya veliniz izin verene kadar geçici olarak kısıtlanmış bir Hesapta Oynamaya Devam Edebilirsiniz. Hesabınıza zaten bağlı bir ebeveyn veya veli e-postası varsa, aşağıda görünecektir.
+Cosmetic.skin_Edgeworth	Miles Edgeworth'ün Takımı
+Cosmetic.hat_Edgeworth	Miles Edgeworth'ün Saç Modeli
+Cosmetic.hat_paws_panda	Bambu Kafa
+Cosmetic.hat_paws_spaceDog	Bir Numaralı Köpek
+Cosmetic.hat_paws_fish	Oltaya takıldı
+Cosmetic.hat_paws_raccoon	Sinsbuz
+Cosmetic.hat_paws_turtle	Kabuk Şoku
+Cosmetic.hat_paws_foxGrey	Fokstrot Dansı - Gri
+Cosmetic.hat_paws_antlers	Boynuz Kafa
+Cosmetic.hat_paws_opossum	Bataklık Kedisi
+Cosmetic.nameplate_paws_fur	Tüylü Hatırlatma
+Cosmetic.nameplate_paws_jaguar	Beni Fark Ettiler
+Cosmetic.nameplate_paws_feathers	Sürü Halinde
+Cosmetic.nameplate_paws_scales	Duvarlara Tırmanış
+Cosmetic.skin_paws_opossum	Çöp Dalgıcısı
+Cosmetic.skin_paws_parrot	Uçuş Takımı
+Cosmetic.skin_paws_raccoon	Küçük Yaramaz
+Cosmetic.skin_paws_foxGrey	Tilki Takımı - Gri
+Cosmetic.visor_paws_sacabambaspis	Ağız Açık
+Cosmetic.visor_paws_parrotBeak	Gaga Performansı
+Cosmetic.visor_paws_bone	Afiyet Kemik
+Cosmetic.visor_paws_carrot	Seni Daha İyi Görebilmek İçin
+Cosmetic.visor_paws_raccoon	Çöp Konteyneri Haydutu
+Cosmetic.hat_claws_spaceDog	Köpek İş Başında
+Cosmetic.hat_claws_frog	Vırakladı
+Cosmetic.hat_claws_moose	Hızlı ve Geyik
+Cosmetic.hat_claws_dragonRed	Ne Ejderha Ama - Kırmızı
+Cosmetic.hat_claws_bullHorns	İnanılmaz Boğa
+Cosmetic.hat_claws_foxOrange	Fokstrot Dansı - Turuncu
+Cosmetic.hat_claws_squid	Kalamar Takası
+Cosmetic.hat_claws_kuduHorns	Kudu Biraz Sessiz Olur Musun Lütfen?
+Cosmetic.hat_claws_buffaloHorns	Bufalo Bufalo Bufalo
+Cosmetic.hat_claws_hippo	İkiyüzlü Su Aygırı
+Cosmetic.nameplate_claws_spaceCat	Uzay Kedi Takımı
+Cosmetic.nameplate_claws_spaceDog	Uzay Köpek Takımı
+Cosmetic.nameplate_claws_tigerPrint	Harikasın
+Cosmetic.nameplate_claws_lilypad	Nilüfer Kürek
+Cosmetic.pet_claws_spaceCat	Uzay Kedisi
+Cosmetic.skin_claws_stripes	Ürkütücü Simetri
+Cosmetic.skin_claws_squid	Kafadanbacaklı
+Cosmetic.skin_claws_dragonRed	Ejderha Düşüşü - Kırmızı
+Cosmetic.skin_claws_frogSuit	Hemen Zıpla
+Cosmetic.skin_claws_hoofed	Toynaklı Adımlar
+Cosmetic.skin_claws_foxOrange	Tilki Takımı - Turuncu
+Cosmetic.visor_claws_knife	Göster Bakalım Nelerin Var
+Cosmetic.visor_claws_smallMuzzle	Havlaması Isırmasından Beter
+Cosmetic.visor_claws_whiskers	Kedinin Miyavlaması
+Cosmetic.visor_claws_bullRing	Burun Halkası
+Cosmetic.hat_NewYear2025	Yeni Yıl 2025
+Cosmetic.visor_slothMask	İki Haneli Tembel Hayvan
+LoadingBarGameStart	Oyun Yükleniyor...
+LoadingBarGameStartWaitingPlayers	Diğer oyuncular bekleniyor...
+ServerLabel	Bölge
+JoinLobby	Oyuna Katıl
+ChatLabel	Sohbet
+NoneLowercaseLabel	yok
+ToolTipDefault	Aşağıdaki ayarlarla lobinizi özelleştirin.
+ToolTipClassic	Mürettebata karışmış Katiller var!\nŞüpheli olanı bulun ve oylamayla atın.
+ToolTipHide	Kedi fare oyununun en heyecanlı hali.\nArayıcıya yakalanmayın!
+ToolTipCapacity	Lobiye katılabilecek en fazla oyuncu sayısı.
+ToolTipServer	Oyunun oluşturulacağı sunucu bölgesi.
+ToolTipCrossplay	Her platformdaki oyuncular lobiye katılabilir.
+ToolTipNoCrossplay	Yalnızca kendi platformunuzdaki oyuncular lobiye katılabilir.
+ToolTipLanguage	Oyun içi konuşmalarda kullanılacak dil.
+ToolTipSkeld	Skeld: birden fazla oda ve koridoru olan orta büyüklükte bir gemi.
+ToolTipMIRA	MIRA HQ: uzun koridorları ve tamamen bağlı havalandırma sistemi olan küçük bir harita.
+ToolTipPolus	Polus: iç ve dış alanlara sahip, orta büyüklükte bir gezegen üssü.
+ToolTipAirship	Airship: saklanacak veya bir Katil tarafından köşeye sıkıştırılacak pek çok farklı odası olan büyük bir harita.
+ToolTipFungle	Fungle: güneşli bir plajı, gizemli ormanı ve yüksek kayalıkları olan büyük bir ada.
+ConfirmSettings	Onayla Ayarlar
+ConfirmSettingsTooltip	Aşağıdaki ayarlarla bir lobi oluşturuyorsun:
+EnterCodeElipsis	Kod gir...
+ToolTipChatTab	Oyun içi sohbet penceresinin ayarlarını özelleştirin.
+DropshipsLabel	Oda Çevrimiçi
+FiltersActive	filtre etkin
+FiltersActiveAlt	{0} filtre etkin
+ClearFilters	Filtreleri Temizle
+MoreLabel	Daha Fazla...
+HostNounEmpty	Kurucu
+FilterLow	Düşük
+FilterMed	Orta
+FilterHigh	Yüksek
+FilterVeryHigh	Çok Yüksek
+FilterLong	Uzun
+FilterNone	Yok
+RefreshLabel	Yenile
+JoinGameLabel	Oyuna Katıl
+FilterClearText	Seçtiğiniz tüm filtreleri temizlemek istediğinize emin misiniz?
+MatchesFoundLabel	Eşleşme Bulundu!
+MatchesFoundLabelAlt	{0} Eşleşme Bulundu!
+FilterGameTooltip	Oyun moduna göre filtrele.
+FilterMapTooltip	Bir veya daha fazla haritaya göre filtrele.
+FilterImpostorTooltip	Katil sayısına göre filtrele.
+FilterRoleTooltip	Lobide rol bulunup bulunmadığına göre filtrele.
+FilterSpeedTooltip	Karakter hareket hızına göre filtrele.
+FilterKillCDTooltip	Katilin yeniden öldürmeden önce beklemesi gereken süre.
+FilterVotingTooltip	Oyuncuların toplantıda oy kullanmak için sahip olduğu süre.
+FilterVisualTaskTooltip	Açıkken, belirli görevler tamamlandığında tüm oyuncular bunu görür.
+FilterAnonVotesTooltip	Açıkken, toplantılarda kimin kime oy verdiği gösterilmez.
+FilterConfirmEjectTooltip	Açıkken, atılan Mürettebatın Katil olup olmadığı açıklanır.
+FilterCrossplayTooltip	Tüm platformlardaki veya yalnızca kendi platformunuzdaki lobileri göster.
+FilterDefaultTooltip	Aşağıdaki filtrelerle aramanızı daraltın.
+FilterFlashlightTooltip	Açıkken, oyuncuların farklı yönlere çevrilebilen bir ışığı olur.
+FilterHidingTimeTooltip	Saklambaç'ın ilk aşamasının süresi.
+FilterFinalTimeTooltip	Saklambaç'ın son aşamasının süresi.
+FilterMaxVentTooltip	Mürettebatın havalandırmayı kullanabileceği sayı.
+FilterBeginner	Başlangıç
+FilterIntermediate	Orta Seviye
+FilterExpert	Uzman
+FilterTag	Etiket
+FilterTagTooltip	Lobinin etiketine göre filtrele.
+TooltipTag	Belirli bir yetenek seviyesindeki oyunculara hitap etmek için bir etiket ekle.
+SelectedLabel	SEÇİLEN:
+TooltipSpeedInfo	<b>Düşük:</b> 0.5-0.75x	<b>Yüksek:</b> 1.75-2.25x\n<b>Orta:</b> 1.0-1.5x	<b>Ç. Yüksek:</b> 2.5-3.0x
+TooltipKillCDInfo	<b>Düşük:</b> 10-20sn	<b>Yüksek:</b> 37.5-47.5sn\n<b>Orta:</b> 22.5-35sn	<b>Ç. Yüksek:</b> 50-60sn
+TooltipVotingInfo	<b>Düşük:</b> 0-60sn	<b>Yüksek:</b> 150-210sn\n<b>Orta:</b> 75-135sn	<b>Ç. Yüksek:</b> 225-300sn
+TooptipHidingTimeInfo	<b>Düşük:</b> 160-180sn	<b>Yüksek:</b> 260-300sn\n<b>Orta:</b> 200-240sn
+TooltipFinalTimeInfo	<b>Düşük:</b> 30-45sn	<b>Yüksek:</b> 75-95sn\n<b>Orta:</b> 50-70sn	<b>Ç. Yüksek:</b> 100-120sn
+FilterNoMaps	Harita seçilmedi.
+Cosmetic.hat_kamurocho_ichiban	Ichiban Kasuga'nın Saçı
+Cosmetic.hat_kamurocho_ono	Ono Michio'nun Şapkası
+Cosmetic.hat_kamurocho_cinderella	24 Saat Cinderella Bandanası
+Cosmetic.hat_kamurocho_helmet	MAJIMA İnşaat Miğferi
+Cosmetic.hat_kamurocho_majima	Goro Majima'nın Saçı
+Cosmetic.hat_kamurocho_pirate	Majima Deniz Kurdu Tarzı - Şapka
+Cosmetic.hat_kamurocho_kazuma	Kazuma Kiryu'nun Saçı
+Cosmetic.nameplate_kamurocho_dragon	Dojima'nın Ejderhası
+Cosmetic.nameplate_kamurocho_hero	Yokohama'nın Kahramanı
+Cosmetic.nameplate_kamurocho_shimano	Shimano'nun Kuduz Köpeği
+Cosmetic.nameplate_kamurocho_welcome	Kamurocho
+Cosmetic.nameplate_kamurocho_nights	Yokohama Geceleri
+Cosmetic.skin_kamurocho_tropical	Ichiban Kasuga'nın Hawaii Gömleği
+Cosmetic.skin_kamurocho_cinderella	24 Saat Cinderella Takımı
+Cosmetic.skin_kamurocho_majima	Goro Majima'nın Ceketi
+Cosmetic.skin_kamurocho_ichiban	Ichiban Kasuga'nın Takımı
+Cosmetic.skin_kamurocho_kazuma	Kazuma Kiryu'nun Takımı
+Cosmetic.skin_kamurocho_saejima	Taiga Saejima'nın Ceketi
+Cosmetic.skin_kamurocho_zhao	Tianyou Zhao'nun Ceketi
+Cosmetic.skin_kamurocho_pirate	Majima Deniz Kurdu Tarzı - Ceket
+Cosmetic.skin_kamurocho_akiyama	Shun Akiyama'nın Ceketi
+Cosmetic.visor_kamurocho_eyepatch	Goro Majima'nın Göz Bandı
+Cosmetic.visor_kamurocho_glasses	Tianyou Zhao'nun Gözlüğü
+MaxFilters	Maksimum filtreler etkin
+Cosmetic.hat_racing_fungle	Fungle Takımı - Miğfer
+Cosmetic.skin_racing_fungle	Fungle Takımı - Takım
+Cosmetic.hat_racing_skeld	Skeld Takımı - Miğfer
+Cosmetic.skin_racing_skeld	Skeld Takımı - Takım
+Cosmetic.hat_racing_mira	Mira Takımı - Miğfer
+Cosmetic.skin_racing_mira	Mira Takımı - Takım
+Cosmetic.hat_racing_polus	Polus Takımı - Miğfer
+Cosmetic.skin_racing_polus	Polus Takımı - Takım
+Cosmetic.hat_racing_airship	Airship Takımı - Miğfer
+Cosmetic.skin_racing_airship	Airship Takımı - Takım
+Cosmetic.hat_racing_bald	Artık Kelsin
+Cosmetic.visor_racing_goggles	Yarış Gözlüğü
+Cosmetic.pet_racing_beanCar	Fasulye Araba
+Cosmetic.nameplate_racing_beanCar	Mitos, Efsane
+Cosmetic.nameplate_bsb2_notes	Kendine Not
+Cosmetic.nameplate_bsb2_error	HATAHATAHATA
+Cosmetic.nameplate_bsb2_frame	Bana Komplo Kuruldu!
+Cosmetic.nameplate_bsb2_breach	Bu Biraz İhlal Sayılır
+Cosmetic.skin_bsb2_pompous	Kibirli Kıyafet
+Cosmetic.skin_bsb2_powdered	Balo güzeli
+Cosmetic.hat_bsb2_watermelon	Her Şey Dengeyle İlgili - Karpuz
+Cosmetic.hat_bsb2_beretBlack	Ya Benim Berem Ya Hiç - Siyah
+Cosmetic.hat_bsb2_beretBlue	Ya Benim Berem Ya Hiç - Mavi
+Cosmetic.hat_bsb2_beretPink	Ya Benim Berem Ya Hiç - Pembe
+Cosmetic.visor_bsb2_noteSad	Kendine Not - Üzgün
+Cosmetic.visor_bsb2_noteSmile	Kendine Not - Mutlu
+Cosmetic.visor_bsb2_bandage	Küçük Bir Yaram Var
+Cosmetic.visor_bsb2_starGlassesPurple	Yıldız Gözler - Mor
+Cosmetic.visor_bsb2_heartGlassesRed	Seni Görmek Ne Güzel - Macenta
+Cosmetic.skin_bsb2_scarfYellowGreen	Sıcacık Atkı - Sarı-Yeşil
+Cosmetic.skin_bsb2_scarfSepia	Sıcacık Atkı - Sepya
+Cosmetic.hat_bsb2_bowRed	Ve Benim Kurdelem Seninle - Kırmızı
+Cosmetic.hat_bsb2_bowPink	Ve Benim Kurdelem Seninle - Pembe
+Cosmetic.hat_bday_cake	Pasta Kafa
+XboxCommsMultiplayerError	Hesabının oyunun çevrimiçi özelliklerine erişim izni yok.
+XboxCommsUGError	Hesabının kullanıcı tarafından oluşturulan içerik ayarları, Oyunun çevrimiçi özelliklerine erişmeni engelliyor.
+XboxCommsCreateGameError	Hesabının iletişim ayarları, çevrimiçi oyunlar oluşturmanı engelliyor.
+XboxCommsSearchError	Hesabının iletişim ayarları, çevrimiçi oyunlar aramanı engelliyor.
+XboxCommsJoinError	Hesabının iletişim ayarları, çevrimiçi oyunlara katılmanı engelliyor.
+DetectiveRole	Dedektif
+DetectiveAbility	Sorgula
+DetectiveAbilityAlt	Sorgula
+DetectiveAbilityNotes	Notlar
+DetectiveBlurb	Bilgi topla. Cinayetleri çöz.
+DetectiveBlurbMed	Notlara bilgi ekle.\nMürettebatı Sorgula.
+DetectiveNotesEmpty	Bir cinayet işlenir işlenmez soruşturmaya başlayabilirim...
+DetectiveNearLocation	{0} yakınında
+RolesHelp_Detective_01	Dedektif, cinayetleri çözmede usta olan bir Mürettebattır! Notları ile her cinayet hakkında önemli bilgileri kaydedebilir.
+RolesHelp_Detective_02	Dedektif daha sonra diğer Mürettebatı, cinayet anında nerede olduklarını öğrenmek için sorgulayabilir. Noktaları birleştir ve katili bul!
+StatsDetectiveQuestioned	Sorgulanan Mürettebat:\t
+StatsDetectiveCasesFilled	Tamamlanan Notlar:\t
+DetectiveSuspectLimit	Vaka Başına Şüpheli Sayısı
+ViperRole	Engerek
+ViperBlurb	Cesetleri eritmek için öldür
+ViperBlurbMed	Asit kurbanları yavaşça eritir.
+ViperDissolveTime	Erime Süresi
+ViperAbility	ASİT
+StatsViperBodiesDissolved	Tamamen Eritilen Cesetler:\t
+RolesHelp_Viper_01	Engerek, Mürettebatı öldürmek için ölümcül bir asit kullanır. Cesetler tamamen kaybolmadan önce üç aşamada yavaşça erir.
+RolesHelp_Viper_02	Zeki bir Engerek, öldürdüğü kimsenin asla bulunmamasını sağlar. Sabotajları kendi lehine en iyi şekilde kullan!
+QCWhereWasDead	{0} nerede öldürüldü?
+QCInterrogateCrew	{0} adlı oyuncuyu Sorgulayacağım
+QCInterrogated	{0} adlı oyuncuyu Sorguladım
+QCBodyDissolved	Ceset biraz erimişti
+QCBodyVeryDissolved	Ceset epey erimişti
+QCBodyAlmostDissolved	Ceset neredeyse tamamen erimişti
+QCDetectives	Dedektifler?
+QCVipers	Engerekler?
+DetectiveNotesTitleVictim	Kurban
+DetectiveNotesTitleFoundDead	Ölü Bulundu
+DetectiveNotesTitleKiller	Katil
+DetectiveNotesTitleSuspects	Şüpheliler
+DetectiveNotesTitleLocationsAtTimeOfDeath	Ölüm Anındaki Konumlar
+DetectiveNotesPromptPreposition	İçerisinde/Yanında/Belki?
+DetectiveNotesPromptLocation	Konum?
+DetectiveNotesPromptImpostor	Katil?
+DetectiveNotesPromptSuspect	Şüpheli {0}?
+DetectiveNotesPrepositionIn	İçerisinde
+DetectiveNotesPrepositionBy	Yanında
+DetectiveNotesPrepositionMaybe	Belki
+DetectiveNotesTitlePostIt	Kendine Not
+DetectiveNotesPostIt	Mürettebatı sorgula!
+Cosmetic.skin_Genshin_Skin_Paimon	Paimon Kostümü
+Cosmetic.hat_Paimon	Paimon Peruğu
+Cosmetic.nameplate_paimonstars	En İyi Yol Arkadaşı Nişanı
+Cosmetic.nameplate_stardew_jellies	Ayışığı Denizanalarının Dansı
+Cosmetic.nameplate_stardew_night	Günün Sonu
+Cosmetic.nameplate_stardew_title	Yeni Bir Gün
+Cosmetic.visor_stardew_grandpa	Büyükbabanın Sakalı
+Cosmetic.hat_stardew_grandpa	Büyükbabanın Gece Şapkası
+Cosmetic.skin_stardew_mrqi	Mr. Qi'nin Takımı
+Cosmetic.visor_stardew_mrqi	Mr. Qi'nin Güneş Gözlüğü
+Cosmetic.hat_stardew_mrqi	Mr. Qi'nin Şapkası
+Cosmetic.skin_stardew_overalls	İş Tulumu
+Cosmetic.skin_stardew_sebastian	Sebastian'ın Kapüşonlusu
+Cosmetic.hat_stardew_sebastian	Sebastian'ın Perçemi
+Cosmetic.hat_stardew_shorts	Bunları mı Arıyordun?
+Cosmetic.skin_stardew_lewis	Lewis'in Tulumu
+Cosmetic.visor_stardew_lewis	Lewis'in Bıyığı
+Cosmetic.hat_stardew_lewis	Lewis'in Şapkası
+Cosmetic.hat_stardew_melon	Summer'ın Karpuzu
+Cosmetic.hat_stardew_parsnip	Spring'in Havucu
+Cosmetic.skin_stardew_abigail	Abigail'in Kıyafeti
+Cosmetic.hat_stardew_abigail	Abigail'in Saçları
+Cosmetic.hat_stardew_egg	Hiçlik Yumurtası
+Cosmetic.hat_stardew_chickenBlue	Tüylü Dost - Mavi
+Cosmetic.hat_stardew_chickenVoid	Tüylü Dost - Hiçlik
+Cosmetic.hat_stardew_chickenWhite	Tüylü Dost - Beyaz
+Cosmetic.hat_stardew_linus	Linus'un Saçı
+Cosmetic.visor_stardew_linus	Linus'un Sakalı
+Cosmetic.skin_stardew_linus	Linus'un Yaprakları
+Cosmetic.hat_stardew_straw	Değerli Saman Şapkası
+Cosmetic.hat_2026nye	Yeni Yıl 2026
+WatchAdTitle	REKLAM İZLE, YILDIZ KAZAN
+WatchAd	Reklam izle
+WatchAdBody	Bugün {0}/{1} Yıldız kazandın.
+RewardAdTitle	BİR YILDIZ KAZANDIN!
+RewardAdBody1	Başka bir Yıldız ödülü {0} saat içinde kullanılabilir olacak.
+RewardAdBody2	Başka bir Yıldız ödülü {0} saat içinde kullanılabilir olacak.
+WatchAdErrorBody	Reklamı yüklerken bir sorun oluştu.\nLütfen daha sonra tekrar dene.
+WatchAdErrorTitle	EYVAH...
+Cosmetic.hat_phoenix_wright	Phoenix Wright'in Saçı
+Cosmetic.skin_phoenix_wright	Phoenix Wright'in Takım Elbisesi
+Cosmetic.hat_hanami_dango	Üçü bir arada
+Cosmetic.hat_hanami_mochi	Mochi Minnettar
+Cosmetic.hat_hanami_hachimaki	Biraz Bağlandım
+Cosmetic.hat_hanami_blossom	Tam Çiçeklenmiş
+Cosmetic.visor_hanami_petal	Yüzünde Bir Şey Var
+Cosmetic.hat_hanami_crown	Çiçek Gücü
+Cosmetic.hat_hanami_matcha	Maça'nla Tanış
+Cosmetic.skin_hanami_kimono	Kareli Bir Geçmiş
+Cosmetic.skin_hanami_cardigan	Çiçek Desenli mi, Ne Kadar Orijinal
+Cosmetic.skin_hanami_matsuri	Kendi Ritmime Göre
+Cosmetic.hat_hanami_pigtails	Filizlenen Duygular
+Cosmetic.nameplate_hanami_viewing	Bir Bahar Günü
+Cosmetic.nameplate_hanami_furoshiki	Hayat Bir Piknik
+AprilFoolsMode	1 Nisan Şakası
+Cosmetic.pet_cosmic_cat	Uzay Kedisi - Uzaylı
+Cosmetic.skin_cosmic_rocket	Roket Adam
+Cosmetic.visor_cosmic_alien	Uzayda
+Cosmetic.hat_cosmic_hood	Beni Liderinize Götürün
+Cosmetic.hat_cosmic_lure	Hayatını Aydınlat
+Cosmetic.hat_cosmic_rocket	Aslında Tam Olarak Roket Bilimi
+Cosmetic.hat_cosmic_cosmonaut	Uzay Çığlığı
+Cosmetic.hat_cosmic_meteor	Şiddetli Darbe
+Cosmetic.visor_cosmic_stars	Yıldızları Görüyorum
+Cosmetic.hat_cosmic_telescope	Yıldız Gözlemcisi
+Cosmetic.hat_cosmic_rings	Parmağına bir yüzük tak
+Cosmetic.visor_cosmic_threeEyes	Çok Fazla Gördüm
+Cosmetic.visor_cosmic_infinity	Sonsuzluğa Doğru
+Cosmetic.hat_cosmic_alienAntenna	Ekstra Hissediyorum
+Cosmetic.hat_cosmic_sun	SPF Uyarısı
+Cosmetic.hat_cosmic_moon	Büyüdükçe Büyüyor
+Cosmetic.hat_cosmic_star	SEN BİR YILDIZSIN
+Cosmetic.hat_cosmic_satellite	Senin Yörüngende
+Cosmetic.hat_cosmic_starAntenna	Yıldız Tozuna Bulanmış
+Cosmetic.visor_cosmic_nebula	Hubble Köpüğü
+Cosmetic.visor_cosmic_sunglasses	Güneş Danışmanı
+Cosmetic.nameplate_cosmic_nebula	Bulutsulu
+Cosmetic.nameplate_cosmic_launch	Kalkış
+Cosmetic.nameplate_cosmic_rings	Galaksiye Ulaş
+Cosmetic.hat_cosmic_crash	Sert İniş
+Cosmetic.hat_bday_guard	Şanslı Sayı 8
+Cosmetic.skin_parasite_Brown	Kahverengi'nin Önlüğü
+Cosmetic.hat_parasite_Cook	Aşçı Şapkası
+Cosmetic.skin_parasite_White	Beyaz'ın Polo Gömleği
+Cosmetic.hat_parasite_Lime	Lime'nin Bandanası
+Cosmetic.visor_parasite_Lime	Bilgelik Çizgileri
+Cosmetic.skin_parasite_Lime	Lime'nin İş Kıyafeti
+Cosmetic.hat_parasite_Blue	Mavi'nin Aynası
+Cosmetic.skin_parasite_Blue	Mavi'nin Laboratuvar Önlüğü
+Cosmetic.hat_parasite_Red	Kırmızı'nın Kaptan Şapkası
+Cosmetic.skin_parasite_Red	Kırmızı'nın Üniforması
+Cosmetic.hat_parasite_Purple	Mor'un Şapkası
+Cosmetic.skin_parasite_Purple	Mor'un Üniforması
+Cosmetic.skin_parasite_Orange	Turuncu'nun Ceketi
+Cosmetic.visor_parasite_Black	Siyah'ın Göz Kalemi
+Cosmetic.skin_parasite_Black	Siyah'ın Gerdanlığı
+Cosmetic.hat_parasite_Cyan	Açık Mavi'nin Saç Bandı
+Cosmetic.skin_parasite_Cyan	Açık Mavi'nin Batık Kıyafeti
+Cosmetic.hat_parasite_Green	Yeşil'in Şapkası
+Cosmetic.skin_parasite_Green	Yeşil'in Kapüşonlusu
+Cosmetic.skin_parasite_Yellow	Sarı'nın Önlüğü
+Cosmetic.pet_parasite_Stressball	Güven Topu
+Cosmetic.nameplate_parasite_Impostor	Hemen Arkanda!
+JudgeRole	Yargıç
+JudgeBlurb	Bir toplantıyı yönet
+JudgeBlurbMed	Bir toplantıda kararı bozarak Katili gemiden at.\nYanlışsan sen atılırsın.
+JudgeBlurbLong	Oylamanın kontrolünü eline al
+JudgeTaskRequirement	Görev Açılma Yüzdesi
+RolesHelp_Judge_01	Yargıç, toplantılarda "Kararı Boz" adında güçlü bir yeteneğe sahiptir. Bu yetenek, Katil olduğunu düşündüğü bir Mürettebat üzerinde özel bir oy kullanmasını sağlar.
+RolesHelp_Judge_02	Bu yeteneği kullandığında yalnızca özel oyu geçerli sayılır. Yargıç haklıysa Katil atılır. Yargıç haksızsa bu kez kendisi atılır!
+JudgeAbilityUnlocked	Yargıç yeteneği açıldı
+JudgeAbilityProgress	Yargıç yeteneğini açmak için {0} görev tamamla!
+JudgeCourtAdjourned	Karar verildi...
+JudgeHasSpoken	Yargıç kararını verdi!
+StatsJudgeSuccessfulOverrules	Başarılı Karar Bozmalar:	
+StatsJudgeFailedOverrules	Başarısız Karar Bozmalar:	
+JudgeBeatYouToIt	Yargıç kararını verdi!\n(Başka bir Yargıç senden önce davrandı)
+QCJudges	Yargıçlar?
+QCJudgeOverrule	Kararı Bozacağım
+QCJudgePlease	Lütfen {0} oylamasını İptal Et
+QCJudgeWillOverrule	{0} için İptal Edeceğim
+MatchInfoGuideTitle	Oyun Bilgi Rehberi
+MatchInfoGuidePlayersLabel	Oyuncular
+MatchInfoGuideNoRolesMessage	Roller Etkin Değil
+Cosmetic.visor_impostorShine	Tamamen Masum
+RedeemCodeLabel	Ödülü Kullan
+CodeLengthLabel	14 haneli kodunu gir:
+CodeErrorLabel	Kod bulunamadı. Doğru girdiğinden emin ol.
+CodeAlreadyRedeemedLabel	Girdiğin kod başka bir hesapta zaten kullanılmış.
+CodeRedeemPopupLabel	{0} açıldı! Eşya envanterine eklendi.
+SpiritGuideRole	Fenomen
+SpiritGuideAbility	Mesaj
+SpiritGuideBlurb	Hayattaki Mürettebata mesaj gönder
+SpiritGuideBlurbMed	Hayattaki Mürettebata mesaj gönderir.
+SpiritGuideBlurbLong	Hayattaki Mürettebata mesaj gönderir.
+SpiritGuideCooldown	Mesaj Bekleme Süresi
+SpiritGuideAbilityCancel	İPTAL
+SpiritGuideAbilitySend	Gönder
+SpiritGuideAbilityRefresh	YENİLE
+StatsSpiritGuideSentMessage	Gönderilen Fenomen Mesajı:
+RolesHelp_SpiritGuide_01	Fenomen, yaşayanlara özel görüntüler gönderebilen bir kameraya sahip Mürettebat hayaletidir.
+RolesHelp_SpiritGuide_02	Görüntüleri kullanarak Mürettebata seni kimin öldürdüğü veya nereye kaçtığı gibi önemli bilgiler ver!
+QCInfluencerMessage	Bir Fenomen mesajı aldım
+QCBecauseInfluencer	Bir Fenomen mesajı yüzünden
+QCAnyInfluencerMessage	Fenomen mesajı var mı?
+QCInfluencers	Fenomenler?
+HorseModeToggle	At mı?
+ShowAccountSupportID	Destek Kimliğini Göster
