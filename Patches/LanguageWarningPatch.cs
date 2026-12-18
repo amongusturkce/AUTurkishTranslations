@@ -9,17 +9,15 @@ namespace AUTurkishTranslations.Patches;
 
 internal static class LanguageWarning
 {
-    public static bool Bypass;
     private static GameObject _root;
 
     private const string Title = "Emin misin?";
     private const string Message =
         "Türkçe yamayı kurmuşsun ama dili değiştiriyorsun, bu biraz… ilginç.\n\n" +
         "Bu dilde bazı yerler bozuk görünebilir.";
-    private const string KeepLabel = "Türkçe Kalsın";
-    private const string ChangeLabel = "Yine de Değiştir";
+    private const string OkLabel = "Tamam";
 
-    public static bool Show(LanguageSetter setter, LanguageButton selected)
+    public static bool Show()
     {
         try
         {
@@ -33,7 +31,7 @@ internal static class LanguageWarning
 
             float bw = col.size.x * tou.localScale.x;
             float bh = col.size.y * tou.localScale.y;
-            float W = bw * 1.55f, H = bh * 5.4f;
+            float W = bw * 1.55f, H = bh * 5.0f;
 
             _root = new GameObject("AutLangWarn");
             _root.layer = menu.gameObject.layer;
@@ -57,21 +55,9 @@ internal static class LanguageWarning
             MakeText(srcText, _root.transform, "Msg", Message, new Vector3(0f, H * 0.04f, -1f),
                 W * 0.9f, H * 0.42f, 0.8f, false);
 
-            float s = 0.6f;
-            var keep = MakeButton(tou, _root.transform, "Keep", new Vector3(-bw * 0.37f, -H * 0.34f, -1f), KeepLabel,
-                () => Close());
-            var change = MakeButton(tou, _root.transform, "Change", new Vector3(bw * 0.37f, -H * 0.34f, -1f), ChangeLabel,
-                () =>
-                {
-                    Close();
-                    Bypass = true;
-                    try { setter.SetLanguage(selected); }
-                    finally { Bypass = false; }
-                });
-            keep.transform.localScale = new Vector3(s, s, 1f);
-            change.transform.localScale = new Vector3(s, s, 1f);
-            Raise(keep, 210, 20);
-            Raise(change, 210, 20);
+            var ok = MakeButton(tou, _root.transform, "Ok", new Vector3(0f, -H * 0.34f, -1f), OkLabel, () => Close());
+            ok.transform.localScale = new Vector3(0.7f, 0.7f, 1f);
+            Raise(ok, 210, 20);
             return true;
         }
         catch (Exception ex)
@@ -187,12 +173,11 @@ internal static class LanguageWarning
 [HarmonyPatch(typeof(LanguageSetter), nameof(LanguageSetter.SetLanguage))]
 internal static class LanguageSetterWarningPatch
 {
-    public static bool Prefix(LanguageSetter __instance, LanguageButton selected)
+    // Dil seçimi her zaman geçerli olur; Türkçe dışında bir dil seçilince bilgilendirme gösterilir.
+    public static void Postfix(LanguageButton selected)
     {
-        if (LanguageWarning.Bypass) return true;
-        if (selected == null || selected.Language == null) return true;
-        if (selected.Language.languageID == SupportedLangs.English) return true; // Türkçe slot
-
-        return !LanguageWarning.Show(__instance, selected);
+        if (selected == null || selected.Language == null) return;
+        if (selected.Language.languageID == SupportedLangs.English) return; // Türkçe
+        LanguageWarning.Show();
     }
 }
