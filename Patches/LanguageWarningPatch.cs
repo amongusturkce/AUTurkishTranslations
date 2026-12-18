@@ -32,7 +32,9 @@ internal static class LanguageWarning
             {
                 var dp = DisconnectPopup.Instance;
                 dp.ShowCustom(PopupText);
-                // Ayarlar menüsünün önüne al
+                // Ayarlar menüsünün önüne al: çizim sırasını yükselt
+                foreach (var r in dp.GetComponentsInChildren<Renderer>(true))
+                    r.sortingOrder += 1000;
                 var p = dp.transform.localPosition;
                 dp.transform.localPosition = new Vector3(p.x, p.y, Mathf.Min(p.z, -60f));
                 // Düğme etiketi seçili dilde kalmasın
