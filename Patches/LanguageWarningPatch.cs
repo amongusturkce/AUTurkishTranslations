@@ -22,6 +22,7 @@ internal static class LanguageWarning
         "Türkçe yamayı kurmuşsun ama dili değiştiriyorsun, bu biraz… ilginç.\n\n" +
         "Bu dilde bazı yerler bozuk görünebilir.";
 
+    private static GameObject _dim;
     private static readonly System.Collections.Generic.List<Collider2D> _disabled = new();
 
     private static void DisableMenuClicks()
@@ -37,7 +38,7 @@ internal static class LanguageWarning
 
     internal static void EnsureMenuClicks()
     {
-        if (_disabled.Count == 0) return;
+        if (_disabled.Count == 0 && _dim == null) return;
         bool open = false;
         try { open = DisconnectPopup.InstanceExists && DisconnectPopup.Instance.gameObject.activeInHierarchy; } catch { }
         if (!open) RestoreMenuClicks();
@@ -50,6 +51,8 @@ internal static class LanguageWarning
             try { if (c != null) c.enabled = true; } catch { }
         }
         _disabled.Clear();
+        try { if (_dim != null) UnityEngine.Object.Destroy(_dim); } catch { }
+        _dim = null;
     }
 
     // Oyunun kendi bildirim penceresi (GenericPopup) varsa onu kullanır; yoksa kendi paneli çizer.
@@ -65,8 +68,29 @@ internal static class LanguageWarning
                 // Bildirim açıkken ayarlar menüsünün tıklamalarını kapat
                 DisableMenuClicks();
                 // Ayarlar menüsünün önüne al: çizim sırasını yükselt
+                int minOrder = int.MaxValue;
+                SpriteRenderer refSr = null;
                 foreach (var r in dp.GetComponentsInChildren<Renderer>(true))
+                {
                     r.sortingOrder += 1000;
+                    if (r.sortingOrder < minOrder) minOrder = r.sortingOrder;
+                    if (refSr == null) refSr = r.TryCast<SpriteRenderer>();
+                }
+                // Arka planı karart
+                try
+                {
+                    if (_dim != null) UnityEngine.Object.Destroy(_dim);
+                    MakeQuad(dp.transform, "AutDim", 1f, 1f, new Color(0f, 0f, 0f, 0.65f), new Vector3(0f, 0f, 0.5f), refSr,
+                        minOrder == int.MaxValue ? 1000 : minOrder - 1);
+                    _dim = dp.transform.Find("AutDim")?.gameObject;
+                    if (_dim != null)
+                    {
+                        var ls = dp.transform.lossyScale;
+                        float sx = ls.x == 0f ? 1f : 1f / ls.x, sy = ls.y == 0f ? 1f : 1f / ls.y;
+                        _dim.transform.localScale = new Vector3(100f * sx, 100f * sy, 1f);
+                    }
+                }
+                catch (Exception ex) { Plugin.Logger.LogWarning("dim failed: " + ex.Message); }
                 var p = dp.transform.localPosition;
                 dp.transform.localPosition = new Vector3(p.x, p.y, Mathf.Min(p.z, -60f));
                 // Düğme etiketi seçili dilde kalmasın
