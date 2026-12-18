@@ -30,8 +30,8 @@ internal static class ControlMapperText
 
         // Eylemler
         ["Map Toggle / Sabotage"] = "Harita / Sabotaj",
-        ["Use Vent as Impostor"] = "Katil Olarak Havalandırmayı Kullan",
-        ["Interact / Pet (Hold)"] = "Etkileşim / Evcil Hayvan (Basılı Tut)",
+        ["Use Vent as Impostor"] = "Havalandırma (Katil)",
+        ["Interact / Pet (Hold)"] = "Etkileşim / Evcil (Basılı Tut)",
         ["Kill"] = "Öldür",
         ["Report"] = "Bildir",
         ["Role Ability"] = "Rol Yeteneği",
@@ -71,6 +71,21 @@ internal static class ControlMapperText
         ["Left Alt"] = "Sol Alt",
         ["Right Alt"] = "Sağ Alt",
         ["Caps Lock"] = "Caps Lock",
+        ["Left Windows"] = "Sol Windows",
+        ["Right Windows"] = "Sağ Windows",
+        ["Left Command"] = "Sol Cmd",
+        ["Right Command"] = "Sağ Cmd",
+        ["Assignment Conflict"] = "Tuş Çakışması",
+        ["Scroll Lock"] = "Scroll Lock",
+        ["Num Lock"] = "Num Lock",
+        ["Print Screen"] = "Print Screen",
+        ["Pause"] = "Pause",
+        ["Menu"] = "Menü",
+        ["Left Mouse Button"] = "Sol Fare Tuşu",
+        ["Right Mouse Button"] = "Sağ Fare Tuşu",
+        ["Mouse Button 3"] = "Fare Tuşu 3",
+        ["Mouse Button 4"] = "Fare Tuşu 4",
+        ["Mouse Button 5"] = "Fare Tuşu 5",
     };
 
     private static readonly HashSet<string> Seen = new(StringComparer.Ordinal);
@@ -79,6 +94,33 @@ internal static class ControlMapperText
     {
         if (string.IsNullOrEmpty(s)) return s;
         if (Map.TryGetValue(s, out var tr)) return tr;
+
+        // "Cmd + Shift + Left Windows" gibi birleşik tuşlar
+        if (s.Contains(" + "))
+        {
+            var parts = s.Split(new[] { " + " }, StringSplitOptions.None);
+            bool any = false;
+            for (int i = 0; i < parts.Length; i++)
+                if (Map.TryGetValue(parts[i], out var t2)) { parts[i] = t2; any = true; }
+            if (any) return string.Join(" + ", parts);
+        }
+
+        const string inUse = " is already in use. Do you want to replace it?";
+        if (s.EndsWith(inUse, StringComparison.Ordinal))
+        {
+            var key = s.Substring(0, s.Length - inUse.Length);
+            if (Map.TryGetValue(key, out var k2)) key = k2;
+            return key + " zaten kullanımda. Yerine yenisi atansın mı?";
+        }
+
+        const string pressPrefix = "Press a key to assign it to ";
+        const string pressSuffix = ". Modifier keys may also be used. To assign a modifier key alone, hold it down for 1 second.";
+        if (s.StartsWith(pressPrefix, StringComparison.Ordinal) && s.EndsWith(pressSuffix, StringComparison.Ordinal))
+        {
+            var act = s.Substring(pressPrefix.Length, s.Length - pressPrefix.Length - pressSuffix.Length);
+            if (Map.TryGetValue(act, out var a2)) act = a2;
+            return act + " için bir tuşa bas. Ctrl, Shift gibi tuşlar da kullanılabilir. Tek başına bir ek tuş atamak için onu 1 saniye basılı tut.";
+        }
 
         // Sadece tuş atamaları ekranındaki bilinmeyen yazıları kaydet (bir kez)
         if (s.Length > 2 && Seen.Count < 3000 && Seen.Add(s))
