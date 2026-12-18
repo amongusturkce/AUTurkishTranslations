@@ -102,24 +102,92 @@ internal static class SettingsTabHelper
         }
     }
 
-    public static void SetupDataTab(OptionsMenuBehaviour menu)
+    public static void SetupAboutTab(OptionsMenuBehaviour menu)
     {
-        if (menu == null) return;
-        var tab = menu.transform.Find("DataTab");
-        if (tab == null) return;
+        if (menu == null || menu.Tabs == null || menu.Tabs.Length < 3) return;
+        if (menu.transform.Find("AutAboutTab") != null) return;
 
+        var dataGroup = menu.Tabs[2];
+        if (dataGroup == null || dataGroup.Content == null) return;
+
+        // Content clone
+        var content = UnityEngine.Object.Instantiate(dataGroup.Content, dataGroup.Content.transform.parent);
+        content.name = "AutAboutTab";
+        content.SetActive(false);
+        foreach (var tr in content.GetComponentsInChildren<TextTranslatorTMP>(true))
+            UnityEngine.Object.Destroy(tr);
+
+        var tab = content.transform;
         var twitch = tab.Find("TwitchLinkButton");
-        if (twitch != null && twitch.gameObject.activeSelf)
-            twitch.gameObject.SetActive(false);
+        if (twitch != null) twitch.gameObject.SetActive(false);
 
-        if (tab.Find("AutIcon") == null)
-            CreateIcon(tab, twitch);
+        SetLinkButton(tab.Find("PrivacyPolicy"), TelegramLabel, TelegramUrl);
+        SetLinkButton(tab.Find("TermsOfUse"), WebsiteLabel, WebsiteUrl);
 
-        if (tab.Find("AutRoleNamesBtn") == null)
-            CreateRoleNamesButton(tab);
+        CreateIcon(tab, twitch);
+        CreateRoleNamesButton(tab);
+        CenterLayout(tab);
 
-        if (tab.Find("AutLayoutDone") == null)
-            CenterLayout(tab);
+        // Tab button clone
+        var btnGo = UnityEngine.Object.Instantiate(dataGroup.gameObject, dataGroup.transform.parent);
+        btnGo.name = "AutAboutButton";
+        foreach (var tr in btnGo.GetComponentsInChildren<TextTranslatorTMP>(true))
+            UnityEngine.Object.Destroy(tr);
+        var label = btnGo.GetComponentInChildren<TextMeshPro>(true);
+        if (label != null) label.text = "Hakkında";
+
+        var group = btnGo.GetComponent<TabGroup>();
+        group.Content = content;
+        group.Button = btnGo.GetComponentInChildren<SpriteRenderer>(true);
+        group.Rollover = btnGo.GetComponent<ButtonRolloverHandler>();
+
+        int index = menu.Tabs.Length;
+        var pb = btnGo.GetComponent<PassiveButton>();
+        if (pb != null)
+        {
+            pb.OnClick = new Button.ButtonClickedEvent();
+            pb.OnClick.AddListener((UnityAction)new Action(() => menu.OpenTabGroup(index)));
+        }
+
+        var tabs = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<TabGroup>(index + 1);
+        for (int i = 0; i < index; i++) tabs[i] = menu.Tabs[i];
+        tabs[index] = group;
+        menu.Tabs = tabs;
+
+        LayoutTabButtons(tabs);
+    }
+
+    private static void SetLinkButton(Transform btn, string label, string url)
+    {
+        if (btn == null) return;
+        var tmp = btn.GetComponentInChildren<TextMeshPro>(true);
+        if (tmp != null) tmp.text = label;
+        var pb = btn.GetComponent<PassiveButton>();
+        if (pb != null)
+        {
+            pb.OnClick = new Button.ButtonClickedEvent();
+            pb.OnClick.AddListener((UnityAction)new Action(() => Application.OpenURL(url)));
+        }
+    }
+
+    private static void LayoutTabButtons(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<TabGroup> tabs)
+    {
+        int n = tabs.Length;
+        float sum = 0f;
+        for (int i = 0; i < n; i++) sum += tabs[i].transform.localPosition.x;
+        // original three buttons keep their centre; the new one extends the row
+        float centre = (tabs[0].transform.localPosition.x + tabs[2].transform.localPosition.x) / 2f;
+        float step = Mathf.Abs(tabs[1].transform.localPosition.x - tabs[0].transform.localPosition.x);
+        const float shrink = 0.84f;
+        float newStep = step * shrink;
+        for (int i = 0; i < n; i++)
+        {
+            var t = tabs[i].transform;
+            var pos = t.localPosition;
+            pos.x = centre + (i - (n - 1) / 2f) * newStep;
+            t.localPosition = pos;
+            t.localScale = new Vector3(shrink, shrink, 1f);
+        }
     }
 
     private static void CreateIcon(Transform tab, Transform twitch)
@@ -282,40 +350,6 @@ internal static class SettingsTabHelper
     }
 }
 
-[HarmonyPatch(typeof(OptionsMenuBehaviour), nameof(OptionsMenuBehaviour.OpenPrivacyPolicy))]
-internal static class OptionsTelegramButtonPatch
-{
-    public static bool Prefix()
-    {
-        try
-        {
-            Application.OpenURL(SettingsTabHelper.TelegramUrl);
-            return false;
-        }
-        catch
-        {
-            return true;
-        }
-    }
-}
-
-[HarmonyPatch(typeof(OptionsMenuBehaviour), nameof(OptionsMenuBehaviour.OpenTermsOfUse))]
-internal static class OptionsWebsiteButtonPatch
-{
-    public static bool Prefix()
-    {
-        try
-        {
-            Application.OpenURL(SettingsTabHelper.WebsiteUrl);
-            return false;
-        }
-        catch
-        {
-            return true;
-        }
-    }
-}
-
 [HarmonyPatch(typeof(OptionsMenuBehaviour), nameof(OptionsMenuBehaviour.Update))]
 internal static class OptionsDataTabUpdatePatch
 {
@@ -325,28 +359,8 @@ internal static class OptionsDataTabUpdatePatch
         {
             if (__instance == null) return;
             SettingsTabHelper.HideLanguageRow(__instance.transform);
-            SettingsTabHelper.SetupDataTab(__instance);
+            SettingsTabHelper.SetupAboutTab(__instance);
         }
         catch { }
-    }
-}
-
-[HarmonyPatch(typeof(TextTranslatorTMP), nameof(TextTranslatorTMP.ResetText))]
-internal static class OptionsLinkLabelsPatch
-{
-    public static void Postfix(TextTranslatorTMP __instance)
-    {
-        if (__instance == null) return;
-        var key = __instance.TargetText;
-        string replacement = null;
-        if (key == StringNames.PrivacyPolicyTitle) replacement = SettingsTabHelper.TelegramLabel;
-        else if (key == StringNames.SettingsData) replacement = "Hakkında";
-        else if (key == StringNames.TermsOfUseTitle) replacement = SettingsTabHelper.WebsiteLabel;
-
-        if (replacement == null) return;
-        if (!SettingsTabHelper.IsInOptionsMenu(__instance.transform)) return;
-
-        var tmp = __instance.GetComponent<TextMeshPro>();
-        if (tmp != null) tmp.text = replacement;
     }
 }

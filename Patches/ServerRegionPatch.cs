@@ -7,7 +7,8 @@ namespace AUTurkishTranslations.Patches;
 
 internal static class IstanbulServer
 {
-    private const string RegionName = "İstanbul";
+    private const string RegionName = "İstanbul (Beta)";
+    private const string LegacyRegionName = "İstanbul";
     private const string RegionHost = "auturkce.duckdns.org";
     private const string RegionUrl = "https://auturkce.duckdns.org";
     private const ushort RegionPort = 443;
@@ -28,6 +29,24 @@ internal static class IstanbulServer
             servers);
 
         return region.Cast<IRegionInfo>();
+    }
+
+    public static bool IsIstanbulName(string name) =>
+        string.Equals(name, RegionName, StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(name, LegacyRegionName, StringComparison.OrdinalIgnoreCase);
+
+    private static Il2CppReferenceArray<IRegionInfo> DropLegacy(Il2CppReferenceArray<IRegionInfo> regions)
+    {
+        if (regions == null) return regions;
+        bool has = false;
+        for (int i = 0; i < regions.Length; i++)
+            if (regions[i] != null && string.Equals(regions[i].Name, LegacyRegionName, StringComparison.OrdinalIgnoreCase)) { has = true; break; }
+        if (!has) return regions;
+        var list = new List<IRegionInfo>();
+        for (int i = 0; i < regions.Length; i++)
+            if (regions[i] != null && !string.Equals(regions[i].Name, LegacyRegionName, StringComparison.OrdinalIgnoreCase))
+                list.Add(regions[i]);
+        return new Il2CppReferenceArray<IRegionInfo>(list.ToArray());
     }
 
     private static bool ContainsIstanbul(Il2CppReferenceArray<IRegionInfo> regions)
@@ -63,6 +82,8 @@ internal static class IstanbulServer
         try
         {
             var istanbul = CreateRegion();
+            ServerManager.DefaultRegions = DropLegacy(ServerManager.DefaultRegions);
+            sm.AvailableRegions = DropLegacy(sm.AvailableRegions);
 
             if (!ContainsIstanbul(ServerManager.DefaultRegions))
                 ServerManager.DefaultRegions = AppendRegion(ServerManager.DefaultRegions, istanbul);

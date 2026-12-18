@@ -356,6 +356,28 @@ internal static class TurkishFontLoader
         }
     }
 
+    private static readonly HashSet<string> _diagSeen = new();
+
+    internal static void DiagUmlaut(TMP_Text t)
+    {
+        try
+        {
+            string txt = t.text;
+            if (string.IsNullOrEmpty(txt) || txt.IndexOf('ü') < 0 || t.font == null) return;
+            var f = t.font;
+            string key = f.name + "|" + t.fontStyle + "|" + t.fontWeight;
+            if (!_diagSeen.Add(key)) return;
+            string fb = "";
+            if (f.fallbackFontAssetTable != null)
+                for (int i = 0; i < f.fallbackFontAssetTable.Count; i++) fb += f.fallbackFontAssetTable[i]?.name + ";";
+            string own = "-";
+            if (f.characterLookupTable != null && f.characterLookupTable.TryGetValue((uint)'ü', out var ch) && ch != null && ch.glyph != null)
+                own = "atlas" + ch.glyph.atlasIndex + " adv" + ch.glyph.metrics.horizontalAdvance;
+            Plugin.Logger.LogInfo($"[DIAG-U] font='{f.name}' style={t.fontStyle} weight={t.fontWeight} pad={f.atlasPadding} own_u={own} fallbacks=[{fb}] text='{txt.Substring(0, Math.Min(30, txt.Length))}'");
+        }
+        catch { }
+    }
+
     public static void PatchAllLoadedFonts()
     {
         EnsureData();
@@ -379,6 +401,7 @@ internal static class TurkishFontLoader
                     if (t == null) continue;
                     if (t.font != null) AttachToFont(t.font);
                     t.ForceMeshUpdate(true, true);
+                    DiagUmlaut(t);
                 }
             }
         }
@@ -450,6 +473,16 @@ internal static class TurkishFontTranslatorPatch
         if (tmp != null && tmp.font != null)
         {
             TurkishFontLoader.AttachToFont(tmp.font);
+            TurkishFontLoader.DiagUmlaut(tmp);
         }
+    }
+}
+
+[HarmonyPatch(typeof(TMP_Text), nameof(TMP_Text.text), MethodType.Setter)]
+internal static class TurkishDiagTextSetter
+{
+    public static void Postfix(TMP_Text __instance)
+    {
+        TurkishFontLoader.DiagUmlaut(__instance);
     }
 }
