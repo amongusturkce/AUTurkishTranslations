@@ -17,8 +17,49 @@ internal static class LanguageWarning
         "Bu dilde bazı yerler bozuk görünebilir.";
     private const string OkLabel = "Tamam";
 
+    private const string PopupText =
+        "<b><size=125%>Emin misin?</size></b>\n\n" +
+        "Türkçe yamayı kurmuşsun ama dili değiştiriyorsun, bu biraz… ilginç.\n\n" +
+        "Bu dilde bazı yerler bozuk görünebilir.";
+
+    // Oyunun kendi bildirim penceresi (GenericPopup) varsa onu kullanır; yoksa kendi paneli çizer.
+    private static bool ShowNative()
+    {
+        try
+        {
+            GenericPopup src = null;
+            var mdb = UnityEngine.Object.FindObjectOfType<ManageDataCollectionButton>(true);
+            if (mdb != null && mdb.PopupPrefab != null) src = mdb.PopupPrefab;
+            if (src == null && Twitch.TwitchManager.InstanceExists && Twitch.TwitchManager.Instance.TwitchPopup != null)
+                src = Twitch.TwitchManager.Instance.TwitchPopup;
+            if (src == null && DiscordManager.InstanceExists && DiscordManager.Instance.discordPopup != null)
+                src = DiscordManager.Instance.discordPopup;
+            if (src == null) return false;
+
+            var menu = UnityEngine.Object.FindObjectOfType<OptionsMenuBehaviour>();
+            var popup = UnityEngine.Object.Instantiate(src, menu != null ? menu.transform : null);
+            popup.gameObject.SetActive(true);
+            popup.destroyOnClose = true;
+            if (popup.TextAreaTMP != null)
+            {
+                foreach (var tr in popup.TextAreaTMP.GetComponents<TextTranslatorTMP>())
+                    UnityEngine.Object.Destroy(tr);
+                popup.TextAreaTMP.text = PopupText;
+            }
+            popup.Show(PopupText);
+            Plugin.Logger.LogInfo("[LANG-WARN] native popup shown from " + src.name);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.LogWarning("Native popup failed: " + ex.Message);
+            return false;
+        }
+    }
+
     public static bool Show()
     {
+        if (ShowNative()) return true;
         try
         {
             var menu = UnityEngine.Object.FindObjectOfType<OptionsMenuBehaviour>();
