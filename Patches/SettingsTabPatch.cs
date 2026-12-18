@@ -65,10 +65,10 @@ internal static class SettingsTabHelper
         return sprite;
     }
 
-    public static void HideLanguageRow(Transform root)
+    public static void HideLanguageRow(Transform root, bool includeInactive = false)
     {
         if (root == null) return;
-        foreach (var t in root.GetComponentsInChildren<TMP_Text>(false))
+        foreach (var t in root.GetComponentsInChildren<TMP_Text>(includeInactive))
         {
             if (t == null) continue;
             string s = t.text;
@@ -89,7 +89,7 @@ internal static class SettingsTabHelper
 
             if (row != null)
             {
-                foreach (var lbl in row.GetComponentsInChildren<TMP_Text>(false))
+                foreach (var lbl in row.GetComponentsInChildren<TMP_Text>(includeInactive))
                 {
                     if (lbl == null) continue;
                     var tt = lbl.GetComponent<TextTranslatorTMP>();
@@ -118,6 +118,8 @@ internal static class SettingsTabHelper
             UnityEngine.Object.Destroy(tr);
 
         var tab = content.transform;
+        HideSupportButtons(tab);
+        HideLanguageRow(tab, true);
         var twitch = tab.Find("TwitchLinkButton");
         if (twitch != null) twitch.gameObject.SetActive(false);
 
@@ -155,6 +157,30 @@ internal static class SettingsTabHelper
         menu.Tabs = tabs;
 
         LayoutTabButtons(tabs);
+    }
+
+    private static void HideSupportButtons(Transform root)
+    {
+        foreach (var pb in root.GetComponentsInChildren<PassiveButton>(true))
+        {
+            if (pb == null) continue;
+            foreach (var t in pb.GetComponentsInChildren<TMP_Text>(true))
+            {
+                string s = t.text ?? "";
+                if (s.IndexOf("Destek ID", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    s.IndexOf("Support ID", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    pb.gameObject.SetActive(false);
+                    break;
+                }
+            }
+        }
+        foreach (var t in root.GetComponentsInChildren<TMP_Text>(true))
+        {
+            string s = t.text ?? "";
+            if (s.IndexOf("support@innersloth.com", StringComparison.OrdinalIgnoreCase) >= 0)
+                t.gameObject.SetActive(false);
+        }
     }
 
     private static void SetLinkButton(Transform btn, string label, string url)
@@ -358,7 +384,8 @@ internal static class OptionsDataTabUpdatePatch
         try
         {
             if (__instance == null) return;
-            SettingsTabHelper.HideLanguageRow(__instance.transform);
+            var about = __instance.transform.Find("AutAboutTab");
+            if (about != null) SettingsTabHelper.HideLanguageRow(about);
             SettingsTabHelper.SetupAboutTab(__instance);
         }
         catch { }
