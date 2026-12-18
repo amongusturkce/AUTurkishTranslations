@@ -37,3 +37,9 @@
 - DLL, açılışta eski AutModDamga/AutCeviriDuzeltme eklentilerini kendisi siler (eski Linux betiğiyle üstüne kurulursa çakışmasın).
 - Dağıtım deposu validate-distribution.yml: v2.7 / 3.0.0 / dll_modu kuralı (commit EDİLMEDİ).
 - KALAN: gerçek oyunda DLL moduyla açılış testi (kullanıcı), Linux'ta gerçek Proton testi (yapılamaz), gerçek Epic/MSIX geçişi, DIAG temizliği, yayın ("evet"): GitHub release 3.0.0 + manifest + app 1.0.14 + Linux betiği + site/haberler.
+
+## İlerleme 3 (12-18 gece): yayın paketi HAZIR, YAYINLANMADI
+- Setup: E:\AmongUs\AmongUsTurkce\dagitim\AU-Turkce-Ceviri-1.0.14-ADAY\AU-Turkce-Ceviri-1.0.14-Setup.exe (SHA-256 730fc4e1…10e, 104.5 MiB, içinde 3.0.0 gömülü).
+- Site (dagitim\amongusturkce-website): kurulum.html/index.html/vercel.json 1.0.14 + yeni hash, haberler.json (v2.7 + yeni yama sistemi maddesi). Commit edilmedi.
+- Dagitim deposu (E:\AmongUs\AmongUsTurkce-Dagitim): updates/stable/latest.json (3.0.0, önceki: E:\AmongUs\v281\stable.latest.json.onceki), application/stable/latest.json (1.0.14), CI kuralı. Commit edilmedi.
+- Yayın sırası ("evet" sonrası): GitHub release 3.0.0 (3 paket zip + bepinex linki 2.6.0 release'inde zaten var) → release app-v1.0.14 (Setup) → Linux betiği → manifest+site push → Telegram.
