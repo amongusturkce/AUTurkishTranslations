@@ -140,6 +140,11 @@ internal static class ControlMapperText
         if (string.IsNullOrEmpty(s)) return s;
         if (Map.TryGetValue(s, out var tr)) return tr;
 
+        // Keypad görevi notu: "today's code:\r\n36738" → "Günün kodu:\r\n36738"
+        const string todays = "today's code:";
+        if (s.StartsWith(todays, StringComparison.OrdinalIgnoreCase))
+            return "Günün kodu:" + s.Substring(todays.Length);
+
         // "Cmd + Shift + Left Windows" gibi birleşik tuşlar
         if (s.Contains(" + "))
         {
