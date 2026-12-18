@@ -14,6 +14,7 @@ internal static class IstanbulEmptyNote
 
     private static GameObject _note;
     private static bool _noGames;
+    private static Vector3? _localPos; // kapsayıcıya göre sabit konum (animasyon bittiğinde bir kez hesaplanır)
 
     public static void OnList(FindAGameManager m, int count)
     {
@@ -35,7 +36,7 @@ internal static class IstanbulEmptyNote
                 return;
             }
 
-            if (_note == null && !Create(m)) return;
+            if (_note == null && !Create(m)) { if (_note != null) _note.SetActive(false); return; }
             if (!_note.activeSelf) _note.SetActive(true);
         }
         catch (Exception ex)
@@ -58,7 +59,19 @@ internal static class IstanbulEmptyNote
         var src = m.matchesFoundText;
         if (src == null) return false;
 
-        var go = UnityEngine.Object.Instantiate(src.gameObject, m.transform);
+        var parent = m.container != null ? m.container : m.transform;
+
+        // Kapsayıcıya göre konumu, ekran kayma animasyonu bittiğinde bir kez hesapla
+        if (_localPos == null)
+        {
+            if (m.animating) return false; // animasyon sürerken bekle
+            var cam0 = Camera.main;
+            if (cam0 == null) return false;
+            var w = cam0.ViewportToWorldPoint(new Vector3(0.47f, 0.45f, Mathf.Abs(cam0.transform.position.z)));
+            _localPos = parent.InverseTransformPoint(new Vector3(w.x, w.y, src.transform.position.z));
+        }
+
+        var go = UnityEngine.Object.Instantiate(src.gameObject, parent);
         go.name = "AutIstanbulNote";
         foreach (var tr in go.GetComponents<TextTranslatorTMP>())
             UnityEngine.Object.Destroy(tr);
@@ -70,14 +83,7 @@ internal static class IstanbulEmptyNote
         t.richText = true;
         t.rectTransform.sizeDelta = new Vector2(11f, 4f);
         t.sortingOrder = src.sortingOrder + 5;
-
-        // Ekranın ortasına (liste alanı) yerleştir
-        var cam = Camera.main;
-        if (cam != null)
-        {
-            var p = cam.ViewportToWorldPoint(new Vector3(0.48f, 0.52f, Mathf.Abs(cam.transform.position.z)));
-            go.transform.position = new Vector3(p.x, p.y, src.transform.position.z);
-        }
+        go.transform.localPosition = _localPos.Value;
         _note = go;
         return true;
     }
