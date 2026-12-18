@@ -33,14 +33,9 @@ internal static class IstanbulKeywords
                 if (prop == null || prop.PropertyType != typeof(GameKeywords)) continue;
                 OptionTypes.Add(t);
                 Props.Add(prop);
-                var getter = prop.GetGetMethod(true);
-                if (getter != null)
-                {
-                    harmony.Patch(getter, postfix: post);
-                    n++;
-                }
+                n++;
             }
-            Plugin.Logger.LogInfo($"[ISTANBUL] Keywords getter patched on {n} option types");
+            Plugin.Logger.LogInfo($"[ISTANBUL] Keywords option types found: {n} option types");
 
             PatchMethod(harmony, typeof(InnerNetClient), "RequestGameList");
             PatchMethod(harmony, typeof(InnerNetClient), "HostGame");
