@@ -36,17 +36,16 @@ internal static class LanguageWarning
                 src = DiscordManager.Instance.discordPopup;
             if (src == null) return false;
 
-            var menu = UnityEngine.Object.FindObjectOfType<OptionsMenuBehaviour>();
-            var popup = UnityEngine.Object.Instantiate(src, menu != null ? menu.transform : null);
+            // Kopyalamak yerine oyunun kendi yerinde duran pencereyi kullan
+            var popup = src;
             popup.gameObject.SetActive(true);
-            popup.destroyOnClose = true;
             if (popup.TextAreaTMP != null)
             {
                 foreach (var tr in popup.TextAreaTMP.GetComponents<TextTranslatorTMP>())
                     UnityEngine.Object.Destroy(tr);
-                popup.TextAreaTMP.text = PopupText;
             }
             popup.Show(PopupText);
+            if (popup.TextAreaTMP != null) popup.TextAreaTMP.text = PopupText;
             Plugin.Logger.LogInfo("[LANG-WARN] native popup shown from " + src.name);
             return true;
         }
