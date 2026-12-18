@@ -51,6 +51,7 @@ internal static class SettingsTabHelper
         if (!ImageConversion.LoadImage(tex, bytes, false))
             return null;
 
+        tex = AddWhiteOutline(tex);
         tex.filterMode = FilterMode.Bilinear;
         UnityEngine.Object.DontDestroyOnLoad(tex);
 
@@ -63,6 +64,78 @@ internal static class SettingsTabHelper
         UnityEngine.Object.DontDestroyOnLoad(sprite);
         _iconSprite = sprite;
         return sprite;
+    }
+
+    // Simgenin çevresine beyaz kontur ekler (silüeti genişletip beyaza boyar).
+    private static Texture2D AddWhiteOutline(Texture2D src)
+    {
+        try
+        {
+            int w = src.width, h = src.height;
+            int r = Mathf.Max(3, w / 55);
+            int pad = r + 2;
+            int nw = w + pad * 2, nh = h + pad * 2;
+            var sp = src.GetPixels32();
+            var alpha = new byte[nw * nh];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    alpha[(y + pad) * nw + x + pad] = sp[y * w + x].a;
+
+            var dil = new byte[nw * nh];
+            int r2 = r * r;
+            for (int y = 0; y < nh; y++)
+            {
+                for (int x = 0; x < nw; x++)
+                {
+                    byte best = 0;
+                    for (int dy = -r; dy <= r && best < 255; dy++)
+                    {
+                        int yy = y + dy; if (yy < 0 || yy >= nh) continue;
+                        for (int dx = -r; dx <= r; dx++)
+                        {
+                            if (dx * dx + dy * dy > r2) continue;
+                            int xx = x + dx; if (xx < 0 || xx >= nw) continue;
+                            byte a = alpha[yy * nw + xx];
+                            if (a > best) best = a;
+                        }
+                    }
+                    dil[y * nw + x] = best;
+                }
+            }
+
+            var outPx = new Color32[nw * nh];
+            for (int y = 0; y < nh; y++)
+            {
+                for (int x = 0; x < nw; x++)
+                {
+                    int i = y * nw + x;
+                    Color32 white = new Color32(255, 255, 255, dil[i]);
+                    int ox = x - pad, oy = y - pad;
+                    if (ox >= 0 && oy >= 0 && ox < w && oy < h)
+                    {
+                        var c = sp[oy * w + ox];
+                        float a = c.a / 255f;
+                        // orijinal piksel beyaz kontur üstüne
+                        byte rr = (byte)(c.r * a + 255 * (1 - a));
+                        byte gg = (byte)(c.g * a + 255 * (1 - a));
+                        byte bb = (byte)(c.b * a + 255 * (1 - a));
+                        outPx[i] = new Color32(rr, gg, bb, dil[i]);
+                    }
+                    else outPx[i] = white;
+                }
+            }
+
+            var res = new Texture2D(nw, nh, TextureFormat.RGBA32, false);
+            res.name = "AUTurkishIconOutlined";
+            res.SetPixels32(outPx);
+            res.Apply();
+            return res;
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.LogWarning("Outline failed: " + ex.Message);
+            return src;
+        }
     }
 
     public static void HideLanguageRow(Transform root, bool includeInactive = false)
