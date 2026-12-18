@@ -118,7 +118,6 @@ internal static class SettingsTabHelper
             UnityEngine.Object.Destroy(tr);
 
         var tab = content.transform;
-        HideSupportButtons(tab);
         HideLanguageRow(tab, true);
         var twitch = tab.Find("TwitchLinkButton");
         if (twitch != null) twitch.gameObject.SetActive(false);
@@ -159,27 +158,20 @@ internal static class SettingsTabHelper
         LayoutTabButtons(tabs);
     }
 
-    private static void HideSupportButtons(Transform root)
+    public static void HideSupportButtons(Transform root)
     {
-        foreach (var pb in root.GetComponentsInChildren<PassiveButton>(true))
+        foreach (var t in root.GetComponentsInChildren<TMP_Text>(false))
         {
-            if (pb == null) continue;
-            foreach (var t in pb.GetComponentsInChildren<TMP_Text>(true))
-            {
-                string s = t.text ?? "";
-                if (s.IndexOf("Destek ID", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    s.IndexOf("Support ID", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    pb.gameObject.SetActive(false);
-                    break;
-                }
-            }
-        }
-        foreach (var t in root.GetComponentsInChildren<TMP_Text>(true))
-        {
+            if (t == null) continue;
             string s = t.text ?? "";
-            if (s.IndexOf("support@innersloth.com", StringComparison.OrdinalIgnoreCase) >= 0)
-                t.gameObject.SetActive(false);
+            bool support = s.IndexOf("Destek ID", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                           s.IndexOf("Support ID", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                           s.IndexOf("support@innersloth.com", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (!support) continue;
+
+            Transform target = t.transform;
+            while (target.parent != null && target.parent != root) target = target.parent;
+            target.gameObject.SetActive(false);
         }
     }
 
@@ -385,7 +377,11 @@ internal static class OptionsDataTabUpdatePatch
         {
             if (__instance == null) return;
             var about = __instance.transform.Find("AutAboutTab");
-            if (about != null) SettingsTabHelper.HideLanguageRow(about);
+            if (about != null)
+            {
+                SettingsTabHelper.HideLanguageRow(about);
+                SettingsTabHelper.HideSupportButtons(about);
+            }
             SettingsTabHelper.SetupAboutTab(__instance);
         }
         catch { }
