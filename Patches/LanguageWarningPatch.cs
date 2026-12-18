@@ -32,6 +32,17 @@ internal static class LanguageWarning
             {
                 var dp = DisconnectPopup.Instance;
                 dp.ShowCustom(PopupText);
+                // Ayarlar menüsünün önüne al
+                var p = dp.transform.localPosition;
+                dp.transform.localPosition = new Vector3(p.x, p.y, Mathf.Min(p.z, -60f));
+                // Düğme etiketi seçili dilde kalmasın
+                foreach (var t in dp.GetComponentsInChildren<TextMeshPro>(true))
+                {
+                    if (t == null || t.GetComponentInParent<PassiveButton>() == null) continue;
+                    foreach (var tr in t.GetComponents<TextTranslatorTMP>())
+                        UnityEngine.Object.Destroy(tr);
+                    t.text = OkLabel;
+                }
                 Plugin.Logger.LogInfo("[LANG-WARN] DisconnectPopup shown");
                 return true;
             }
