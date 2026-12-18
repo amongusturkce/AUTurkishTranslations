@@ -18,6 +18,26 @@ public class Plugin : BasePlugin
 
     private Harmony _harmony;
 
+    // Eski (dosya yamasi donemi) eklentileri bu DLL'in yerine gectigi icin siler. Eski bir
+    // kurucu betikle DLL'in uzerine kopyalandiginda ikisi birlikte calismasin diye.
+    private static void RemoveLegacyPlugins()
+    {
+        try
+        {
+            var dir = System.IO.Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
+            foreach (var name in new[] { "AutModDamga.dll", "AutCeviriDuzeltme.dll" })
+            {
+                var p = System.IO.Path.Combine(dir, name);
+                if (System.IO.File.Exists(p))
+                {
+                    try { System.IO.File.Delete(p); Logger.LogInfo("Eski eklenti silindi: " + name); }
+                    catch (System.Exception e) { Logger.LogWarning("Eski eklenti silinemedi (" + name + "): " + e.Message); }
+                }
+            }
+        }
+        catch { }
+    }
+
     public override void Load()
     {
         Logger = Log;
@@ -27,6 +47,7 @@ public class Plugin : BasePlugin
         TurkishData.Load();
         Patches.NewsLoader.Start();
         Remote.Start();
+        RemoveLegacyPlugins();
 
         _harmony = new Harmony(Id);
         _harmony.PatchAll();
