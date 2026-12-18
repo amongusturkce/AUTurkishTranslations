@@ -21,3 +21,10 @@
 4. Sandbox (E:\AUTest) testi: 2.8.x yamalı → DLL modu; kaldır; yeniden kur.
 5. Uygulama (C# UI) "dosya sayısı 0" durumunu bozuk saymamalı.
 6. Yayın: kullanıcının "evet"i olmadan hiçbir şey yayınlanmaz.
+
+## İlerleme (2026-12-18 gece)
+- Motor (ATR\kaynak\atr.ps1, yedek: atr.ps1.yedek_20261218_dll, ATR.bat yeniden derlendi 5.4.0): pakette `dll_modu: true` varsa (a) durum kontrolü eski dosya yaması varsa "GÜNCELLEME GEREKLİ" der, (b) kurulum önce mevcut Uninstall-Kurulum ile eski yamayı doğrulanmış yedekten geri alır (eski eklentileri siler), sonra yeni ekleri kurar. Geri alma doğrulanamazsa hiçbir dosyaya dokunmaz.
+- Paket üreteci: E:\AmongUs\v300\paket_dll.py → v300\paket\{steam,epic,msix}\atr-yama-3.0.0-*.zip + latest.json + stable.latest.json (3.0.0, dosyalar=[], dll_modu).
+- Sandbox (E:\AUTest, Steam dosyaları) testi GEÇTİ: 2.8.1 yamalı (20 dosya + AutModDamga + AutCeviriDuzeltme) → 3.0.0 DLL modu: 20 dosya orijinal hash, 2 eski eklenti silindi, yeni DLL kuruldu; tekrar çalıştır = güncel; kaldır = temiz; temiz kurulum OK. Epic ve msix paketleri de kur/kaldır OK (dosya geçişi aynı kod yolu, o platformların gerçek yamalı dosyalarıyla denenmedi).
+- Test kopyası: scratchpad atr_test.ps1 (oyun açık kontrolü kapalı). Gerçek makinede -KurulumlarSadece ile sadece sandbox'a dokun, yoksa gerçek Steam/MSIX de taranır.
+- KALAN: C# uygulama (gomulu paketler 3.0.0, dosya sayısı 0 durumu, arayüz metinleri, yeni sürüm), Linux betiği (au-turkce-linux.py: dll_modu), gerçek Epic/MSIX yamalı dosyalarla geçiş denemesi, gerçek oyunda açılış testi (sandbox oyun dosyaları orijinal), manifest/CI doğrulaması (dagitim deposunun validate-distribution.yml ekler/dosyalar kuralları), yayın (kullanıcı "evet").
