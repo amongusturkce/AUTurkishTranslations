@@ -29,6 +29,7 @@ public class Plugin : BasePlugin
 
         _harmony = new Harmony(Id);
         _harmony.PatchAll();
+        Patches.IstanbulKeywords.Apply(_harmony);
 
         Logger.LogInfo($"{Name} {Version} loaded ({TurkishData.Strings.Count} strings, {TurkishData.Cosmicubes.Count} cosmicubes).");
     }
