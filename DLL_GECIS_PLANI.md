@@ -28,3 +28,12 @@
 - Sandbox (E:\AUTest, Steam dosyaları) testi GEÇTİ: 2.8.1 yamalı (20 dosya + AutModDamga + AutCeviriDuzeltme) → 3.0.0 DLL modu: 20 dosya orijinal hash, 2 eski eklenti silindi, yeni DLL kuruldu; tekrar çalıştır = güncel; kaldır = temiz; temiz kurulum OK. Epic ve msix paketleri de kur/kaldır OK (dosya geçişi aynı kod yolu, o platformların gerçek yamalı dosyalarıyla denenmedi).
 - Test kopyası: scratchpad atr_test.ps1 (oyun açık kontrolü kapalı). Gerçek makinede -KurulumlarSadece ile sadece sandbox'a dokun, yoksa gerçek Steam/MSIX de taranır.
 - KALAN: C# uygulama (gomulu paketler 3.0.0, dosya sayısı 0 durumu, arayüz metinleri, yeni sürüm), Linux betiği (au-turkce-linux.py: dll_modu), gerçek Epic/MSIX yamalı dosyalarla geçiş denemesi, gerçek oyunda açılış testi (sandbox oyun dosyaları orijinal), manifest/CI doğrulaması (dagitim deposunun validate-distribution.yml ekler/dosyalar kuralları), yayın (kullanıcı "evet").
+
+## İlerleme 2 (2026-12-18 gece, devam)
+- Motor ATR 5.5.0; paketlerde `yama.minimum_atr=5.5.0` → eski uygulama/motor 3.0.0'ı REDDEDER ("uygulamayı güncelleyin"), yani eski sürümler bozulmaz. Uygulama 1.0.14 (csproj), Release derlendi; gömülü paketler (uygulama\gomulu) 3.0.0'a çevrildi (yedek: uygulama\yedek\20261218-gomulu-2.8.1).
+- Köprü atr_kopru.ps1 (yedek .yedek_20261218): dosya sayısı 0 + ekler varsa "kurulu/yedek var/doğrulama başarılı" sayılır (sandbox kaydıyla denendi).
+- Paketlere `geri_alma` listesi eklendi (hedef, orijinal hash, bilinen yamalı hash'ler) → Linux betiği eski yamayı güvenle geri alır.
+- Linux betiği (public/linux/au-turkce-linux.py, yedek uygulama\yedek\au-turkce-linux.py.20261218): dll_modu → eski yamayı yalnız hash eşleşirse geri al, eski eklentileri sil, xdelta3 gerekmez, geri-al yedeksiz çalışır. Sahte oyun klasöründe kur + geri-al denendi (3 dosya orijinale döndü, eski eklentiler silindi).
+- DLL, açılışta eski AutModDamga/AutCeviriDuzeltme eklentilerini kendisi siler (eski Linux betiğiyle üstüne kurulursa çakışmasın).
+- Dağıtım deposu validate-distribution.yml: v2.7 / 3.0.0 / dll_modu kuralı (commit EDİLMEDİ).
+- KALAN: gerçek oyunda DLL moduyla açılış testi (kullanıcı), Linux'ta gerçek Proton testi (yapılamaz), gerçek Epic/MSIX geçişi, DIAG temizliği, yayın ("evet"): GitHub release 3.0.0 + manifest + app 1.0.14 + Linux betiği + site/haberler.
