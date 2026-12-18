@@ -22,6 +22,25 @@ internal static class LanguageWarning
         "Türkçe yamayı kurmuşsun ama dili değiştiriyorsun, bu biraz… ilginç.\n\n" +
         "Bu dilde bazı yerler bozuk görünebilir.";
 
+    internal static LanguageSetter PendingSetter;
+    internal static LanguageButton PendingButton;
+    internal static bool Bypass;
+
+    // "Tamam"a basılınca bekleyen dil seçimini uygula
+    private static void ApplyPending()
+    {
+        var setter = PendingSetter; var btn = PendingButton;
+        PendingSetter = null; PendingButton = null;
+        if (setter == null || btn == null) return;
+        try { Bypass = true; setter.SetLanguage(btn); }
+        catch (Exception ex) { Plugin.Logger.LogWarning("Apply language failed: " + ex.Message); }
+        finally { Bypass = false; }
+    }
+
+    // Close, "Tamam" tıklamasından önce/sonra çağrılabilir; bu yüzden bekleyeni hemen silmeyiz,
+    // yeni seçimde zaten üzerine yazılır. X ile kapatınca uygulanmaması yeterli.
+    internal static void ClearPendingSoon() { }
+
     private static GameObject _dim;
     private static readonly System.Collections.Generic.List<Collider2D> _disabled = new();
 
@@ -100,6 +119,11 @@ internal static class LanguageWarning
                     foreach (var tr in t.GetComponents<TextTranslatorTMP>())
                         UnityEngine.Object.Destroy(tr);
                     t.text = OkLabel;
+                    var okBtn = t.GetComponentInParent<PassiveButton>();
+                    if (okBtn != null)
+                    {
+                        okBtn.OnClick.AddListener((UnityAction)(() => ApplyPending()));
+                    }
                 }
                 Plugin.Logger.LogInfo("[LANG-WARN] DisconnectPopup shown");
                 return true;
@@ -318,17 +342,37 @@ internal static class LanguageWarning
 [HarmonyPatch(typeof(LanguageSetter), nameof(LanguageSetter.SetLanguage))]
 internal static class LanguageSetterWarningPatch
 {
-    // Dil seçimi her zaman geçerli olur; Türkçe dışında bir dil seçilince bilgilendirme gösterilir.
-    public static void Postfix(LanguageButton selected)
+    // Sadece Türkçe'den başka bir dile geçerken uyarı göster. "Tamam" → değişir, X → Türkçe kalır.
+    public static bool Prefix(LanguageSetter __instance, LanguageButton selected)
     {
-        if (selected == null || selected.Language == null) return;
-        if (selected.Language.languageID == SupportedLangs.English) return; // Türkçe
-        LanguageWarning.Show();
+        try
+        {
+            if (LanguageWarning.Bypass) return true;
+            if (selected == null || selected.Language == null) return true;
+            if (selected.Language.languageID == SupportedLangs.English) return true; // Türkçe'ye geçiş/aynı dil
+
+            // Şu anki dil Türkçe mi? (Türkçe, oyunun "English" yuvasında)
+            if (AmongUs.Data.DataManager.Settings.Language.CurrentLanguage != SupportedLangs.English) return true;
+
+            LanguageWarning.PendingSetter = __instance;
+            LanguageWarning.PendingButton = selected;
+            if (LanguageWarning.Show()) return false; // seçim "Tamam" ile uygulanacak
+            return true; // pencere açılamadıysa eski davranış
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.LogWarning("Language prefix failed: " + ex.Message);
+            return true;
+        }
     }
 }
 
 [HarmonyPatch(typeof(DisconnectPopup), nameof(DisconnectPopup.Close))]
 internal static class DisconnectPopupClosePatch
 {
-    public static void Postfix() => LanguageWarning.RestoreMenuClicks();
+    public static void Postfix()
+    {
+        LanguageWarning.RestoreMenuClicks();
+        LanguageWarning.ClearPendingSoon();
+    }
 }
