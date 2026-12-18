@@ -382,6 +382,7 @@ internal static class OptionsDataTabUpdatePatch
                 SettingsTabHelper.HideLanguageRow(about);
                 SettingsTabHelper.HideSupportButtons(about);
             }
+            LanguageWarning.EnsureMenuClicks();
             SettingsTabHelper.SetupAboutTab(__instance);
         }
         catch { }

@@ -22,6 +22,36 @@ internal static class LanguageWarning
         "Türkçe yamayı kurmuşsun ama dili değiştiriyorsun, bu biraz… ilginç.\n\n" +
         "Bu dilde bazı yerler bozuk görünebilir.";
 
+    private static readonly System.Collections.Generic.List<Collider2D> _disabled = new();
+
+    private static void DisableMenuClicks()
+    {
+        RestoreMenuClicks();
+        var menu = UnityEngine.Object.FindObjectOfType<OptionsMenuBehaviour>();
+        if (menu == null) return;
+        foreach (var c in menu.GetComponentsInChildren<Collider2D>(false))
+        {
+            if (c != null && c.enabled) { c.enabled = false; _disabled.Add(c); }
+        }
+    }
+
+    internal static void EnsureMenuClicks()
+    {
+        if (_disabled.Count == 0) return;
+        bool open = false;
+        try { open = DisconnectPopup.InstanceExists && DisconnectPopup.Instance.gameObject.activeInHierarchy; } catch { }
+        if (!open) RestoreMenuClicks();
+    }
+
+    internal static void RestoreMenuClicks()
+    {
+        foreach (var c in _disabled)
+        {
+            try { if (c != null) c.enabled = true; } catch { }
+        }
+        _disabled.Clear();
+    }
+
     // Oyunun kendi bildirim penceresi (GenericPopup) varsa onu kullanır; yoksa kendi paneli çizer.
     private static bool ShowNative()
     {
@@ -32,6 +62,8 @@ internal static class LanguageWarning
             {
                 var dp = DisconnectPopup.Instance;
                 dp.ShowCustom(PopupText);
+                // Bildirim açıkken ayarlar menüsünün tıklamalarını kapat
+                DisableMenuClicks();
                 // Ayarlar menüsünün önüne al: çizim sırasını yükselt
                 foreach (var r in dp.GetComponentsInChildren<Renderer>(true))
                     r.sortingOrder += 1000;
@@ -269,4 +301,10 @@ internal static class LanguageSetterWarningPatch
         if (selected.Language.languageID == SupportedLangs.English) return; // Türkçe
         LanguageWarning.Show();
     }
+}
+
+[HarmonyPatch(typeof(DisconnectPopup), nameof(DisconnectPopup.Close))]
+internal static class DisconnectPopupClosePatch
+{
+    public static void Postfix() => LanguageWarning.RestoreMenuClicks();
 }
