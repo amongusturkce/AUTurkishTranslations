@@ -27,6 +27,21 @@ internal static class LanguageWarning
     {
         try
         {
+            // Oyunun asıl bildirim penceresi ("Odadan atıldın." penceresi)
+            if (DisconnectPopup.InstanceExists)
+            {
+                var dp = DisconnectPopup.Instance;
+                dp.ShowCustom(PopupText);
+                Plugin.Logger.LogInfo("[LANG-WARN] DisconnectPopup shown");
+                return true;
+            }
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.LogWarning("DisconnectPopup failed: " + ex.Message);
+        }
+        try
+        {
             GenericPopup src = null;
             var mdb = UnityEngine.Object.FindObjectOfType<ManageDataCollectionButton>(true);
             if (mdb != null && mdb.PopupPrefab != null) src = mdb.PopupPrefab;
@@ -45,7 +60,28 @@ internal static class LanguageWarning
                     UnityEngine.Object.Destroy(tr);
             }
             popup.Show(PopupText);
-            if (popup.TextAreaTMP != null) popup.TextAreaTMP.text = PopupText;
+            var area = popup.TextAreaTMP;
+            if (area != null)
+            {
+                area.text = PopupText;
+                area.enableWordWrapping = true;
+                area.overflowMode = TextOverflowModes.Overflow;
+                area.alignment = TextAlignmentOptions.Center;
+                area.enableAutoSizing = true;
+                area.fontSizeMax = Mathf.Max(area.fontSize * 1.35f, 3.4f);
+                area.fontSizeMin = area.fontSize * 0.6f;
+                var rt = area.rectTransform;
+                rt.sizeDelta = new Vector2(Mathf.Min(rt.sizeDelta.x, 5.0f), Mathf.Max(rt.sizeDelta.y, 2.4f));
+            }
+
+            // Düğme etiketi seçili dilde kalmasın: her zaman "Tamam"
+            foreach (var t in popup.GetComponentsInChildren<TextMeshPro>(true))
+            {
+                if (t == null || t == area) continue;
+                foreach (var tr in t.GetComponents<TextTranslatorTMP>())
+                    UnityEngine.Object.Destroy(tr);
+                if (t.GetComponentInParent<PassiveButton>() != null) t.text = OkLabel;
+            }
             Plugin.Logger.LogInfo("[LANG-WARN] native popup shown from " + src.name);
             return true;
         }
