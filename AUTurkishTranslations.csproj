@@ -4,13 +4,14 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>AUTurkishTranslations</AssemblyName>
     <RootNamespace>AUTurkishTranslations</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>draxen</Authors>
     <Description>Turkish translation mod for Among Us</Description>
     <AmongUsDir Condition="'$(AmongUsDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Among Us</AmongUsDir>
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="icon.png" />
     <EmbeddedResource Include="Resources\tr_strings.tsv" />
     <EmbeddedResource Include="Resources\tr_cosmicubes.tsv" />
     <EmbeddedResource Include="Resources\tr_glyphs.tsv" />
@@ -74,6 +75,10 @@
     </Reference>
     <Reference Include="UnityEngine.TextCoreFontEngineModule">
       <HintPath>$(AmongUsDir)\BepInEx\interop\UnityEngine.TextCoreFontEngineModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(AmongUsDir)\BepInEx\interop\UnityEngine.Physics2DModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

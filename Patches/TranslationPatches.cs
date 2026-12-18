@@ -40,12 +40,8 @@ internal static class TranslationHelper
         var table = unit.AllStrings;
         if (table == null) return;
 
-        bool keepEnglishRoles = Plugin.EnglishRoleNames?.Value == true;
         foreach (var kv in TurkishData.Strings)
         {
-            if (keepEnglishRoles && TurkishData.EnglishRoles.ContainsKey(kv.Key))
-                continue;
-
             table[kv.Key] = kv.Value;
         }
 
@@ -81,6 +77,70 @@ internal static class TranslationGetStringPatch
     {
         TranslationHelper.ApplyToCurrentLanguage();
     }
+
+    public static void Postfix(StringNames id, ref string __result)
+    {
+        if (id == StringNames.OtherLanguage)
+        {
+            __result = LanguageLabelHelper.GetOtherLabel();
+        }
+    }
+}
+
+internal static class LanguageLabelHelper
+{
+    public static bool IsIstanbulSelected()
+    {
+        return ServerManager.InstanceExists &&
+               ServerManager.Instance.CurrentRegion != null &&
+               string.Equals(ServerManager.Instance.CurrentRegion.Name, "İstanbul", StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static string GetOtherLabel() => IsIstanbulSelected() ? "Türkçe" : "Diğer (Türkçe)";
+}
+
+[HarmonyPatch(typeof(VersionShower), nameof(VersionShower.Start))]
+internal static class VersionShowerPatch
+{
+    private const string PatchTag = " | Türkçe Yama v2.7";
+
+    public static void Postfix(VersionShower __instance)
+    {
+        if (__instance == null || __instance.text == null) return;
+        string s = __instance.text.text;
+        if (string.IsNullOrEmpty(s)) return;
+
+        s = s.Replace("(build num:", "(Derleme:");
+        if (!s.Contains("Türkçe Yama", StringComparison.Ordinal))
+            s += PatchTag;
+
+        __instance.text.text = s;
+    }
+}
+
+[HarmonyPatch(typeof(CreateGameOptions), nameof(CreateGameOptions.OpenConfirmPopup))]
+internal static class CreateGameConfirmLanguagePatch
+{
+    public static void Postfix(CreateGameOptions __instance)
+    {
+        if (__instance == null) return;
+        string target = LanguageLabelHelper.GetOtherLabel();
+        foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+        {
+            if (tmp == null || string.IsNullOrEmpty(tmp.text)) continue;
+            string trimmed = tmp.text.Trim();
+            if (string.Equals(trimmed, "Other", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(trimmed, "Diğer (Türkçe)", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(trimmed, "Türkçe", StringComparison.OrdinalIgnoreCase))
+            {
+                if (tmp.name.IndexOf("Lang", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    string.Equals(trimmed, "Other", StringComparison.OrdinalIgnoreCase))
+                {
+                    tmp.text = target;
+                }
+            }
+        }
+    }
 }
 
 [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Start))]
@@ -92,19 +152,67 @@ internal static class MainMenuTranslationPatch
     }
 }
 
-[HarmonyPatch(typeof(OptionsMenuBehaviour), nameof(OptionsMenuBehaviour.OpenTabGroup))]
-internal static class OptionsLanguageLabelPatch
+[HarmonyPatch(typeof(TaskAdderGame), nameof(TaskAdderGame.Begin))]
+internal static class TaskAdderTitlePatch
 {
-    public static void Postfix(OptionsMenuBehaviour __instance)
+    public static void Postfix(TaskAdderGame __instance)
     {
-        if (__instance == null || !TranslationController.InstanceExists) return;
-        if (TranslationController.Instance.currentLanguage?.languageID != SupportedLangs.English)
-            return;
+        if (__instance == null) return;
+        foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+        {
+            if (tmp != null && tmp.text == "Task Tester 2000")
+                tmp.text = "Görev Test Edici 2000";
+        }
+    }
+}
+
+[HarmonyPatch(typeof(FriendsListUI), nameof(FriendsListUI.OpenTab))]
+internal static class FriendsListRequestsLabelPatch
+{
+    public static void Postfix(FriendsListUI __instance)
+    {
+        if (__instance == null) return;
+        foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+        {
+            if (tmp != null && string.Equals(tmp.text?.Trim(), "VIEW REQUESTS", StringComparison.OrdinalIgnoreCase))
+                tmp.text = "İSTEKLERİ GÖRÜNTÜLE";
+        }
+    }
+}
+
+[HarmonyPatch(typeof(FindGameMoreInfoPopup), nameof(FindGameMoreInfoPopup.SetupInfo))]
+internal static class FindGameMoreInfoLanguagePatch
+{
+    public static void Postfix(FindGameMoreInfoPopup __instance)
+    {
+        if (__instance == null) return;
+        if (__instance.languageText != null)
+        {
+            string lt = __instance.languageText.text?.Trim();
+            if (string.Equals(lt, "Other", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(lt, "Diğer (Türkçe)", StringComparison.OrdinalIgnoreCase))
+            {
+                __instance.languageText.text = LanguageLabelHelper.GetOtherLabel();
+            }
+        }
 
         foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
         {
-            if (tmp != null && tmp.text == "English")
-                tmp.text = "Türkçe";
+            if (tmp == null || string.IsNullOrEmpty(tmp.text)) continue;
+            string s = tmp.text;
+            if (s.Length >= 2 && s[s.Length - 1] == 's' && char.IsDigit(s[s.Length - 2]))
+            {
+                bool allDigits = true;
+                for (int i = 0; i < s.Length - 1; i++)
+                {
+                    if (!char.IsDigit(s[i]) && s[i] != '.' && s[i] != ',')
+                    {
+                        allDigits = false;
+                        break;
+                    }
+                }
+                if (allDigits) tmp.text = s + "n";
+            }
         }
     }
 }

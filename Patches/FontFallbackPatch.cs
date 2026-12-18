@@ -192,6 +192,16 @@ internal static class TurkishFontLoader
         if (!_checkedFonts.Add(font.Pointer)) return;
         if (font.name != null && font.name.EndsWith(" TR", StringComparison.Ordinal)) return;
 
+        if (font.fontWeightTable != null)
+        {
+            for (int i = 0; i < font.fontWeightTable.Length; i++)
+            {
+                var pair = font.fontWeightTable[i];
+                if (pair.regularTypeface != null) AttachToFont(pair.regularTypeface);
+                if (pair.italicTypeface != null) AttachToFont(pair.italicTypeface);
+            }
+        }
+
         EnsureData();
         if (font.HasCharacter('Ş', false, false) && font.HasCharacter('Ğ', false, false))
             return;
@@ -250,7 +260,7 @@ internal static class TurkishFontLoader
                 return;
             }
 
-            int effectivePad = font.atlasPadding > e0.Pad ? font.atlasPadding : e0.Pad;
+            int effectivePad = e0.Pad > 0 ? e0.Pad : font.atlasPadding;
 
             var mat = new Material(font.material);
             mat.name = font.name + " TR Mat";
@@ -258,7 +268,7 @@ internal static class TurkishFontLoader
             mat.SetFloat("_TextureWidth", _atlasW);
             mat.SetFloat("_TextureHeight", _atlasH);
             mat.SetFloat("_GradientScale", effectivePad + 1f);
-            mat.SetFloat("_ScaleRatioA", (float)effectivePad / (effectivePad + 1f));
+            ShaderUtilities.UpdateShaderRatios(mat);
             UnityEngine.Object.DontDestroyOnLoad(mat);
 
             var fi = font.faceInfo;
