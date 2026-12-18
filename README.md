@@ -15,7 +15,7 @@ dotnet build -c Release -p:AmongUsDir="path/to/Among Us"
 ```
 
 ## Links
-- Website: https://amongusturkce-website.vercel.app
+- Website: https://amongusturkce.com
 - Telegram: https://t.me/amongusturkce
 
 ## License
