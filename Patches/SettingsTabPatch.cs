@@ -76,6 +76,22 @@ internal static class SettingsTabHelper
             int pad = r + 2;
             int nw = w + pad * 2, nh = h + pad * 2;
             var sp = src.GetPixels32();
+            // Köşeleri yuvarla (yuvarlatılmış dikdörtgen maskesi, kenarlarda yumuşatma)
+            float cr = Mathf.Min(w, h) * 0.2f;
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    float px = x + 0.5f, py = y + 0.5f;
+                    float cx = Mathf.Clamp(px, cr, w - cr), cy = Mathf.Clamp(py, cr, h - cr);
+                    float d = Mathf.Sqrt((px - cx) * (px - cx) + (py - cy) * (py - cy));
+                    float m = Mathf.Clamp01(cr - d + 0.5f);
+                    if (m >= 1f) continue;
+                    var c = sp[y * w + x];
+                    c.a = (byte)(c.a * m);
+                    sp[y * w + x] = c;
+                }
+            }
             var alpha = new byte[nw * nh];
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
