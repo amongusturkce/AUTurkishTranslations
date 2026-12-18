@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using UnityEngine.UI;
+using TMPro;
 
 namespace AUTurkishTranslations.Patches;
 
@@ -43,6 +43,8 @@ internal static class ControlMapperText
         ["Quick Chat Open"] = "Hızlı Sohbeti Aç",
         ["Quick Chat Clear"] = "Hızlı Sohbeti Temizle",
         ["Chat Send"] = "Sohbeti Gönder",
+        ["RightStickPress"] = "Sağ Çubuğa Bas",
+        ["LeftStickPress"] = "Sol Çubuğa Bas",
         ["Pause the game"] = "Oyunu Duraklat",
         ["toggle in-game player list"] = "Oyun İçi Oyuncu Listesi",
 
@@ -73,19 +75,27 @@ internal static class ControlMapperText
 
     private static readonly HashSet<string> Seen = new(StringComparer.Ordinal);
 
-    public static string Translate(string s)
+    public static string Translate(TMP_Text owner, string s)
     {
         if (string.IsNullOrEmpty(s)) return s;
         if (Map.TryGetValue(s, out var tr)) return tr;
 
-        if (s.Length > 2 && Seen.Count < 300 && Seen.Add(s))
-            Plugin.Logger.LogInfo($"[DIAG-T] '{s}'");
+        // Sadece tuş atamaları ekranındaki bilinmeyen yazıları kaydet (bir kez)
+        if (s.Length > 2 && Seen.Count < 3000 && Seen.Add(s))
+        {
+            try
+            {
+                if (owner != null && owner.GetComponentInParent<Rewired.UI.ControlMapper.ControlMapper>() != null)
+                    Plugin.Logger.LogInfo($"[DIAG-T] '{s}'");
+            }
+            catch { }
+        }
         return s;
     }
 }
 
-[HarmonyPatch(typeof(Text), nameof(Text.text), MethodType.Setter)]
+[HarmonyPatch(typeof(TMP_Text), nameof(TMP_Text.text), MethodType.Setter)]
 internal static class ControlMapperTextPatch
 {
-    public static void Prefix(ref string value) => value = ControlMapperText.Translate(value);
+    public static void Prefix(TMP_Text __instance, ref string value) => value = ControlMapperText.Translate(__instance, value);
 }

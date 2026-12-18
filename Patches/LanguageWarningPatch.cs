@@ -40,12 +40,17 @@ internal static class LanguageWarning
             _root.transform.SetParent(menu.transform, false);
             _root.transform.localPosition = new Vector3(0f, 0f, -12f);
 
-            var bg = MakeButton(tou, _root.transform, "Bg", Vector3.zero, null, null);
-            bg.transform.localScale = new Vector3(W / bw, H / bh, 1f);
-            var rollover = bg.GetComponent<ButtonRolloverHandler>();
+            // Tıklamaları engelleyen görünmez engel (düğme kopyası, çizimi kapalı)
+            var blocker = MakeButton(tou, _root.transform, "Blocker", Vector3.zero, null, null);
+            blocker.transform.localScale = new Vector3(W / bw * 1.05f, H / bh * 1.05f, 1f);
+            var rollover = blocker.GetComponent<ButtonRolloverHandler>();
             if (rollover != null) UnityEngine.Object.Destroy(rollover);
-            foreach (var t in bg.GetComponentsInChildren<TextMeshPro>(true)) t.gameObject.SetActive(false);
-            Raise(bg, 200, 0);
+            foreach (var t in blocker.GetComponentsInChildren<TextMeshPro>(true)) t.gameObject.SetActive(false);
+            foreach (var sr in blocker.GetComponentsInChildren<SpriteRenderer>(true)) sr.enabled = false;
+
+            var refSr = tou.GetComponentInChildren<SpriteRenderer>(true);
+            MakeQuad(_root.transform, "Border", W + bh * 0.12f, H + bh * 0.12f, Color.white, new Vector3(0f, 0f, 0.02f), refSr, 200);
+            MakeQuad(_root.transform, "Panel", W, H, Color.black, new Vector3(0f, 0f, 0.01f), refSr, 201);
 
             MakeText(srcText, _root.transform, "Title", Title, new Vector3(0f, H * 0.34f, -1f),
                 W * 0.9f, bh * 1.2f, 1.0f, true);
@@ -74,6 +79,40 @@ internal static class LanguageWarning
             Plugin.Logger.LogWarning("Language warning failed: " + ex.Message);
             return false;
         }
+    }
+
+    private static Sprite _px;
+
+    private static void MakeQuad(Transform parent, string name, float w, float h, Color color, Vector3 pos,
+        SpriteRenderer reference, int order)
+    {
+        if (_px == null)
+        {
+            var tex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+            var cols = new Color32[16];
+            for (int i = 0; i < cols.Length; i++) cols[i] = new Color32(255, 255, 255, 255);
+            tex.SetPixels32(cols);
+            tex.Apply();
+            tex.filterMode = FilterMode.Point;
+            UnityEngine.Object.DontDestroyOnLoad(tex);
+            _px = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+            UnityEngine.Object.DontDestroyOnLoad(_px);
+        }
+
+        var go = new GameObject(name);
+        go.layer = parent.gameObject.layer;
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = pos;
+        go.transform.localScale = new Vector3(w, h, 1f);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = _px;
+        sr.color = color;
+        if (reference != null)
+        {
+            sr.sharedMaterial = reference.sharedMaterial;
+            sr.sortingLayerID = reference.sortingLayerID;
+        }
+        sr.sortingOrder = order;
     }
 
     private static void Close()
