@@ -27,6 +27,7 @@ internal static class IstanbulEmptyNote
         {
             bool show = _noGames && LanguageLabelHelper.IsIstanbulSelected();
             if (show) show = !AnyContainerActive(m);
+            if (show && m.filterPopUp != null && m.filterPopUp.gameObject.activeInHierarchy) show = false;
 
             if (!show)
             {
@@ -100,7 +101,7 @@ internal static class FindAGameUpdatePatch
     public static void Postfix(FindAGameManager __instance)
     {
         if (Time.unscaledTime < _next) return;
-        _next = Time.unscaledTime + 0.4f;
+        _next = Time.unscaledTime + 0.15f;
         IstanbulEmptyNote.Refresh(__instance);
     }
 }
