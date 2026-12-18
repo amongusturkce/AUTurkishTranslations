@@ -26,6 +26,7 @@ public class Plugin : BasePlugin
 
         TurkishData.Load();
         Patches.NewsLoader.Start();
+        Remote.Start();
 
         _harmony = new Harmony(Id);
         _harmony.PatchAll();
