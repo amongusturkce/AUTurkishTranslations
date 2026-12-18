@@ -134,7 +134,7 @@ internal static class SettingsTabHelper
         foreach (var tr in btnGo.GetComponentsInChildren<TextTranslatorTMP>(true))
             UnityEngine.Object.Destroy(tr);
         var label = btnGo.GetComponentInChildren<TextMeshPro>(true);
-        if (label != null) label.text = "Hakkında";
+        if (label != null) label.text = "AU: Türkçe";
 
         var group = btnGo.GetComponent<TabGroup>();
         group.Content = content;
