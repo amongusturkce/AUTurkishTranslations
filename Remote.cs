@@ -21,6 +21,9 @@ internal static class Remote
     private const int MaxFile = 1024 * 1024;
     private static string CachePath => Path.Combine(Paths.ConfigPath, "AutDuzeltmeler.onbellek.json");
 
+    /// <summary>Sitedeki duzeltmeler.json'da "yas": true ise ana menüde yas logosu gösterilir (milli yas günleri).</summary>
+    public static volatile bool Yas;
+
     public static void Start()
     {
         try { ApplyCache(); }
@@ -33,7 +36,10 @@ internal static class Remote
     private static void ApplyCache()
     {
         if (!File.Exists(CachePath)) return;
-        var fixes = Parse(File.ReadAllText(CachePath, Encoding.UTF8));
+        var text = File.ReadAllText(CachePath, Encoding.UTF8);
+        Yas = YasMi(text);
+        if (Yas) Plugin.Logger.LogInfo("Duzeltmeler: milli yas acik.");
+        var fixes = Parse(text);
         foreach (var kv in fixes) TurkishData.Strings[kv.Key] = kv.Value;
         if (fixes.Count > 0) Plugin.Logger.LogInfo($"Duzeltmeler: onbellekten {fixes.Count} metin uygulandi.");
     }
@@ -51,6 +57,17 @@ internal static class Remote
             Plugin.Logger.LogInfo($"Duzeltmeler: siteden alindi ({fixes.Count} metin; sonraki acilista uygulanir).");
         }
         catch (Exception ex) { Plugin.Logger.LogInfo("Duzeltmeler: siteye ulasilamadi (" + ex.Message + ")."); }
+    }
+
+    private static bool YasMi(string json)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            return doc.RootElement.ValueKind == JsonValueKind.Object &&
+                   doc.RootElement.TryGetProperty("yas", out var y) && y.ValueKind == JsonValueKind.True;
+        }
+        catch { return false; }
     }
 
     private static Dictionary<string, string> Parse(string json)

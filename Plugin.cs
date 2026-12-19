@@ -11,10 +11,13 @@ public class Plugin : BasePlugin
 {
     public const string Id = "com.draxen.auturkishtranslations";
     public const string Name = "AUTurkishTranslations";
-    public const string Version = "1.0.1";
+    public const string Version = "1.0.2";
 
     internal static ManualLogSource Logger { get; private set; }
     internal static ConfigEntry<bool> EnglishRoleNames { get; private set; }
+    internal static ConfigEntry<bool> KirmiziTema { get; private set; }
+    /// <summary>Açılıştaki tema; ayar değişince oyun yeniden başlatılana kadar bu kullanılır.</summary>
+    internal static bool KirmiziTemaAktif { get; private set; } = true;
 
     private Harmony _harmony;
 
@@ -43,6 +46,9 @@ public class Plugin : BasePlugin
         Logger = Log;
         EnglishRoleNames = Config.Bind("General", "EnglishRoleNames", false,
             "Keep role names in English while using Turkish UI.");
+        KirmiziTema = Config.Bind("General", "KirmiziTema", true,
+            "Ana menü rengi: true = kırmızı (yamanın varsayılanı), false = oyunun orijinal rengi.");
+        KirmiziTemaAktif = KirmiziTema.Value;
 
         TurkishData.Load();
         Patches.NewsLoader.Start();
@@ -52,6 +58,7 @@ public class Plugin : BasePlugin
         _harmony = new Harmony(Id);
         _harmony.PatchAll();
         Patches.IstanbulKeywords.Apply(_harmony);
+        AddComponent<Patches.OzelGunlerDavranis>();
 
         Logger.LogInfo($"{Name} {Version} loaded ({TurkishData.Strings.Count} strings, {TurkishData.Cosmicubes.Count} cosmicubes).");
     }

@@ -75,7 +75,12 @@ internal static class LanguageWarning
     }
 
     // Oyunun kendi bildirim penceresi (GenericPopup) varsa onu kullanır; yoksa kendi paneli çizer.
-    private static bool ShowNative()
+    private static bool ShowNative() => ShowNative(PopupText, true);
+
+    /// <summary>Ayar değişikliği bildirimi (oyunun kendi penceresiyle).</summary>
+    public static bool ShowInfo(string text) => ShowNative(text, false);
+
+    private static bool ShowNative(string popupText, bool applyLanguage)
     {
         try
         {
@@ -83,7 +88,7 @@ internal static class LanguageWarning
             if (DisconnectPopup.InstanceExists)
             {
                 var dp = DisconnectPopup.Instance;
-                dp.ShowCustom(PopupText);
+                dp.ShowCustom(popupText);
                 // Bildirim açıkken ayarlar menüsünün tıklamalarını kapat
                 DisableMenuClicks();
                 // Ayarlar menüsünün önüne al: çizim sırasını yükselt
@@ -120,7 +125,7 @@ internal static class LanguageWarning
                         UnityEngine.Object.Destroy(tr);
                     t.text = OkLabel;
                     var okBtn = t.GetComponentInParent<PassiveButton>();
-                    if (okBtn != null)
+                    if (okBtn != null && applyLanguage)
                     {
                         okBtn.OnClick.AddListener((UnityAction)(() => ApplyPending()));
                     }
@@ -152,11 +157,11 @@ internal static class LanguageWarning
                 foreach (var tr in popup.TextAreaTMP.GetComponents<TextTranslatorTMP>())
                     UnityEngine.Object.Destroy(tr);
             }
-            popup.Show(PopupText);
+            popup.Show(popupText);
             var area = popup.TextAreaTMP;
             if (area != null)
             {
-                area.text = PopupText;
+                area.text = popupText;
                 area.enableWordWrapping = true;
                 area.overflowMode = TextOverflowModes.Overflow;
                 area.alignment = TextAlignmentOptions.Center;

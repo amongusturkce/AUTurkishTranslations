@@ -217,6 +217,7 @@ internal static class SettingsTabHelper
         CreateIcon(tab, twitch);
         CreateRoleNamesButton(tab);
         CenterLayout(tab);
+        CreateMenuColorButton(tab);
 
         // Tab button clone
         var btnGo = UnityEngine.Object.Instantiate(dataGroup.gameObject, dataGroup.transform.parent);
@@ -374,6 +375,83 @@ internal static class SettingsTabHelper
                 }
             }));
         }
+    }
+
+    public static string MenuColorLabel() =>
+        "Menü Rengi: " + (Plugin.KirmiziTema == null || Plugin.KirmiziTema.Value ? "Kırmızı" : "Orijinal");
+
+    private static GameObject CopyButton(Transform tab, Transform src, string name, string text, Vector3 pos, Action onClick, out TextMeshPro label)
+    {
+        var copy = UnityEngine.Object.Instantiate(src.gameObject, tab);
+        copy.name = name;
+        copy.transform.localPosition = pos;
+        foreach (var tr in copy.GetComponentsInChildren<TextTranslatorTMP>(true))
+            UnityEngine.Object.Destroy(tr);
+        label = copy.GetComponentInChildren<TextMeshPro>(true);
+        if (label != null)
+        {
+            float size = label.fontSize;
+            label.enableAutoSizing = true;
+            label.fontSizeMax = size;
+            label.fontSizeMin = size * 0.5f;
+            label.text = text;
+        }
+        var pb = copy.GetComponent<PassiveButton>();
+        if (pb != null)
+        {
+            pb.OnClick = new Button.ButtonClickedEvent();
+            pb.OnClick.AddListener((UnityAction)onClick);
+        }
+        copy.SetActive(true);
+        return copy;
+    }
+
+    /// <summary>Rol adları butonunun altına "Menü Rengi: Kırmızı/Orijinal" butonu.</summary>
+    private static void CreateMenuColorButton(Transform tab)
+    {
+        var pp = tab.Find("PrivacyPolicy");
+        var tou = tab.Find("TermsOfUse");
+        var roles = tab.Find("AutRoleNamesBtn");
+        if (pp == null || tou == null || roles == null || tab.Find("AutMenuColorBtn") != null) return;
+        float step = pp.localPosition.y - tou.localPosition.y;
+
+        var note = tab.Find("AutNote");
+        if (note != null) note.localPosition -= new Vector3(0f, step * 1.5f, 0f);
+
+        var btnPos = roles.localPosition - new Vector3(0f, step, 0f);
+
+        // butonun altında: ayar açılıştakinden farklıysa "yeniden başlat" uyarısı
+        TextMeshPro hint = null;
+        if (note != null)
+        {
+            var hg = UnityEngine.Object.Instantiate(note.gameObject, tab);
+            hg.name = "AutMenuColorHint";
+            hint = hg.GetComponent<TextMeshPro>();
+            hint.text = "Bu ayarın uygulanması için oyunu yeniden başlatın.";
+            hint.color = new Color(1f, 0.42f, 0.5f, 1f);
+            hint.fontSizeMax = hint.fontSizeMax * 0.95f;
+            var rt = hint.rectTransform;
+            rt.sizeDelta = new Vector2(rt.sizeDelta.x, rt.sizeDelta.y * 0.3f);
+            hg.transform.localPosition = new Vector3(btnPos.x, btnPos.y - step * 0.75f, note.localPosition.z);
+        }
+        void HintGuncelle()
+        {
+            if (hint != null && Plugin.KirmiziTema != null)
+                hint.gameObject.SetActive(Plugin.KirmiziTema.Value != Plugin.KirmiziTemaAktif);
+        }
+        HintGuncelle();
+
+        TextMeshPro colorLabel = null;
+        CopyButton(tab, roles, "AutMenuColorBtn", MenuColorLabel(), btnPos, () =>
+        {
+            if (Plugin.KirmiziTema == null) return;
+            Plugin.KirmiziTema.Value = !Plugin.KirmiziTema.Value;
+            if (colorLabel != null) colorLabel.text = MenuColorLabel();
+            HintGuncelle();
+            LanguageWarning.ShowInfo(
+                "<b><size=125%>Ayar kaydedildi</size></b>\n\n" +
+                "Bu ayarın uygulanması için oyunu yeniden başlatman gerekiyor.");
+        }, out colorLabel);
     }
 
     private static void CenterLayout(Transform tab)

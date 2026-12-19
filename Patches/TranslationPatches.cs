@@ -125,10 +125,17 @@ internal static class CreateGameConfirmLanguagePatch
     {
         if (__instance == null) return;
         string target = LanguageLabelHelper.GetOtherLabel();
+        bool istanbul = LanguageLabelHelper.IsIstanbulSelected();
         foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
         {
             if (tmp == null || string.IsNullOrEmpty(tmp.text)) continue;
             string trimmed = tmp.text.Trim();
+            // İstanbul'da sohbet dili arka planda hep English gönderilir; kullanıcıya Türkçe göster.
+            if (istanbul && string.Equals(trimmed, "English", StringComparison.OrdinalIgnoreCase))
+            {
+                tmp.text = "Türkçe";
+                continue;
+            }
             if (string.Equals(trimmed, "Other", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(trimmed, "Diğer (Türkçe)", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(trimmed, "Türkçe", StringComparison.OrdinalIgnoreCase))
@@ -190,6 +197,7 @@ internal static class FindGameMoreInfoLanguagePatch
         {
             string lt = __instance.languageText.text?.Trim();
             if (string.Equals(lt, "Other", StringComparison.OrdinalIgnoreCase) ||
+                (LanguageLabelHelper.IsIstanbulSelected() && string.Equals(lt, "English", StringComparison.OrdinalIgnoreCase)) ||
                 string.Equals(lt, "Diğer (Türkçe)", StringComparison.OrdinalIgnoreCase))
             {
                 __instance.languageText.text = LanguageLabelHelper.GetOtherLabel();
