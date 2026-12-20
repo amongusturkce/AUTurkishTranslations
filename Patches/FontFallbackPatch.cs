@@ -186,6 +186,32 @@ internal static class TurkishFontLoader
         return _glyphsByFont.TryGetValue("LiberationSans SDF", out var lib) ? lib : null;
     }
 
+    // VCR yalnızca büyük harf çizer; kendi ı'sı bulanık/ince: ı -> I, i -> İ
+    private static void VcrNoktasizI(TMP_FontAsset font)
+    {
+        try
+        {
+            if (font.name == null) return;
+            bool vcr = font.name.IndexOf("VCR", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool dijital = font.name.IndexOf("digital-7", StringComparison.OrdinalIgnoreCase) >= 0; // kart okutma ekranı
+            if (!vcr && !dijital) return;
+            var tablo = font.characterLookupTable;
+            if (tablo == null || !tablo.ContainsKey(73u)) return;
+            var I = tablo[73u];
+            var yeni = new TMP_Character(305u, font, I.glyph);
+            font.characterTable.Add(yeni);
+            tablo[305u] = yeni;
+            if (vcr && tablo.ContainsKey(304u))
+            {
+                var buyuk = new TMP_Character(105u, font, tablo[304u].glyph);
+                font.characterTable.Add(buyuk);
+                tablo[105u] = buyuk;
+            }
+            Plugin.Logger.LogInfo("VCR: ı -> I eslendi (" + font.name + ")");
+        }
+        catch (Exception ex) { Plugin.Logger.LogWarning("VCR ı: " + ex.Message); }
+    }
+
     public static void AttachToFont(TMP_FontAsset font)
     {
         if (font == null) return;
@@ -203,6 +229,7 @@ internal static class TurkishFontLoader
         }
 
         EnsureData();
+        VcrNoktasizI(font);
         if (font.HasCharacter('Ş', false, false) && font.HasCharacter('Ğ', false, false))
         return;
 

@@ -155,7 +155,8 @@ public class OzelGunlerDavranis : MonoBehaviour
     private static bool OzelEkran(Component c) =>
         c.GetComponentInParent<IntroCutscene>() != null || c.GetComponentInParent<EndGameManager>() != null
         || c.GetComponentInParent<RolesSettingsMenu>() != null
-        || c.GetComponentInParent<MeetingHud>() != null; // toplantı ekranı: oy simgeleri orijinal kalır // rol menüsü: mavi = mürettebat, kırmızı = sahtekâr
+        || c.GetComponentInParent<MeetingHud>() != null
+        || c.GetComponentInParent<Minigame>() != null; // görev pencereleri (Görev Test Edici vb.): renkler anlam taşır // toplantı ekranı: oy simgeleri orijinal kalır // rol menüsü: mavi = mürettebat, kırmızı = sahtekâr
 
     private static bool OyuncuParcasi(Component c)
     {
@@ -170,7 +171,7 @@ public class OzelGunlerDavranis : MonoBehaviour
     /// <summary>Fare bir butonun üstüne gelince/çıkınca o butonu beklemeden boyar.</summary>
     internal void ButonuBoya(Transform kok)
     {
-        if (!_temaAktif || kok == null) return;
+        if (!_temaAktif || kok == null || OzelEkran(kok)) return;
         TemaTara(kok.GetComponentsInChildren<SpriteRenderer>(true), kok.GetComponentsInChildren<TMP_Text>(true));
     }
 
