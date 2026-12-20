@@ -257,6 +257,16 @@ internal static class TurkishFontLoader
                         font.characterLookupTable[e.Unicode] = ch;
                     nextIdx++;
                 }
+                // VCR (kart okutma ekranı vb.) büyük harfli piksel yazı: çizilmiş ı ince/bulanık duruyor, yazı tipinin kendi I'sı kullanılır
+                if (font.name != null && font.name.IndexOf("VCR", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                    font.characterLookupTable != null && font.characterLookupTable.ContainsKey(73u))
+                {
+                    var buyukI = font.characterLookupTable[73u];
+                    var ch305 = new TMP_Character(305u, font, buyukI.glyph);
+                    font.characterTable.Add(ch305);
+                    font.characterLookupTable[305u] = ch305;
+                    Plugin.Logger.LogInfo("VCR: ı -> I glifi");
+                }
                 return;
             }
 
@@ -316,7 +326,9 @@ internal static class TurkishFontLoader
                 idx++;
             }
 
-            if (isBrook)
+            // Brook ve VCR yalnızca büyük harf çizer: i -> İ, ı -> yazı tipinin kendi I'sı
+            bool isVcr = font.name != null && font.name.IndexOf("VCR", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (isBrook || isVcr)
             {
                 if (!hasLowerI && upperIGlyph != null)
                 {
