@@ -59,6 +59,7 @@ public class Plugin : BasePlugin
         _harmony.PatchAll();
         Patches.IstanbulKeywords.Apply(_harmony);
         AddComponent<Patches.OzelGunlerDavranis>();
+        AddComponent<Patches.ModDamgaDavranis>();
 
         Logger.LogInfo($"{Name} {Version} loaded ({TurkishData.Strings.Count} strings, {TurkishData.Cosmicubes.Count} cosmicubes).");
     }
