@@ -23,9 +23,9 @@ public class OzelGunlerDavranis : MonoBehaviour
     private int _sahne = int.MinValue;
     internal int HizliTara; // tıklamadan sonra birkaç kare: yeni açılan pencere çizilmeden boyansın
 
-    private void TemaUygula()
+    private void TemaUygula(bool periyodik = false)
     {
-        if (!_oyunda) { KirmiziAtlas.TumAtlaslar(); TemaTara(); RolloverRenkleri(); }
+        if (!_oyunda) { long k = Olcum.Basla(); if (!periyodik) KirmiziAtlas.TumAtlaslar(); Olcum.Uzun(k, "TumAtlaslar"); k = Olcum.Basla(); TemaTara(); Olcum.Uzun(k, "TemaTara"); k = Olcum.Basla(); RolloverRenkleri(); Olcum.Uzun(k, "Rollover"); }
         else if (ShipStatus.Instance == null) ButonlariTara(); // lobi
         else
         {
@@ -70,14 +70,83 @@ public class OzelGunlerDavranis : MonoBehaviour
     /// <summary>Kare sonunda (çizimden önce): sahne değiştiyse ya da tıklandıysa hemen boya.</summary>
     private void LateUpdate()
     {
+        long olc = Olcum.Basla();
         try
         {
             int sh = UnityEngine.SceneManagement.SceneManager.GetActiveScene().handle;
-            if (sh != _sahne) { _sahne = sh; _hemenTara = true; SahneKontrol(); return; }
+            if (sh != _sahne)
+            {
+                _sahne = sh; _hemenTara = true;
+                OluleriAyikla();
+                _menuNesne = FindObjectOfType<MainMenuManager>(); // yalnızca sahne değişince (eskiden 0,5 sn'de bir aranıyordu)
+                SahneKontrol(); return;
+            }
             if (HizliTara > 0 && _temaAktif) { HizliTara--; TemaUygula(); }
         }
         catch { }
+        finally { Olcum.Bitir(olc, 1); }
     }
+
+    private MainMenuManager _menuNesne;
+
+    // ---- dilimli yedek tarama (menü): tüm sahneyi bir karede değil, kare başına küçük parçalarla tarar
+    private Il2CppArrayBase<SpriteRenderer> _dilimSr;
+    private Il2CppArrayBase<TMP_Text> _dilimYazi;
+    private int _dilimSira, _dilimAsama;
+    private const int DilimBoyu = 80;
+
+    private void DilimliTaramaBaslat()
+    {
+        if (_dilimAsama != 0) return;
+        _dilimAsama = 1; _dilimSira = 0; _dilimSr = null; _dilimYazi = null;
+    }
+
+    private void DilimliTaramaAdim()
+    {
+        if (_dilimAsama == 0) return;
+        if (!_temaAktif || _oyunda) { _dilimAsama = 0; _dilimSr = null; _dilimYazi = null; return; }
+        switch (_dilimAsama)
+        {
+            case 1: _dilimSr = FindObjectsOfType<SpriteRenderer>(true); _dilimSira = 0; _dilimAsama = 2; return;
+            case 2:
+            {
+                int son = Math.Min(_dilimSr.Length, _dilimSira + DilimBoyu);
+                var parca = new List<SpriteRenderer>(son - _dilimSira);
+                for (int i = _dilimSira; i < son; i++) parca.Add(_dilimSr[i]);
+                TemaTara(parca, Array.Empty<TMP_Text>());
+                _dilimSira = son;
+                if (_dilimSira >= _dilimSr.Length) { _dilimSr = null; _dilimAsama = 3; }
+                return;
+            }
+            case 3: _dilimYazi = FindObjectsOfType<TMP_Text>(true); _dilimSira = 0; _dilimAsama = 4; return;
+            case 4:
+            {
+                int son = Math.Min(_dilimYazi.Length, _dilimSira + DilimBoyu);
+                var parca = new List<TMP_Text>(son - _dilimSira);
+                for (int i = _dilimSira; i < son; i++) parca.Add(_dilimYazi[i]);
+                TemaTara(Array.Empty<SpriteRenderer>(), parca);
+                _dilimSira = son;
+                if (_dilimSira >= _dilimYazi.Length) { _dilimYazi = null; _dilimAsama = 5; }
+                return;
+            }
+            default: RolloverRenkleri(); _dilimAsama = 0; return;
+        }
+    }
+
+    /// <summary>Sahne değişince silinmiş nesnelerin kayıtlarını atar: yoksa listeler her geçişte büyür ve
+    /// her karede dolaşılan ölü kayıtlar uzun oturumda (özellikle telefonda) kasmaya yol açar.</summary>
+    private void OluleriAyikla()
+    {
+        _degisenSprite.RemoveAll(x => x.sr == null);
+        _degisenRenk.RemoveAll(x => x.sr == null);
+        _degisenYazi.RemoveAll(x => x.t == null);
+        if (_bakilan.Count > 20000) _bakilan.Clear();
+        if (_temaGorulen.Count > 20000) _temaGorulen.Clear();
+        if (_rolloverGorulen.Count > 20000) _rolloverGorulen.Clear();
+    }
+
+    internal static string ListeBilgi() => Ornek == null ? "" :
+        $"liste: sprite={Ornek._degisenSprite.Count} renk={Ornek._degisenRenk.Count} yazi={Ornek._degisenYazi.Count}";
     private bool _oyunda;
     private float _sonMacTarama = -10f;
     private float _sonOyunTarama;
@@ -86,6 +155,8 @@ public class OzelGunlerDavranis : MonoBehaviour
     private static readonly Dictionary<string, Sprite> _seciciSpriteler = new(); // null = mavi yok, dokunma
 
     private static readonly HashSet<long> _bakilan = new();
+    private static readonly HashSet<long> _temaGorulen = new();
+    private static readonly HashSet<int> _rolloverGorulen = new();
 
     private void ButonlariTara()
     {
@@ -133,7 +204,7 @@ public class OzelGunlerDavranis : MonoBehaviour
     {
         foreach (var rh in FindObjectsOfType<ButtonRolloverHandler>(true))
         {
-            if (rh == null || OzelEkran(rh)) continue;
+            if (rh == null || !_rolloverGorulen.Add(rh.GetInstanceID()) || OzelEkran(rh)) continue;
             if (MaviYesil(rh.OverColor)) rh.OverColor = RenkDondur(rh.OverColor);
             if (MaviYesil(rh.OutColor)) rh.OutColor = RenkDondur(rh.OutColor);
             if (MaviYesil(rh.UnselectedColor)) rh.UnselectedColor = RenkDondur(rh.UnselectedColor);
@@ -148,6 +219,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         string tex = sp.texture != null ? sp.texture.name : "";
         return tex.IndexOf("MapIcons", StringComparison.OrdinalIgnoreCase) >= 0
             || sp.name.IndexOf("Banner", StringComparison.OrdinalIgnoreCase) >= 0
+            || sp.name.IndexOf("FieldBG", StringComparison.OrdinalIgnoreCase) >= 0 // oda listesindeki harita arka planları
             || (sp.name.StartsWith("ICON-") && tex.IndexOf("Map", StringComparison.OrdinalIgnoreCase) >= 0);
     }
 
@@ -250,8 +322,12 @@ public class OzelGunlerDavranis : MonoBehaviour
     };
 
     // ------------------------------------------------------------------ döngü
+    private float _sonKoruma;
+    private int _koruSira;
+
     private void Update()
     {
+        long olc = Olcum.Basla();
         try
         {
             TestTusu();
@@ -263,13 +339,16 @@ public class OzelGunlerDavranis : MonoBehaviour
             }
 
             BayrakDalgala();
-            ButonYazilariniKoru();
+            { long d = Olcum.Basla(); DilimliTaramaAdim(); Olcum.Uzun(d, "Dilim"); }
+            // maçta renk koruması 0,2 sn'de bir yeter (menüde her karede: fareyle üstüne gelince renk anında düzelsin)
+            if (ShipStatus.Instance == null || Time.unscaledTime - _sonKoruma >= 0.2f) { _sonKoruma = Time.unscaledTime; long k = Olcum.Basla(); ButonYazilariniKoru(); Olcum.Bitir(k, 6); }
             if (_testYazi != null && Time.time > _testYaziBitis) { Destroy(_testYazi.gameObject); _testYazi = null; }
         }
         catch (Exception ex)
         {
             Plugin.Logger.LogWarning("Özel gün hata: " + ex.Message);
         }
+        finally { Olcum.Bitir(olc, 0); }
     }
 
     private GameObject _galeri;
@@ -307,7 +386,7 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     private void SahneKontrol()
     {
-        bool menu = FindObjectOfType<MainMenuManager>() != null;
+        bool menu = _menuNesne != null;
         bool lobi = LobbyBehaviour.Instance != null && HudManager.InstanceExists;
         var t = Simdi;
         var gun = GunuBul(t);
@@ -326,8 +405,16 @@ public class OzelGunlerDavranis : MonoBehaviour
         _oyunda = oyunda;
         if (_temaAktif)
         {
-            float aralik = !oyunda ? 2f : (ShipStatus.Instance != null ? float.MaxValue : 4f);
-            if (_hemenTara || Time.time - _sonOyunTarama > aralik) { _hemenTara = false; _sonOyunTarama = Time.time; TemaUygula(); }
+            // Yeni açılan ekranlar tıklama (HizliTara) ve sahne değişimiyle hemen boyanır; bu zamanlayıcı yalnızca yedek.
+            // Sık tutmak her seferinde tüm sahneyi taradığı için telefonda düzenli takılmaya yol açıyordu.
+            float aralik = !oyunda ? 5f : (ShipStatus.Instance != null ? float.MaxValue : 5f);
+            if (_hemenTara || Time.time - _sonOyunTarama > aralik)
+            {
+                bool periyodik = !_hemenTara;
+                _hemenTara = false; _sonOyunTarama = Time.time;
+                if (periyodik && !oyunda) DilimliTaramaBaslat(); // menü yedeği: birkaç kareye yayılır, takılma yapmaz
+                else { long k = Olcum.Basla(); TemaUygula(periyodik); Olcum.Uzun(k, "TemaUygula"); }
+            }
         }
         else if (_degisenSprite.Count + _degisenRenk.Count + _degisenYazi.Count > 0) TemaGeriAl();
     }
@@ -407,7 +494,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         foreach (var (sr, asil) in _degisenSprite) if (sr != null) sr.sprite = asil;
         foreach (var (sr, asil) in _degisenRenk) if (sr != null) sr.color = asil;
         foreach (var (t, asil) in _degisenYazi) if (t != null) t.color = asil;
-        _degisenSprite.Clear(); _degisenRenk.Clear(); _degisenYazi.Clear(); _islenen.Clear(); _bakilan.Clear();
+        _degisenSprite.Clear(); _degisenRenk.Clear(); _degisenYazi.Clear(); _islenen.Clear(); _bakilan.Clear(); _temaGorulen.Clear(); _rolloverGorulen.Clear();
     }
 
     /// <summary>Sahnedeki mavi-yeşil arayüz parçalarını kırmızıya döndürür (yeni açılan ekranlar dahil; tekrar çağrılabilir).</summary>
@@ -417,8 +504,21 @@ public class OzelGunlerDavranis : MonoBehaviour
     {
         foreach (var sr in rendererlar)
         {
-            if (sr == null || sr.sprite == null) continue;
-            string ad = sr.sprite.name;
+            if (sr == null) continue;
+            var sp0 = sr.sprite;
+            if (sp0 == null) continue;
+            // Bu renderer bu sprite'la daha önce incelendiyse adını (pahalı) yeniden okuma; yalnızca rengine bak.
+            long anahtar = ((long)sr.GetInstanceID() << 32) ^ (uint)sp0.GetInstanceID();
+            if (!_temaGorulen.Add(anahtar))
+            {
+                if (MaviYesil(sr.color) && !OyuncuParcasi(sr) && !OzelEkran(sr))
+                {
+                    if (_islenen.Add(sr.GetInstanceID())) _degisenRenk.Add((sr, sr.color));
+                    sr.color = RenkDondur(sr.color);
+                }
+                continue;
+            }
+            string ad = sp0.name;
             bool secici = SeciciParca(ad);
             if (KirmiziAtlas.Destek && (KirmiziParcalar.Contains(ad) || secici) && !KirmiziAtlas.Boyandi(sr.sprite))
             {
@@ -449,24 +549,43 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     private static bool MaviYesil(Color c)
     {
-        Color.RGBToHSV(c, out float hh, out float ss, out _);
-        return ss >= 0.15f && hh >= 0.35f && hh <= 0.6f;
+        // Color.RGBToHSV ile aynı sonuç, oyun motoruna çağrı yapmadan (her karede çok kez çağrılıyor).
+        float r = c.r, g = c.g, b = c.b;
+        float mx = Math.Max(r, Math.Max(g, b)), mn = Math.Min(r, Math.Min(g, b));
+        if (mx <= 0f) return false;
+        float d = mx - mn;
+        if (d / mx < 0.15f || d <= 0f) return false;
+        float h;
+        if (mx == r) h = (g - b) / d / 6f;
+        else if (mx == g) h = (2f + (b - r) / d) / 6f;
+        else h = (4f + (r - g) / d) / 6f;
+        if (h < 0f) h += 1f;
+        return h >= 0.35f && h <= 0.6f;
     }
 
     /// <summary>Fare üstüne gelince oyun rengi yeniden mavi-yeşile çeker; izlenen parçaları her karede düzelt.</summary>
     private void ButonYazilariniKoru()
     {
         if (!_temaAktif) return;
-        for (int i = 0; i < _degisenRenk.Count; i++)
+        // Her karede hepsine bakmak yerine sırayla ~30'ar tane (tam tur birkaç karede tamamlanır).
+        int n = _degisenRenk.Count + _degisenYazi.Count;
+        if (n == 0) return;
+        int adim = Math.Min(n, 30);
+        for (int j = 0; j < adim; j++)
         {
-            var sr = _degisenRenk[i].sr;
-            if (sr != null && MaviYesil(sr.color)) sr.color = RenkDondur(sr.color);
+            int i = (_koruSira + j) % n;
+            if (i < _degisenRenk.Count)
+            {
+                var sr = _degisenRenk[i].sr;
+                if (sr != null && MaviYesil(sr.color)) sr.color = RenkDondur(sr.color);
+            }
+            else
+            {
+                var t = _degisenYazi[i - _degisenRenk.Count].t;
+                if (t != null && MaviYesil(t.color)) t.color = RenkDondur(t.color);
+            }
         }
-        for (int i = 0; i < _degisenYazi.Count; i++)
-        {
-            var t = _degisenYazi[i].t;
-            if (t != null && MaviYesil(t.color)) t.color = RenkDondur(t.color);
-        }
+        _koruSira = (_koruSira + adim) % n;
     }
 
     private static Color RenkDondur(Color c)
@@ -974,7 +1093,7 @@ internal static class OzelGunButonUzerinePatch
     public static void Over(ButtonRolloverHandler __instance) { try { OzelGunlerDavranis.Ornek?.ButonuBoya(__instance.transform); } catch { } }
 
     [HarmonyLib.HarmonyPostfix, HarmonyLib.HarmonyPatch(nameof(ButtonRolloverHandler.DoMouseClick))]
-    public static void Click() { if (OzelGunlerDavranis.Ornek != null) OzelGunlerDavranis.Ornek.HizliTara = 1; }
+    public static void Click() { if (OzelGunlerDavranis.Ornek != null) OzelGunlerDavranis.Ornek.HizliTara = 1; TurkYaziDavranis.Tetikle(); }
 
     [HarmonyLib.HarmonyPostfix, HarmonyLib.HarmonyPatch(nameof(ButtonRolloverHandler.DoMouseOut))]
     public static void Out(ButtonRolloverHandler __instance) { try { OzelGunlerDavranis.Ornek?.ButonuBoya(__instance.transform); } catch { } }

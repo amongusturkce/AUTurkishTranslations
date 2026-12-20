@@ -172,16 +172,6 @@ internal static class ControlMapperText
             return act + " için bir tuşa bas. Ctrl, Shift gibi tuşlar da kullanılabilir. Tek başına bir ek tuş atamak için onu 1 saniye basılı tut.";
         }
 
-        // Sadece tuş atamaları ekranındaki bilinmeyen yazıları kaydet (bir kez)
-        if (s.Length > 2 && Seen.Count < 3000 && Seen.Add(s))
-        {
-            try
-            {
-                if (owner != null && owner.GetComponentInParent<Rewired.UI.ControlMapper.ControlMapper>() != null)
-                    Plugin.Logger.LogInfo($"[DIAG-T] '{s}'");
-            }
-            catch { }
-        }
         return s;
     }
 }
@@ -189,5 +179,10 @@ internal static class ControlMapperText
 [HarmonyPatch(typeof(TMP_Text), nameof(TMP_Text.text), MethodType.Setter)]
 internal static class ControlMapperTextPatch
 {
-    public static void Prefix(TMP_Text __instance, ref string value) => value = ControlMapperText.Translate(__instance, value);
+    public static void Prefix(TMP_Text __instance, ref string value)
+    {
+        long o = Olcum.Basla();
+        value = ControlMapperText.Translate(__instance, value);
+        Olcum.Bitir(o, 4);
+    }
 }

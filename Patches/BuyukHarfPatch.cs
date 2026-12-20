@@ -35,6 +35,7 @@ internal static class BuyukHarfPatch
 
     private static void Prefix(TMP_Text __instance, ref string value)
     {
+        long o = Olcum.Basla();
         try
         {
             if (string.IsNullOrEmpty(value) || __instance == null) return;
@@ -49,6 +50,7 @@ internal static class BuyukHarfPatch
             if (!kucukI && Esleme().TryGetValue(value, out var d)) value = d;
         }
         catch { }
+        finally { Olcum.Bitir(o, 3); }
     }
 
     /// <summary>Etiketlerin (&lt;color=...&gt; vb.) içine dokunmadan 'i' -> 'İ'.</summary>

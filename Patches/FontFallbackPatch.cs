@@ -499,9 +499,11 @@ internal static class TurkishFontTextSetterPatch
 {
     public static void Postfix(TMP_Text __instance)
     {
+        long o = Olcum.Basla();
         if (__instance != null && __instance.font != null)
         {
             TurkishFontLoader.AttachToFont(__instance.font);
         }
+        Olcum.Bitir(o, 5);
     }
 }

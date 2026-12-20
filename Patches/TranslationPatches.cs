@@ -96,7 +96,7 @@ internal static class LanguageLabelHelper
                IstanbulServer.IsIstanbulName(ServerManager.Instance.CurrentRegion.Name);
     }
 
-    public static string GetOtherLabel() => IsIstanbulSelected() ? "Türkçe" : "Diğer (Türkçe)";
+    public static string GetOtherLabel() => "Türkçe";
 }
 
 [HarmonyPatch(typeof(VersionShower), nameof(VersionShower.Start))]

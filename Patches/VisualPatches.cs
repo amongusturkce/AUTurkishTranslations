@@ -35,7 +35,7 @@ internal static class VisualLoader
         }
     }
 
-    private static Texture2D LoadEmbeddedTexture(string resourceName)
+    internal static Texture2D LoadEmbeddedTexture(string resourceName)
     {
         if (_loadedTextures.TryGetValue(resourceName, out var cached) && cached != null)
             return cached;

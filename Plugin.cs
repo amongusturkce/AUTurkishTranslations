@@ -61,6 +61,7 @@ public class Plugin : BasePlugin
         AddComponent<Patches.OzelGunlerDavranis>();
         AddComponent<Patches.ModDamgaDavranis>();
         AddComponent<Patches.EskiEklentiSusturucu>();
+        AddComponent<Patches.TurkYaziDavranis>();
 
         Logger.LogInfo($"{Name} {Version} loaded ({TurkishData.Strings.Count} strings, {TurkishData.Cosmicubes.Count} cosmicubes).");
     }
