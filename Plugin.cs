@@ -11,7 +11,7 @@ public class Plugin : BasePlugin
 {
     public const string Id = "com.draxen.auturkishtranslations";
     public const string Name = "AUTurkishTranslations";
-    public const string Version = "1.0.2";
+    public const string Version = "1.0.3";
 
     internal static ManualLogSource Logger { get; private set; }
     internal static ConfigEntry<bool> EnglishRoleNames { get; private set; }

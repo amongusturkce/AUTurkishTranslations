@@ -8,9 +8,9 @@ using UnityEngine;
 namespace AUTurkishTranslations.Patches;
 
 /// <summary>
-/// Özel günlerde ana menüye ve lobiye küçük süslemeler ekler:
-/// milli bayramlarda kırmızı logo + dalgalanan bayrak, 10 Kasım'da yarıya inmiş bayrak,
-/// uçan karakterler kırmızı ve ellerinde bayrak.
+/// Ã–zel gÃ¼nlerde ana menÃ¼ye ve lobiye kÃ¼Ã§Ã¼k sÃ¼slemeler ekler:
+/// milli bayramlarda kÄ±rmÄ±zÄ± logo + dalgalanan bayrak, 10 KasÄ±m'da yarÄ±ya inmiÅŸ bayrak,
+/// uÃ§an karakterler kÄ±rmÄ±zÄ± ve ellerinde bayrak.
 /// </summary>
 internal enum OzelGun { Yok, Cumhuriyet, Cocuk, Genclik, Zafer, Anma, Yas }
 
@@ -21,15 +21,48 @@ public class OzelGunlerDavranis : MonoBehaviour
     internal static OzelGunlerDavranis Ornek;
     private bool _hemenTara;
     private int _sahne = int.MinValue;
-    internal int HizliTara; // tıklamadan sonra birkaç kare: yeni açılan pencere çizilmeden boyansın
+    internal int HizliTara; // tÄ±klamadan sonra birkaÃ§ kare: yeni aÃ§Ä±lan pencere Ã§izilmeden boyansÄ±n
 
     private void TemaUygula()
     {
         if (!_oyunda) { KirmiziAtlas.TumAtlaslar(); TemaTara(); RolloverRenkleri(); }
-        else ButonlariTara();
+        else if (ShipStatus.Instance == null) ButonlariTara(); // lobi
+        else RolloverRenkleri(); // maÃ§: aÄŸÄ±r tarama yok, yalnÄ±zca buton Ã¼stÃ¼ renkleri
     }
 
-    /// <summary>Kare sonunda (çizimden önce): sahne değiştiyse ya da tıklandıysa hemen boya.</summary>
+    /// <summary>BoyanmÄ±ÅŸ atlas parÃ§alarÄ±nÄ± kullanan gÃ¶rselleri sÄ±kÄ±ÅŸtÄ±rÄ±lmamÄ±ÅŸ temiz kopyaya geÃ§irir (pikselleÅŸme olmaz).</summary>
+    private static int _dokum;
+    /// <summary>Geçici tanı: arkadaş butonunun katmanlarını kayda yazar.</summary>
+    private static void ArkadasDok()
+    {
+        if (_dokum >= 2) return;
+        foreach (var t in FindObjectsOfType<TMP_Text>(true))
+        {
+            if (t == null || t.text == null || t.text.IndexOf("ARKADA", StringComparison.OrdinalIgnoreCase) < 0) continue;
+            var kok = t.transform.parent != null ? t.transform.parent : t.transform;
+            if (kok.parent != null) kok = kok.parent;
+            _dokum++;
+            Plugin.Logger.LogInfo($"[DOKUM] kok={kok.name} yazi={t.name} renk={t.color}");
+            foreach (var sr in kok.GetComponentsInChildren<SpriteRenderer>(true))
+                Plugin.Logger.LogInfo($"[DOKUM]  {sr.name} aktif={sr.gameObject.activeInHierarchy} sprite={(sr.sprite != null ? sr.sprite.name : "-")} doku={(sr.sprite != null && sr.sprite.texture != null ? sr.sprite.texture.name : "-")} renk={sr.color} draw={sr.drawMode} boyut={sr.size} sira={sr.sortingOrder} mat={(sr.sharedMaterial != null ? sr.sharedMaterial.name : "-")}");
+            break;
+        }
+    }
+
+    private void TemizeGecir()
+    {
+        if (!KirmiziAtlas.Destek) return;
+        foreach (var sr in FindObjectsOfType<SpriteRenderer>(true))
+        {
+            if (sr == null || sr.sprite == null) continue;
+            var yeni = KirmiziAtlas.TemizSprite(sr.sprite);
+            if (yeni == null) continue;
+            _degisenSprite.Add((sr, sr.sprite));
+            sr.sprite = yeni;
+        }
+    }
+
+    /// <summary>Kare sonunda (Ã§izimden Ã¶nce): sahne deÄŸiÅŸtiyse ya da tÄ±klandÄ±ysa hemen boya.</summary>
     private void LateUpdate()
     {
         try
@@ -43,28 +76,34 @@ public class OzelGunlerDavranis : MonoBehaviour
     private bool _oyunda;
     private float _sonOyunTarama;
 
-    /// <summary>Lobi ve oyun içi: yalnızca butonların içindeki parçalar boyanır (oyuncu renkleri, harita vb. dokunulmaz).</summary>
+    /// <summary>Lobi ve oyun iÃ§i: yalnÄ±zca butonlarÄ±n iÃ§indeki parÃ§alar boyanÄ±r (oyuncu renkleri, harita vb. dokunulmaz).</summary>
     private static readonly Dictionary<string, Sprite> _seciciSpriteler = new(); // null = mavi yok, dokunma
+
+    private static readonly HashSet<long> _bakilan = new();
 
     private void ButonlariTara()
     {
-        // arayüz katmanı (UI): mavi-yeşil renkler + henüz boyanmamış çizimler (atlasta yerinde boyanır)
+        // arayÃ¼z katmanÄ± (UI): mavi-yeÅŸil renkler + henÃ¼z boyanmamÄ±ÅŸ Ã§izimler (atlasta yerinde boyanÄ±r)
         List<Sprite> yeniler = null;
         bool atlasYukle = false;
         foreach (var sr in FindObjectsOfType<SpriteRenderer>(true))
         {
             if (sr == null || sr.sprite == null || sr.gameObject.layer != 5) continue;
             var sp = sr.sprite;
+            if (!_bakilan.Add(((long)sr.GetInstanceID() << 32) ^ (uint)sp.GetInstanceID())) continue; // daha Ã¶nce karar verildi
             if (MaviYesil(sr.color) && !OyuncuParcasi(sr) && !OzelEkran(sr))
             {
                 if (_islenen.Add(sr.GetInstanceID())) _degisenRenk.Add((sr, sr.color));
                 sr.color = RenkDondur(sr.color);
             }
-            if (sp.name.EndsWith("-Kirmizi") || KirmiziAtlas.Boyandi(sp) || HaritaCizimi(sp)) continue;
+            if (!KirmiziAtlas.Destek) continue; // telefonda gÃ¶rsel boyama yok, yalnÄ±zca renkler
+            if (sp.name.EndsWith("-Kirmizi") || HaritaCizimi(sp)) continue;
+            if (KirmiziAtlas.Boyandi(sp)) continue; // TemizeGecir halleder
             if (OyuncuParcasi(sr) || OzelEkran(sr)) continue;
+            if (!KirmiziAtlas.BeyazListe(sp.texture)) continue; // yalnÄ±zca bilinen arayÃ¼z atlaslarÄ±
             if (KirmiziAtlas.Basarisiz(sp))
             {
-                // yedek yöntem: sprite'ın kırmızı kopyası
+                // yedek yÃ¶ntem: sprite'Ä±n kÄ±rmÄ±zÄ± kopyasÄ±
                 string anahtar = sp.name + "#" + sp.texture.GetInstanceID();
                 if (!_seciciSpriteler.TryGetValue(anahtar, out var yeni))
                 {
@@ -74,8 +113,7 @@ public class OzelGunlerDavranis : MonoBehaviour
                 if (yeni != null) { _degisenSprite.Add((sr, sp)); sr.sprite = yeni; }
                 continue;
             }
-            if (KirmiziAtlas.BeyazListe(sp.texture)) { atlasYukle = true; continue; }
-            (yeniler ??= new List<Sprite>()).Add(sp);
+            atlasYukle = true;
         }
         if (atlasYukle) KirmiziAtlas.TumAtlaslar();
         if (yeniler != null) KirmiziAtlas.SpritelariBoya(yeniler);
@@ -84,7 +122,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         RolloverRenkleri();
     }
 
-    /// <summary>Butonların fare üstü/dışı renk ayarları mavi-yeşilse kırmızıya çevrilir (oyun kendisi kırmızı uygular).</summary>
+    /// <summary>ButonlarÄ±n fare Ã¼stÃ¼/dÄ±ÅŸÄ± renk ayarlarÄ± mavi-yeÅŸilse kÄ±rmÄ±zÄ±ya Ã§evrilir (oyun kendisi kÄ±rmÄ±zÄ± uygular).</summary>
     private static void RolloverRenkleri()
     {
         foreach (var rh in FindObjectsOfType<ButtonRolloverHandler>(true))
@@ -98,7 +136,7 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     internal static bool HaritaCizimiPublic(Sprite sp) => HaritaCizimi(sp);
 
-    /// <summary>Harita simgeleri ve afişleri haritanın kendi çizimi: boyanmaz.</summary>
+    /// <summary>Harita simgeleri ve afiÅŸleri haritanÄ±n kendi Ã§izimi: boyanmaz.</summary>
     private static bool HaritaCizimi(Sprite sp)
     {
         string tex = sp.texture != null ? sp.texture.name : "";
@@ -107,10 +145,11 @@ public class OzelGunlerDavranis : MonoBehaviour
             || (sp.name.StartsWith("ICON-") && tex.IndexOf("Map", StringComparison.OrdinalIgnoreCase) >= 0);
     }
 
-    /// <summary>Rol tanıtımı / oyun sonu: renkler anlam taşır (mürettebat mavisi), dokunma.</summary>
+    /// <summary>Rol tanÄ±tÄ±mÄ± / oyun sonu: renkler anlam taÅŸÄ±r (mÃ¼rettebat mavisi), dokunma.</summary>
     private static bool OzelEkran(Component c) =>
         c.GetComponentInParent<IntroCutscene>() != null || c.GetComponentInParent<EndGameManager>() != null
-        || c.GetComponentInParent<RolesSettingsMenu>() != null; // rol menüsü: mavi = mürettebat, kırmızı = sahtekâr
+        || c.GetComponentInParent<RolesSettingsMenu>() != null
+        || c.GetComponentInParent<MeetingHud>() != null; // toplantÄ± ekranÄ±: oy simgeleri orijinal kalÄ±r // rol menÃ¼sÃ¼: mavi = mÃ¼rettebat, kÄ±rmÄ±zÄ± = sahtekÃ¢r
 
     private static bool OyuncuParcasi(Component c)
     {
@@ -122,7 +161,7 @@ public class OzelGunlerDavranis : MonoBehaviour
     }
     private void Awake() { Ornek = this; }
 
-    /// <summary>Fare bir butonun üstüne gelince/çıkınca o butonu beklemeden boyar.</summary>
+    /// <summary>Fare bir butonun Ã¼stÃ¼ne gelince/Ã§Ä±kÄ±nca o butonu beklemeden boyar.</summary>
     internal void ButonuBoya(Transform kok)
     {
         if (!_temaAktif || kok == null) return;
@@ -130,7 +169,7 @@ public class OzelGunlerDavranis : MonoBehaviour
     }
 
     // ---- test (F8) ----
-    private static readonly string[] TestAdlari = { "Otomatik (bugünün tarihi)", "29 Ekim", "10 Kasım", "23 Nisan", "Milli yas (siteden)" };
+    private static readonly string[] TestAdlari = { "Otomatik (bugÃ¼nÃ¼n tarihi)", "29 Ekim", "10 KasÄ±m", "23 Nisan", "Milli yas (siteden)" };
     private int _test;
     private TimeSpan _saatFarki = TimeSpan.Zero;
 
@@ -151,14 +190,15 @@ public class OzelGunlerDavranis : MonoBehaviour
     private readonly List<(TMP_Text t, Color asil)> _degisenYazi = new();
     private static readonly Dictionary<string, Sprite> _kirmiziSpriteler = new();
 
-    /// <summary>Milli bayramda tonu kırmızıya döndürülen menü parçaları (arka plan + butonlar).</summary>
+    /// <summary>Milli bayramda tonu kÄ±rmÄ±zÄ±ya dÃ¶ndÃ¼rÃ¼len menÃ¼ parÃ§alarÄ± (arka plan + butonlar).</summary>
     private static readonly HashSet<string> KirmiziParcalar = new()
     {
         "IMAGE-ShipBG", "CTAInactive", "CTAActive", "StandardInactive", "StandardActive",
         "StandardNoShadow", "StandardNoShadowActive", "StandardNoShadowInactive",
         "PlayModeInactive", "PlayModeActive",
+        "BUTTON-FListInactive", "BUTTON-FListActive", "BUTTON-FListSelected",
     };
-    private GameObject _menuKok;      // bayrak + alt yazı
+    private GameObject _menuKok;      // bayrak + alt yazÄ±
     private readonly List<SpriteRenderer> _bayrakSeritleri = new();
     private float _bayrakAltY;
     private bool _yariya;
@@ -177,7 +217,7 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     private static OzelGun GunuBul(DateTime t)
     {
-        if (Remote.Yas || TestYas) return OzelGun.Yas; // sitedeki "yas": true -> her şeyin önüne geçer
+        if (Remote.Yas || TestYas) return OzelGun.Yas; // sitedeki "yas": true -> her ÅŸeyin Ã¶nÃ¼ne geÃ§er
         switch (t.Month)
         {
             case 4 when t.Day == 23: return OzelGun.Cocuk;
@@ -194,15 +234,15 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     private string AltYazi(OzelGun g, DateTime t) => g switch
     {
-        OzelGun.Cumhuriyet => "Cumhuriyet Bayramımız kutlu olsun!",
-        OzelGun.Cocuk => "Ulusal Egemenlik ve Çocuk Bayramı kutlu olsun!",
-        OzelGun.Genclik => "Gençlik ve Spor Bayramı kutlu olsun!",
-        OzelGun.Zafer => "Zafer Bayramımız kutlu olsun!",
-        OzelGun.Anma => "Atatürk'ü saygı ve özlemle anıyoruz.",
+        OzelGun.Cumhuriyet => "Cumhuriyet BayramÄ±mÄ±z kutlu olsun!",
+        OzelGun.Cocuk => "Ulusal Egemenlik ve Ã‡ocuk BayramÄ± kutlu olsun!",
+        OzelGun.Genclik => "GenÃ§lik ve Spor BayramÄ± kutlu olsun!",
+        OzelGun.Zafer => "Zafer BayramÄ±mÄ±z kutlu olsun!",
+        OzelGun.Anma => "AtatÃ¼rk'Ã¼ saygÄ± ve Ã¶zlemle anÄ±yoruz.",
         _ => null
     };
 
-    // ------------------------------------------------------------------ döngü
+    // ------------------------------------------------------------------ dÃ¶ngÃ¼
     private void Update()
     {
         try
@@ -221,13 +261,13 @@ public class OzelGunlerDavranis : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Plugin.Logger.LogWarning("Özel gün hata: " + ex.Message);
+            Plugin.Logger.LogWarning("Ã–zel gÃ¼n hata: " + ex.Message);
         }
     }
 
     private GameObject _galeri;
 
-    /// <summary>TEST: F9 altı pozu uzay ekranında yan yana sabit gösterir.</summary>
+    /// <summary>TEST: F9 altÄ± pozu uzay ekranÄ±nda yan yana sabit gÃ¶sterir.</summary>
     private void PozGalerisi()
     {
         if (_galeri != null) { Destroy(_galeri); _galeri = null; return; }
@@ -256,7 +296,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         }
     }
 
-    private void TestTusu() { } // test tuşları (F8/F9/F10) yayında kapalı
+    private void TestTusu() { } // test tuÅŸlarÄ± (F8/F9/F10) yayÄ±nda kapalÄ±
 
     private void SahneKontrol()
     {
@@ -273,13 +313,13 @@ public class OzelGunlerDavranis : MonoBehaviour
             if (menu) MenuKur(gun, t);
         }
 
-        // kırmızı tema: menü ve menüden açılan ekranlar (Oyna, Çevrimiçi, Oyun Bul, filtreler ...); lobi ve oyun hariç
+        // kÄ±rmÄ±zÄ± tema: menÃ¼ ve menÃ¼den aÃ§Ä±lan ekranlar (Oyna, Ã‡evrimiÃ§i, Oyun Bul, filtreler ...); lobi ve oyun hariÃ§
         bool oyunda = LobbyBehaviour.Instance != null || ShipStatus.Instance != null;
         _temaAktif = (tema || MilliBayram(gun)) && gun != OzelGun.Anma && gun != OzelGun.Yas;
         _oyunda = oyunda;
         if (_temaAktif)
         {
-            float aralik = !oyunda ? 2f : (ShipStatus.Instance != null ? 5f : 3f);
+            float aralik = !oyunda ? 2f : (ShipStatus.Instance != null ? float.MaxValue : 4f);
             if (_hemenTara || Time.time - _sonOyunTarama > aralik) { _hemenTara = false; _sonOyunTarama = Time.time; TemaUygula(); }
         }
         else if (_degisenSprite.Count + _degisenRenk.Count + _degisenYazi.Count > 0) TemaGeriAl();
@@ -301,7 +341,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         _aktif = OzelGun.Yok;
     }
 
-    // ------------------------------------------------------------------ ana menü
+    // ------------------------------------------------------------------ ana menÃ¼
     private void MenuKur(OzelGun gun, DateTime t)
     {
 
@@ -314,7 +354,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         _logoPos = _logo.transform.localPosition;
         _logoOlcek = _logo.transform.localScale;
 
-        // 10 Kasım ve milli yas: yalnızca logo değişir (siyah logo + yas kurdelesi)
+        // 10 KasÄ±m ve milli yas: yalnÄ±zca logo deÄŸiÅŸir (siyah logo + yas kurdelesi)
         if (gun == OzelGun.Anma || gun == OzelGun.Yas)
         {
             var yas = YasLogosu(_logo.sprite);
@@ -322,14 +362,14 @@ public class OzelGunlerDavranis : MonoBehaviour
             return;
         }
 
-        // kırmızı tema: yamanın varsayılan menü rengi (ayardan kapatılabilir); milli bayramda her zaman açık
+        // kÄ±rmÄ±zÄ± tema: yamanÄ±n varsayÄ±lan menÃ¼ rengi (ayardan kapatÄ±labilir); milli bayramda her zaman aÃ§Ä±k
 
         string yazi = AltYazi(gun, t);
         if (yazi == null) return;
 
-        // milli bayram: logo kırmızı, biraz küçülüp sola kayar, sağına dalgalanan bayrak (direksiz)
+        // milli bayram: logo kÄ±rmÄ±zÄ±, biraz kÃ¼Ã§Ã¼lÃ¼p sola kayar, saÄŸÄ±na dalgalanan bayrak (direksiz)
         var b0 = GorunurSinir(_logo);
-        // kırmızı arka planda logo beyaz kalır (bayrak renkleri)
+        // kÄ±rmÄ±zÄ± arka planda logo beyaz kalÄ±r (bayrak renkleri)
         const float kucul = 0.84f;
         _logo.transform.localScale = _logoOlcek * kucul;
         var b1 = GorunurSinir(_logo);
@@ -354,16 +394,16 @@ public class OzelGunlerDavranis : MonoBehaviour
         MilliBayramSon(gun, t, yazi, b, h, katman, sira);
     }
 
-    /// <summary>Ana menü arka planını ve butonlarını mavi-yeşilden kırmızıya döndürür; doku ve gölgeler aynı kalır.</summary>
+    /// <summary>Ana menÃ¼ arka planÄ±nÄ± ve butonlarÄ±nÄ± mavi-yeÅŸilden kÄ±rmÄ±zÄ±ya dÃ¶ndÃ¼rÃ¼r; doku ve gÃ¶lgeler aynÄ± kalÄ±r.</summary>
     private void TemaGeriAl()
     {
         foreach (var (sr, asil) in _degisenSprite) if (sr != null) sr.sprite = asil;
         foreach (var (sr, asil) in _degisenRenk) if (sr != null) sr.color = asil;
         foreach (var (t, asil) in _degisenYazi) if (t != null) t.color = asil;
-        _degisenSprite.Clear(); _degisenRenk.Clear(); _degisenYazi.Clear(); _islenen.Clear();
+        _degisenSprite.Clear(); _degisenRenk.Clear(); _degisenYazi.Clear(); _islenen.Clear(); _bakilan.Clear();
     }
 
-    /// <summary>Sahnedeki mavi-yeşil arayüz parçalarını kırmızıya döndürür (yeni açılan ekranlar dahil; tekrar çağrılabilir).</summary>
+    /// <summary>Sahnedeki mavi-yeÅŸil arayÃ¼z parÃ§alarÄ±nÄ± kÄ±rmÄ±zÄ±ya dÃ¶ndÃ¼rÃ¼r (yeni aÃ§Ä±lan ekranlar dahil; tekrar Ã§aÄŸrÄ±labilir).</summary>
     private void TemaTara() => TemaTara(FindObjectsOfType<SpriteRenderer>(true), FindObjectsOfType<TMP_Text>(true));
 
     private void TemaTara(IEnumerable<SpriteRenderer> rendererlar, IEnumerable<TMP_Text> yazilar)
@@ -373,7 +413,7 @@ public class OzelGunlerDavranis : MonoBehaviour
             if (sr == null || sr.sprite == null) continue;
             string ad = sr.sprite.name;
             bool secici = SeciciParca(ad);
-            if ((KirmiziParcalar.Contains(ad) || secici) && !KirmiziAtlas.Boyandi(sr.sprite))
+            if (KirmiziAtlas.Destek && (KirmiziParcalar.Contains(ad) || secici) && !KirmiziAtlas.Boyandi(sr.sprite))
             {
                 if (!_kirmiziSpriteler.TryGetValue(ad, out var yeni) || yeni == null)
                 {
@@ -406,7 +446,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         return ss >= 0.15f && hh >= 0.35f && hh <= 0.6f;
     }
 
-    /// <summary>Fare üstüne gelince oyun rengi yeniden mavi-yeşile çeker; izlenen parçaları her karede düzelt.</summary>
+    /// <summary>Fare Ã¼stÃ¼ne gelince oyun rengi yeniden mavi-yeÅŸile Ã§eker; izlenen parÃ§alarÄ± her karede dÃ¼zelt.</summary>
     private void ButonYazilariniKoru()
     {
         if (!_temaAktif) return;
@@ -431,13 +471,13 @@ public class OzelGunlerDavranis : MonoBehaviour
         return n;
     }
 
-    /// <summary>Resimli parçalar: yalnızca mavi-yeşil pikseller döner (çizimin geri kalanı bozulmaz).</summary>
+    /// <summary>Resimli parÃ§alar: yalnÄ±zca mavi-yeÅŸil pikseller dÃ¶ner (Ã§izimin geri kalanÄ± bozulmaz).</summary>
     private static bool SeciciParca(string ad) =>
         ad == "BackArrow" || ad.StartsWith("IMAGE-CreateLobby") || ad.StartsWith("IMAGE-EnterCode") || ad.StartsWith("IMAGE-FindGame");
 
     private static readonly Dictionary<int, Texture2D> _atlaslar = new();
 
-    /// <summary>Atlası bir kez okunabilir kopyaya çevirir (her sprite için yeniden okumamak için).</summary>
+    /// <summary>AtlasÄ± bir kez okunabilir kopyaya Ã§evirir (her sprite iÃ§in yeniden okumamak iÃ§in).</summary>
     private static Texture2D AtlasOku(Texture2D src)
     {
         int id = src.GetInstanceID();
@@ -456,7 +496,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         return t;
     }
 
-    /// <summary>Kırmızı kopya üretir; seçici modda hiç mavi-yeşil piksel yoksa null döner.</summary>
+    /// <summary>KÄ±rmÄ±zÄ± kopya Ã¼retir; seÃ§ici modda hiÃ§ mavi-yeÅŸil piksel yoksa null dÃ¶ner.</summary>
     private static Sprite TonDondur(Sprite asil, bool secici = false)
     {
         var src = asil.texture;
@@ -468,6 +508,31 @@ public class OzelGunlerDavranis : MonoBehaviour
         bool kart = asil.name.StartsWith("IMAGE-CreateLobby") || asil.name.StartsWith("IMAGE-EnterCode") || asil.name.StartsWith("IMAGE-FindGame");
         int bantSiniri = secici && kart ? (int)(h * 0.3f) : 0;
         int degisen = 0;
+        // arka plan: sÄ±kÄ±ÅŸtÄ±rma bloklarÄ±ndaki renk gÃ¼rÃ¼ltÃ¼sÃ¼ bÃ¼yÃ¼mesin diye ton/doygunluk sabit, yalnÄ±zca parlaklÄ±k korunur
+        bool duz = asil.name == "IMAGE-ShipBG";
+        float ortHue = 0f, ortSat = 0f;
+        if (duz)
+        {
+            double sx = 0, sy = 0, st = 0; int n0 = 0;
+            foreach (var c0 in px)
+            {
+                if (c0.a < 0.02f) continue;
+                Color.RGBToHSV(c0, out float h0, out float s0, out _);
+                float hd = Mathf.Repeat(h0 + 0.495f, 1f) * Mathf.PI * 2f;
+                sx += System.Math.Cos(hd) * s0; sy += System.Math.Sin(hd) * s0; st += s0; n0++;
+            }
+            ortHue = Mathf.Repeat((float)(System.Math.Atan2(sy, sx) / (System.Math.PI * 2)), 1f);
+            ortSat = n0 > 0 ? Mathf.Min(1f, (float)(st / n0) * 1.7f) : 0.6f;
+            for (int i = 0; i < px.Length; i++)
+            {
+                var c = px[i];
+                if (c.a < 0.02f) continue;
+                float lum = Mathf.Max(c.r, Mathf.Max(c.g, c.b));
+                var n = Color.HSVToRGB(ortHue, ortSat, Mathf.Min(1f, lum * 1.08f));
+                n.a = c.a; px[i] = n; degisen++;
+            }
+        }
+        else
         for (int i = 0; i < px.Length; i++)
         {
             var c = px[i];
@@ -475,7 +540,7 @@ public class OzelGunlerDavranis : MonoBehaviour
             Color.RGBToHSV(c, out float hh, out float ss, out float vv);
             if (ss < 0.05f) continue;
             if (secici && (ss < 0.08f || hh < 0.38f || hh > 0.58f)) continue;
-            if (bantSiniri > 0 && i / w > bantSiniri) continue; // resimli kart: yalnızca alttaki yazı bandı
+            if (bantSiniri > 0 && i / w > bantSiniri) continue; // resimli kart: yalnÄ±zca alttaki yazÄ± bandÄ±
             var n = Color.HSVToRGB(Mathf.Repeat(hh + 0.495f, 1f), Mathf.Min(1f, ss * 1.7f), Mathf.Min(1f, vv * 1.08f));
             n.a = c.a;
             px[i] = n;
@@ -489,7 +554,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         tex.wrapMode = TextureWrapMode.Clamp;
         tex.hideFlags = HideFlags.HideAndDontSave;
         var pv = new Vector2(asil.pivot.x / asil.rect.width, asil.pivot.y / asil.rect.height);
-        var yeni = Sprite.Create(tex, new Rect(0, 0, w, h), pv, asil.pixelsPerUnit, 0u, SpriteMeshType.FullRect, asil.border); // 9-slice köşeleri korunur
+        var yeni = Sprite.Create(tex, new Rect(0, 0, w, h), pv, asil.pixelsPerUnit, 0u, SpriteMeshType.FullRect, asil.border); // 9-slice kÃ¶ÅŸeleri korunur
         yeni.name = asil.name + "-Kirmizi";
         yeni.hideFlags = HideFlags.HideAndDontSave;
         return yeni;
@@ -524,7 +589,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         TextMeshPro tm;
         if (ekran.HasValue)
         {
-            // sağdaki uzay ekranının sol alt köşesi
+            // saÄŸdaki uzay ekranÄ±nÄ±n sol alt kÃ¶ÅŸesi
             var e = ekran.Value;
             float pay = e.size.y * 0.045f;
             var dunya = new Vector3(e.min.x + pay * 1.3f, e.min.y + pay, _logo.transform.position.z - 0.5f);
@@ -550,7 +615,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         if (MilliBayram(gun)) { KarakterModu = true; MevcutKarakterleriBoya(); }
     }
 
-    /// <summary>Ana menüdeki uzay ekranı: karakterlerin içinde uçtuğu maskenin sınırları.</summary>
+    /// <summary>Ana menÃ¼deki uzay ekranÄ±: karakterlerin iÃ§inde uÃ§tuÄŸu maskenin sÄ±nÄ±rlarÄ±.</summary>
     private static Bounds? EkranSinir()
     {
         Bounds? en = null;
@@ -563,20 +628,20 @@ public class OzelGunlerDavranis : MonoBehaviour
         return en;
     }
 
-    // ------------------------------------------------------------------ uçan karakterler
+    // ------------------------------------------------------------------ uÃ§an karakterler
     internal static bool KarakterModu;
     /// <summary>
-    /// Uçan karakter pozları: elin yeri (sprite pikseli, sol üstten), sopanın yatıklığı ve bayrağın açıldığı yön.
-    /// Her poz ayrı ayrı incelendi: karakter hangi yöne bakıyorsa bayrak o yöne, yüzü kapatmadan.
+    /// UÃ§an karakter pozlarÄ±: elin yeri (sprite pikseli, sol Ã¼stten), sopanÄ±n yatÄ±klÄ±ÄŸÄ± ve bayraÄŸÄ±n aÃ§Ä±ldÄ±ÄŸÄ± yÃ¶n.
+    /// Her poz ayrÄ± ayrÄ± incelendi: karakter hangi yÃ¶ne bakÄ±yorsa bayrak o yÃ¶ne, yÃ¼zÃ¼ kapatmadan.
     /// </summary>
     private static readonly Dictionary<string, (Vector2 el, float yatik, bool sola)> Pozlar = new()
     {
-        ["Asset 5"] = (new Vector2(35, 175), 20f, true),    // ayakta, sola bakıyor: önde, sol elinde
-        ["Asset 6"] = (new Vector2(208, 212), 12f, false),  // ayakta, bize bakıyor: yanında, sağ elinde
-        ["Asset 9"] = (new Vector2(135, 222), 25f, true),   // oturmuş, sola bakıyor: eli dizinde
-        ["Asset 11"] = (new Vector2(215, 255), 25f, false), // oturmuş, sağa bakıyor: eli dizinde
-        ["Asset 13"] = (new Vector2(95, 195), 25f, true),   // çömelmiş, sola bakıyor: göğsünün önünde
-        ["Asset 15"] = (new Vector2(210, 222), 28f, false), // sağa bakıyor, kolu karnının önünde
+        ["Asset 5"] = (new Vector2(35, 175), 20f, true),    // ayakta, sola bakÄ±yor: Ã¶nde, sol elinde
+        ["Asset 6"] = (new Vector2(208, 212), 12f, false),  // ayakta, bize bakÄ±yor: yanÄ±nda, saÄŸ elinde
+        ["Asset 9"] = (new Vector2(135, 222), 25f, true),   // oturmuÅŸ, sola bakÄ±yor: eli dizinde
+        ["Asset 11"] = (new Vector2(215, 255), 25f, false), // oturmuÅŸ, saÄŸa bakÄ±yor: eli dizinde
+        ["Asset 13"] = (new Vector2(95, 195), 25f, true),   // Ã§Ã¶melmiÅŸ, sola bakÄ±yor: gÃ¶ÄŸsÃ¼nÃ¼n Ã¶nÃ¼nde
+        ["Asset 15"] = (new Vector2(210, 222), 28f, false), // saÄŸa bakÄ±yor, kolu karnÄ±nÄ±n Ã¶nÃ¼nde
     };
     private const string BayrakAdi = "AutElBayragi";
 
@@ -594,11 +659,11 @@ public class OzelGunlerDavranis : MonoBehaviour
             if (mevcut != null) UnityEngine.Object.Destroy(mevcut.gameObject);
             return;
         }
-        PlayerMaterial.SetColors(0, rend); // kırmızı
+        PlayerMaterial.SetColors(0, rend); // kÄ±rmÄ±zÄ±
         string ad = rend.sprite != null ? rend.sprite.name : "";
         if (mevcut != null)
         {
-            if (mevcut.childCount > 0 && mevcut.GetChild(0).name == ad) return; // aynı poz
+            if (mevcut.childCount > 0 && mevcut.GetChild(0).name == ad) return; // aynÄ± poz
             mevcut.name = "silinecek"; UnityEngine.Object.Destroy(mevcut.gameObject);
         }
 
@@ -608,7 +673,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         kok.transform.SetParent(rend.transform, false);
         new GameObject(ad).transform.SetParent(kok.transform, false); // poz etiketi
 
-        // pozun elinin bulunduğu nokta (sprite pikseli, üstten)
+        // pozun elinin bulunduÄŸu nokta (sprite pikseli, Ã¼stten)
         Vector3 el; float aci; bool ayna;
         if (Pozlar.TryGetValue(ad, out var poz) && rend.sprite != null)
         {
@@ -648,7 +713,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         bsr.maskInteraction = rend.maskInteraction;
         bayrak.transform.localPosition = new Vector3(boy * 0.018f, boy * 0.77f, -0.001f);
 
-        // sopayı kavrayan el (gövdenin önünde)
+        // sopayÄ± kavrayan el (gÃ¶vdenin Ã¶nÃ¼nde)
         var elGo = new GameObject("el");
         elGo.transform.SetParent(kok.transform, false);
         var esr = elGo.AddComponent<SpriteRenderer>();
@@ -662,7 +727,7 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     private static Sprite _el;
 
-    /// <summary>Oyunun kendi "kavrayan el" çizimi (SG_hands_R), kırmızıya boyanmış.</summary>
+    /// <summary>Oyunun kendi "kavrayan el" Ã§izimi (SG_hands_R), kÄ±rmÄ±zÄ±ya boyanmÄ±ÅŸ.</summary>
     private static Sprite El()
     {
         if (_el != null) return _el;
@@ -673,7 +738,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         ImageConversion.LoadImage(tex, ms.ToArray(), false);
         tex.filterMode = FilterMode.Bilinear;
         tex.hideFlags = HideFlags.HideAndDontSave;
-        // pivot: kıvrık parmakların içi (sopanın geçtiği yer)
+        // pivot: kÄ±vrÄ±k parmaklarÄ±n iÃ§i (sopanÄ±n geÃ§tiÄŸi yer)
         _el = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
         _el.hideFlags = HideFlags.HideAndDontSave;
         return _el;
@@ -692,7 +757,7 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     private static Bounds? _gorunurOran;
 
-    /// <summary>Logonun şeffaf kenarları hariç görünen kısmının dünya sınırları.</summary>
+    /// <summary>Logonun ÅŸeffaf kenarlarÄ± hariÃ§ gÃ¶rÃ¼nen kÄ±smÄ±nÄ±n dÃ¼nya sÄ±nÄ±rlarÄ±.</summary>
     private static Bounds GorunurSinir(SpriteRenderer sr)
     {
         var b = sr.bounds;
@@ -759,7 +824,7 @@ public class OzelGunlerDavranis : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------ yardımcılar
+    // ------------------------------------------------------------------ yardÄ±mcÄ±lar
     private void TestYazisi(string s)
     {
         var cam = Camera.main;
@@ -835,7 +900,7 @@ public class OzelGunlerDavranis : MonoBehaviour
     private static Texture2D BayrakDokusu()
     {
         if (_bayrakTex != null) return _bayrakTex;
-        // Wikipedia ölçüleri (1200x800): dış ay (425,400,r200), iç (475,400,r160), yıldız merkezi (583.33+100, 400), r=100
+        // Wikipedia Ã¶lÃ§Ã¼leri (1200x800): dÄ±ÅŸ ay (425,400,r200), iÃ§ (475,400,r160), yÄ±ldÄ±z merkezi (583.33+100, 400), r=100
         var kirmizi = new Color32(227, 10, 23, 255);
         var beyaz = new Color32(255, 255, 255, 255);
         _bayrakTex = YeniDoku(360, 240, (u, v) =>
@@ -852,7 +917,7 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     private static bool Yildiz(float x, float y, float R)
     {
-        // sola bakan beş köşeli yıldız
+        // sola bakan beÅŸ kÃ¶ÅŸeli yÄ±ldÄ±z
         float r = R * 0.382f;
         var pts = new Vector2[10];
         for (int i = 0; i < 10; i++)
@@ -902,7 +967,7 @@ internal static class OzelGunButonUzerinePatch
     public static void Over(ButtonRolloverHandler __instance) { try { OzelGunlerDavranis.Ornek?.ButonuBoya(__instance.transform); } catch { } }
 
     [HarmonyLib.HarmonyPostfix, HarmonyLib.HarmonyPatch(nameof(ButtonRolloverHandler.DoMouseClick))]
-    public static void Click() { if (OzelGunlerDavranis.Ornek != null) OzelGunlerDavranis.Ornek.HizliTara = 2; }
+    public static void Click() { if (OzelGunlerDavranis.Ornek != null) OzelGunlerDavranis.Ornek.HizliTara = 1; }
 
     [HarmonyLib.HarmonyPostfix, HarmonyLib.HarmonyPatch(nameof(ButtonRolloverHandler.DoMouseOut))]
     public static void Out(ButtonRolloverHandler __instance) { try { OzelGunlerDavranis.Ornek?.ButonuBoya(__instance.transform); } catch { } }

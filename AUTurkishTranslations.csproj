@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>AUTurkishTranslations</AssemblyName>
     <RootNamespace>AUTurkishTranslations</RootNamespace>
-    <Version>1.0.2</Version>
+    <Version>1.0.3</Version>
     <Authors>draxen</Authors>
     <Description>Turkish translation mod for Among Us</Description>
     <AmongUsDir Condition="'$(AmongUsDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Among Us</AmongUsDir>
