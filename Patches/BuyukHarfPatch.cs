@@ -46,7 +46,10 @@ internal static class BuyukHarfPatch
                 _kayit++;
                 Plugin.Logger.LogInfo($"[HARF] '{value}' stil={__instance.fontStyle}");
             }
-            if (kucukI && (__instance.fontStyle & FontStyles.UpperCase) != 0) { value = Duzelt(value); return; }
+            // digital-7 (kart okutma ekranı) yalnızca büyük harf çizer: küçük 'i' noktasız görünmesin
+            var yazi = __instance.font;
+            bool dijital = kucukI && yazi != null && yazi.name != null && yazi.name.IndexOf("digital-7", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (kucukI && (dijital || (__instance.fontStyle & FontStyles.UpperCase) != 0)) { value = Duzelt(value); return; }
             if (!kucukI && Esleme().TryGetValue(value, out var d)) value = d;
         }
         catch { }

@@ -186,30 +186,19 @@ internal static class TurkishFontLoader
         return _glyphsByFont.TryGetValue("LiberationSans SDF", out var lib) ? lib : null;
     }
 
-    // VCR yalnızca büyük harf çizer; kendi ı'sı bulanık/ince: ı -> I, i -> İ
+    // Kart okutma ekranındaki digital-7: ı yerine yazı tipinin kendi I'sı
     private static void VcrNoktasizI(TMP_FontAsset font)
     {
         try
         {
-            if (font.name == null) return;
-            bool vcr = font.name.IndexOf("VCR", StringComparison.OrdinalIgnoreCase) >= 0;
-            bool dijital = font.name.IndexOf("digital-7", StringComparison.OrdinalIgnoreCase) >= 0; // kart okutma ekranı
-            if (!vcr && !dijital) return;
+            if (font.name == null || font.name.IndexOf("digital-7", StringComparison.OrdinalIgnoreCase) < 0) return;
             var tablo = font.characterLookupTable;
             if (tablo == null || !tablo.ContainsKey(73u)) return;
-            var I = tablo[73u];
-            var yeni = new TMP_Character(305u, font, I.glyph);
+            var yeni = new TMP_Character(305u, font, tablo[73u].glyph);
             font.characterTable.Add(yeni);
             tablo[305u] = yeni;
-            if (vcr && tablo.ContainsKey(304u))
-            {
-                var buyuk = new TMP_Character(105u, font, tablo[304u].glyph);
-                font.characterTable.Add(buyuk);
-                tablo[105u] = buyuk;
-            }
-            Plugin.Logger.LogInfo("VCR: ı -> I eslendi (" + font.name + ")");
         }
-        catch (Exception ex) { Plugin.Logger.LogWarning("VCR ı: " + ex.Message); }
+        catch (Exception ex) { Plugin.Logger.LogWarning("digital-7 ı: " + ex.Message); }
     }
 
     public static void AttachToFont(TMP_FontAsset font)
@@ -284,16 +273,6 @@ internal static class TurkishFontLoader
                         font.characterLookupTable[e.Unicode] = ch;
                     nextIdx++;
                 }
-                // VCR (kart okutma ekranı vb.) büyük harfli piksel yazı: çizilmiş ı ince/bulanık duruyor, yazı tipinin kendi I'sı kullanılır
-                if (font.name != null && font.name.IndexOf("VCR", StringComparison.OrdinalIgnoreCase) >= 0 &&
-                    font.characterLookupTable != null && font.characterLookupTable.ContainsKey(73u))
-                {
-                    var buyukI = font.characterLookupTable[73u];
-                    var ch305 = new TMP_Character(305u, font, buyukI.glyph);
-                    font.characterTable.Add(ch305);
-                    font.characterLookupTable[305u] = ch305;
-                    Plugin.Logger.LogInfo("VCR: ı -> I glifi");
-                }
                 return;
             }
 
@@ -353,9 +332,8 @@ internal static class TurkishFontLoader
                 idx++;
             }
 
-            // Brook ve VCR yalnızca büyük harf çizer: i -> İ, ı -> yazı tipinin kendi I'sı
-            bool isVcr = font.name != null && font.name.IndexOf("VCR", StringComparison.OrdinalIgnoreCase) >= 0;
-            if (isBrook || isVcr)
+            // Brook yalnızca büyük harf çizer: i -> İ, ı -> yazı tipinin kendi I'sı
+            if (isBrook)
             {
                 if (!hasLowerI && upperIGlyph != null)
                 {
