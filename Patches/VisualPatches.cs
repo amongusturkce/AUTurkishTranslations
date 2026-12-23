@@ -148,7 +148,11 @@ internal static class ShipVisualPatch
 {
     public static void Postfix(ShipStatus __instance)
     {
-        if (__instance != null) VisualLoader.PatchSpritesIn(__instance.gameObject);
+        try
+        {
+            if (__instance != null) VisualLoader.PatchSpritesIn(__instance.gameObject);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(ShipVisualPatch), ex); }
     }
 }
 
@@ -157,6 +161,10 @@ internal static class MinigameVisualPatch
 {
     public static void Postfix(Minigame __instance)
     {
-        if (__instance != null) VisualLoader.PatchSpritesIn(__instance.gameObject);
+        try
+        {
+            if (__instance != null) VisualLoader.PatchSpritesIn(__instance.gameObject);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(MinigameVisualPatch), ex); }
     }
 }

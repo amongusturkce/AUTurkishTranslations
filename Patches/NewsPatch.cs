@@ -209,9 +209,13 @@ internal static class NewsPanelDatePatch
 {
     public static void Postfix(AnnouncementPanel __instance, Announcement announcement)
     {
-        if (!NewsLoader.Ready || announcement == null || __instance?.DateText == null) return;
-        var d = NewsLoader.FormatTurkishDate(announcement.Date);
-        if (d != null) __instance.DateText.text = d;
+        try
+        {
+            if (!NewsLoader.Ready || announcement == null || __instance?.DateText == null) return;
+            var d = NewsLoader.FormatTurkishDate(announcement.Date);
+            if (d != null) __instance.DateText.text = d;
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(NewsPanelDatePatch), ex); }
     }
 }
 
@@ -220,13 +224,18 @@ internal static class NewsPopupTextPatch
 {
     public static void Postfix(AnnouncementPopUp __instance)
     {
-        if (!NewsLoader.Ready || __instance == null) return;
-        NewsLoader.UpdateHeader(__instance);
-        if (__instance.DateString != null && __instance.selectedPanel != null)
+        try
         {
-            var d = NewsLoader.FormatTurkishDate(__instance.selectedPanel.announcement.Date);
-            if (d != null) __instance.DateString.text = d;
+            if (!NewsLoader.Ready || __instance == null) return;
+            OzelGunlerDavranis.HaberKaydet(__instance);
+            NewsLoader.UpdateHeader(__instance);
+            if (__instance.DateString != null && __instance.selectedPanel != null)
+            {
+                var d = NewsLoader.FormatTurkishDate(__instance.selectedPanel.announcement.Date);
+                if (d != null) __instance.DateString.text = d;
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(NewsPopupTextPatch), ex); }
     }
 }
 
@@ -235,7 +244,12 @@ internal static class NewsPopupListPatch
 {
     public static void Postfix(AnnouncementPopUp __instance)
     {
-        NewsLoader.UpdateHeader(__instance);
+        try
+        {
+            OzelGunlerDavranis.HaberKaydet(__instance);
+            NewsLoader.UpdateHeader(__instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(NewsPopupListPatch), ex); }
     }
 }
 
@@ -244,17 +258,21 @@ internal static class NewsHeaderTextPatch
 {
     public static void Postfix(TextTranslatorTMP __instance)
     {
-        if (!NewsLoader.Ready || __instance == null) return;
-        var t = __instance.GetComponent<TextMeshPro>();
-        if (!NewsLoader.IsHeaderText(t)) return;
-
-        for (var p = t.transform.parent; p != null; p = p.parent)
+        try
         {
-            if (p.name.IndexOf("Announcement", StringComparison.OrdinalIgnoreCase) >= 0)
+            if (!NewsLoader.Ready || __instance == null) return;
+            var t = __instance.GetComponent<TextMeshPro>();
+            if (!NewsLoader.IsHeaderText(t)) return;
+
+            for (var p = t.transform.parent; p != null; p = p.parent)
             {
-                t.text = NewsLoader.HeaderTitle;
-                break;
+                if (p.name.IndexOf("Announcement", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    t.text = NewsLoader.HeaderTitle;
+                    break;
+                }
             }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(NewsHeaderTextPatch), ex); }
     }
 }

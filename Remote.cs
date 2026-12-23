@@ -24,6 +24,9 @@ internal static class Remote
     /// <summary>Sitedeki duzeltmeler.json'da "yas": true ise ana menüde yas logosu gösterilir (milli yas günleri).</summary>
     public static volatile bool Yas;
 
+    /// <summary>Sitedeki "oyun_surumleri" listesi: yeni oyun sürümü eldeki yamayla da sorunsuzsa uyarı çıkmasın diye.</summary>
+    public static volatile string[] DestekliOyunlar = Array.Empty<string>();
+
     public static void Start()
     {
         try { ApplyCache(); }
@@ -38,6 +41,7 @@ internal static class Remote
         if (!File.Exists(CachePath)) return;
         var text = File.ReadAllText(CachePath, Encoding.UTF8);
         Yas = YasMi(text);
+        DestekliOyunlar = OyunSurumleri(text);
         if (Yas) Plugin.Logger.LogInfo("Duzeltmeler: milli yas acik.");
         var fixes = Parse(text);
         foreach (var kv in fixes) TurkishData.Strings[kv.Key] = kv.Value;
@@ -53,10 +57,27 @@ internal static class Remote
             var json = await http.GetStringAsync(SiteUrl + "?v=" + DateTime.UtcNow.ToString("yyyyMMddHH")).ConfigureAwait(false);
             if (json.Length > MaxFile) throw new InvalidDataException("dosya cok buyuk");
             var fixes = Parse(json); // bozuksa burada hata verir, önbelleğe yazılmaz
+            DestekliOyunlar = OyunSurumleri(json);
             File.WriteAllText(CachePath, json, new UTF8Encoding(false));
             Plugin.Logger.LogInfo($"Duzeltmeler: siteden alindi ({fixes.Count} metin; sonraki acilista uygulanir).");
         }
         catch (Exception ex) { Plugin.Logger.LogInfo("Duzeltmeler: siteye ulasilamadi (" + ex.Message + ")."); }
+    }
+
+    private static string[] OyunSurumleri(string json)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object ||
+                !doc.RootElement.TryGetProperty("oyun_surumleri", out var l) || l.ValueKind != JsonValueKind.Array)
+                return Array.Empty<string>();
+            var s = new List<string>();
+            foreach (var e in l.EnumerateArray())
+                if (e.ValueKind == JsonValueKind.String && Version.TryParse(e.GetString(), out _)) s.Add(e.GetString());
+            return s.ToArray();
+        }
+        catch { return Array.Empty<string>(); }
     }
 
     private static bool YasMi(string json)

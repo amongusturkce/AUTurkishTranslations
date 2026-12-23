@@ -9,12 +9,49 @@ internal static class CosmicubeNamePatch
 {
     public static void Postfix(CosmicubeData __instance, ref string __result)
     {
-        if (__instance == null) return;
-        string podId = __instance.podId;
-        if (!string.IsNullOrEmpty(podId) && TurkishData.Cosmicubes.TryGetValue(podId, out var trName))
+        try
         {
-            __result = trName;
+            if (__instance == null) return;
+            string podId = __instance.podId;
+            if (!string.IsNullOrEmpty(podId) && TurkishData.Cosmicubes.TryGetValue(podId, out var trName))
+            {
+                __result = trName;
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(CosmicubeNamePatch), ex); }
+    }
+}
+
+/// <summary>
+/// Kıyafet ekranındaki küp kartı adı GetCosmicubeName'e uğramadan yazılıyor ("MIRA Cosmicube").
+/// Sayfanın başlığı zaten "Kozmik Küpler" olduğundan kartta yalnızca küpün adı gösterilir; uzun adlar da sığar.
+/// </summary>
+[HarmonyPatch(typeof(CubeChip))]
+internal static class CubeChipNamePatch
+{
+    private const string Prefix = "Kozmik Küp: ";
+
+    [HarmonyPostfix, HarmonyPatch(nameof(CubeChip.SetUp))]
+    private static void SetUp(CubeChip __instance) => Apply(__instance);
+
+    [HarmonyPostfix, HarmonyPatch(nameof(CubeChip.RefreshText))]
+    private static void RefreshText(CubeChip __instance) => Apply(__instance);
+
+    [HarmonyPostfix, HarmonyPatch(nameof(CubeChip.OnEnable))]
+    private static void OnEnable(CubeChip __instance) => Apply(__instance);
+
+    private static void Apply(CubeChip chip)
+    {
+        try { Yaz(chip); } catch (Exception ex) { Guvenli.Hata(nameof(CubeChipNamePatch), ex); }
+    }
+
+    private static void Yaz(CubeChip chip)
+    {
+        if (chip == null || chip.cubeTitle == null || chip.cube == null) return;
+        string podId = chip.cube.podId;
+        if (string.IsNullOrEmpty(podId) || !TurkishData.Cosmicubes.TryGetValue(podId, out var name)) return;
+        if (name.StartsWith(Prefix, StringComparison.Ordinal)) name = name.Substring(Prefix.Length);
+        if (chip.cubeTitle.text != name) chip.cubeTitle.text = name;
     }
 }
 
@@ -25,37 +62,55 @@ internal static class CurrencyEarnedPatch
 
     public static void Postfix(CurrencyEarned __instance)
     {
-        if (__instance == null || __instance.NameText == null) return;
-        string text = __instance.NameText.text;
-        if (string.IsNullOrEmpty(text)) return;
-
-        if (text == "Beans")
+        try
         {
-            __instance.NameText.text = "Fasulyeler";
-            return;
-        }
+            if (__instance == null || __instance.NameText == null) return;
+            string text = __instance.NameText.text;
+            if (string.IsNullOrEmpty(text)) return;
 
-        if (text.EndsWith(" Pods", StringComparison.Ordinal))
-        {
-            string cubeName = text.Substring(0, text.Length - " Pods".Length).Trim();
-            if (cubeName.StartsWith(Prefix, StringComparison.Ordinal))
-                cubeName = cubeName.Substring(Prefix.Length).Trim();
+            if (text == "Beans")
+            {
+                __instance.NameText.text = "Fasulyeler";
+                return;
+            }
 
-            __instance.NameText.text = cubeName + " Podları";
+            if (text.EndsWith(" Pods", StringComparison.Ordinal))
+            {
+                string cubeName = text.Substring(0, text.Length - " Pods".Length).Trim();
+                if (cubeName.StartsWith(Prefix, StringComparison.Ordinal))
+                    cubeName = cubeName.Substring(Prefix.Length).Trim();
+
+                __instance.NameText.text = cubeName + " Podları";
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(CurrencyEarnedPatch), ex); }
     }
 }
 
 [HarmonyPatch(typeof(EndGameNavigation), nameof(EndGameNavigation.ShowDefaultNavigation))]
 internal static class EndGameExitButtonPatch1
 {
-    public static void Postfix(EndGameNavigation __instance) => EndGameExitHelper.Apply(__instance);
+    public static void Postfix(EndGameNavigation __instance)
+    {
+        try
+        {
+            EndGameExitHelper.Apply(__instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(EndGameExitButtonPatch2), ex); }
+    }
 }
 
 [HarmonyPatch(typeof(EndGameNavigation), nameof(EndGameNavigation.ShowProgression))]
 internal static class EndGameExitButtonPatch2
 {
-    public static void Postfix(EndGameNavigation __instance) => EndGameExitHelper.Apply(__instance);
+    public static void Postfix(EndGameNavigation __instance)
+    {
+        try
+        {
+            EndGameExitHelper.Apply(__instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(EndGameExitButtonPatch2), ex); }
+    }
 }
 
 internal static class EndGameExitHelper

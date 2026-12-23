@@ -51,17 +51,18 @@ public class Plugin : BasePlugin
         KirmiziTemaAktif = KirmiziTema.Value;
 
         TurkishData.Load();
-        Patches.NewsLoader.Start();
-        Remote.Start();
+        Guvenli.Dene("Haberler", () => Patches.NewsLoader.Start());
+        Guvenli.Dene("Uzak ayarlar", () => Remote.Start());
         RemoveLegacyPlugins();
 
         _harmony = new Harmony(Id);
-        _harmony.PatchAll();
-        Patches.IstanbulKeywords.Apply(_harmony);
-        AddComponent<Patches.OzelGunlerDavranis>();
-        AddComponent<Patches.ModDamgaDavranis>();
-        AddComponent<Patches.EskiEklentiSusturucu>();
-        AddComponent<Patches.TurkYaziDavranis>();
+        Guvenli.HepsiniKur(_harmony);
+        Guvenli.Dene("İstanbul", () => Patches.IstanbulKeywords.Apply(_harmony));
+        Guvenli.Dene("Tema", () => AddComponent<Patches.OzelGunlerDavranis>());
+        Guvenli.Dene("Mod damgası", () => AddComponent<Patches.ModDamgaDavranis>());
+        Guvenli.Dene("Eski eklenti", () => AddComponent<Patches.EskiEklentiSusturucu>());
+        Guvenli.Dene("Oyun güncellendi uyarısı", () => AddComponent<Patches.OyunGuncellendiUyarisi>());
+        Guvenli.Dene("TÜRK yazısı", () => AddComponent<Patches.TurkYaziDavranis>());
 
         Logger.LogInfo($"{Name} {Version} loaded ({TurkishData.Strings.Count} strings, {TurkishData.Cosmicubes.Count} cosmicubes).");
     }

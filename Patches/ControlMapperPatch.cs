@@ -31,7 +31,7 @@ internal static class ControlMapperText
         // Eylemler
         ["Map Toggle / Sabotage"] = "Harita / Sabotaj",
         ["Use Vent as Impostor"] = "Havalandırma (Katil)",
-        ["Interact / Pet (Hold)"] = "Etkileşim / Evcil (Basılı Tut)",
+        ["Interact / Pet (Hold)"] = "Etkileşim / Yoldaş (Basılı Tut)",
         ["Kill"] = "Öldür",
         ["Report"] = "Bildir",
         ["Role Ability"] = "Rol Yeteneği",
@@ -181,8 +181,12 @@ internal static class ControlMapperTextPatch
 {
     public static void Prefix(TMP_Text __instance, ref string value)
     {
-        long o = Olcum.Basla();
-        value = ControlMapperText.Translate(__instance, value);
-        Olcum.Bitir(o, 4);
+        try
+        {
+            long o = Olcum.Basla();
+            value = ControlMapperText.Translate(__instance, value);
+            Olcum.Bitir(o, 4);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(ControlMapperTextPatch), ex); }
     }
 }

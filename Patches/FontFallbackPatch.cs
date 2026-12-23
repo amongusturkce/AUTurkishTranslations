@@ -409,7 +409,11 @@ internal static class TurkishFontMainMenuPatch
 {
     public static void Postfix()
     {
-        TurkishFontLoader.PatchAllLoadedFonts();
+        try
+        {
+            TurkishFontLoader.PatchAllLoadedFonts();
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TurkishFontMainMenuPatch), ex); }
     }
 }
 
@@ -418,7 +422,11 @@ internal static class TurkishFontHudPatch
 {
     public static void Postfix()
     {
-        TurkishFontLoader.PatchAllLoadedFonts();
+        try
+        {
+            TurkishFontLoader.PatchAllLoadedFonts();
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TurkishFontHudPatch), ex); }
     }
 }
 
@@ -427,10 +435,14 @@ internal static class TurkishFontLobbyNotifPatch
 {
     public static void Prefix(LobbyNotificationMessage __instance)
     {
-        if (__instance != null && __instance.Text != null && __instance.Text.font != null)
+        try
         {
-            TurkishFontLoader.AttachToFont(__instance.Text.font);
+            if (__instance != null && __instance.Text != null && __instance.Text.font != null)
+            {
+                TurkishFontLoader.AttachToFont(__instance.Text.font);
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TurkishFontLobbyNotifPatch), ex); }
     }
 }
 
@@ -439,10 +451,14 @@ internal static class TurkishFontTmpPatch
 {
     public static void Prefix(TextMeshPro __instance)
     {
-        if (__instance != null && __instance.font != null)
+        try
         {
-            TurkishFontLoader.AttachToFont(__instance.font);
+            if (__instance != null && __instance.font != null)
+            {
+                TurkishFontLoader.AttachToFont(__instance.font);
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TurkishFontTmpPatch), ex); }
     }
 }
 
@@ -451,10 +467,14 @@ internal static class TurkishFontTmpUguiPatch
 {
     public static void Prefix(TextMeshProUGUI __instance)
     {
-        if (__instance != null && __instance.font != null)
+        try
         {
-            TurkishFontLoader.AttachToFont(__instance.font);
+            if (__instance != null && __instance.font != null)
+            {
+                TurkishFontLoader.AttachToFont(__instance.font);
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TurkishFontTmpUguiPatch), ex); }
     }
 }
 
@@ -463,12 +483,16 @@ internal static class TurkishFontTranslatorPatch
 {
     public static void Postfix(TextTranslatorTMP __instance)
     {
-        if (__instance == null) return;
-        var tmp = __instance.GetComponent<TMP_Text>();
-        if (tmp != null && tmp.font != null)
+        try
         {
-            TurkishFontLoader.AttachToFont(tmp.font);
+            if (__instance == null) return;
+            var tmp = __instance.GetComponent<TMP_Text>();
+            if (tmp != null && tmp.font != null)
+            {
+                TurkishFontLoader.AttachToFont(tmp.font);
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TurkishFontTranslatorPatch), ex); }
     }
 }
 
@@ -477,11 +501,15 @@ internal static class TurkishFontTextSetterPatch
 {
     public static void Postfix(TMP_Text __instance)
     {
-        long o = Olcum.Basla();
-        if (__instance != null && __instance.font != null)
+        try
         {
-            TurkishFontLoader.AttachToFont(__instance.font);
+            long o = Olcum.Basla();
+            if (__instance != null && __instance.font != null)
+            {
+                TurkishFontLoader.AttachToFont(__instance.font);
+            }
+            Olcum.Bitir(o, 5);
         }
-        Olcum.Bitir(o, 5);
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TurkishFontTextSetterPatch), ex); }
     }
 }

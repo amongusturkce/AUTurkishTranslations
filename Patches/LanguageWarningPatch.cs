@@ -25,6 +25,8 @@ internal static class LanguageWarning
     internal static LanguageSetter PendingSetter;
     internal static LanguageButton PendingButton;
     internal static bool Bypass;
+    /// <summary>Bilgi penceresini kullanıcı kendi eliyle (Tamam ya da X) kapattı.</summary>
+    internal static bool UserClosed;
 
     // "Tamam"a basılınca bekleyen dil seçimini uygula
     private static void ApplyPending()
@@ -44,9 +46,20 @@ internal static class LanguageWarning
     private static GameObject _dim;
     private static readonly System.Collections.Generic.List<Collider2D> _disabled = new();
 
-    private static void DisableMenuClicks()
+    private static void DisableMenuClicks(Transform popup, bool everything)
     {
         RestoreMenuClicks();
+        if (everything)
+        {
+            // Ana menüde: pencerenin kendisi dışındaki bütün düğmeler
+            foreach (var b in UnityEngine.Object.FindObjectsOfType<PassiveButton>())
+            {
+                if (b == null || b.transform.IsChildOf(popup)) continue;
+                foreach (var c in b.GetComponents<Collider2D>())
+                    if (c != null && c.enabled) { c.enabled = false; _disabled.Add(c); }
+            }
+            return;
+        }
         var menu = UnityEngine.Object.FindObjectOfType<OptionsMenuBehaviour>();
         if (menu == null) return;
         foreach (var c in menu.GetComponentsInChildren<Collider2D>(false))
@@ -55,12 +68,14 @@ internal static class LanguageWarning
         }
     }
 
-    internal static void EnsureMenuClicks()
+    /// <summary>Pencere kapandıysa tıklamaları geri açar; geri açılacak bir şey kalmadıysa true.</summary>
+    internal static bool EnsureMenuClicks()
     {
-        if (_disabled.Count == 0 && _dim == null) return;
+        if (_disabled.Count == 0 && _dim == null) return true;
         bool open = false;
         try { open = DisconnectPopup.InstanceExists && DisconnectPopup.Instance.gameObject.activeInHierarchy; } catch { }
         if (!open) RestoreMenuClicks();
+        return !open;
     }
 
     internal static void RestoreMenuClicks()
@@ -75,22 +90,43 @@ internal static class LanguageWarning
     }
 
     // Oyunun kendi bildirim penceresi (GenericPopup) varsa onu kullanır; yoksa kendi paneli çizer.
-    private static bool ShowNative() => ShowNative(PopupText, true);
+    private static bool ShowNative() => ShowNative(PopupText, true, false, PopupText);
 
     /// <summary>Ayar değişikliği bildirimi (oyunun kendi penceresiyle).</summary>
-    public static bool ShowInfo(string text) => ShowNative(text, false);
-
-    private static bool ShowNative(string popupText, bool applyLanguage)
+    public static bool ShowInfo(string text, bool blockEverything = false, string shortText = null)
     {
+        // Yarım kalmış bir dil seçimi bu pencerenin "Tamam"ıyla uygulanmasın
+        PendingSetter = null; PendingButton = null;
+        UserClosed = false;
+        return ShowNative(text, false, blockEverything, shortText ?? text);
+    }
+
+    // İki yol ayrı yöntemlerde: oyun güncellenip biri bozulursa öteki yine denenebilsin.
+    private static bool ShowNative(string popupText, bool applyLanguage, bool blockEverything, string smallText)
+    {
+        try { if (ShowDisconnect(popupText, applyLanguage, blockEverything)) return true; }
+        catch (Exception ex) { Plugin.Logger.LogWarning("DisconnectPopup failed: " + ex.Message); }
         try
         {
+            UserClosed = true; // yedek pencere izlenmez, yeniden açılmaz
+            return ShowGeneric(smallText);
+        }
+        catch (Exception ex) { Plugin.Logger.LogWarning("Native popup failed: " + ex.Message); return false; }
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static bool ShowDisconnect(string popupText, bool applyLanguage, bool blockEverything)
+    {
             // Oyunun asıl bildirim penceresi ("Odadan atıldın." penceresi)
             if (DisconnectPopup.InstanceExists)
             {
                 var dp = DisconnectPopup.Instance;
                 dp.ShowCustom(popupText);
                 // Bildirim açıkken ayarlar menüsünün tıklamalarını kapat
-                DisableMenuClicks();
+                DisableMenuClicks(dp.transform, blockEverything);
+                if (blockEverything)
+                    foreach (var b in dp.GetComponentsInChildren<PassiveButton>(true))
+                        b.OnClick.AddListener((UnityAction)(() => UserClosed = true));
                 // Ayarlar menüsünün önüne al: çizim sırasını yükselt
                 int minOrder = int.MaxValue;
                 SpriteRenderer refSr = null;
@@ -125,6 +161,7 @@ internal static class LanguageWarning
                         UnityEngine.Object.Destroy(tr);
                     t.text = OkLabel;
                     var okBtn = t.GetComponentInParent<PassiveButton>();
+                    Ortala(t, okBtn);
                     if (okBtn != null && applyLanguage)
                     {
                         okBtn.OnClick.AddListener((UnityAction)(() => ApplyPending()));
@@ -133,13 +170,12 @@ internal static class LanguageWarning
                 Plugin.Logger.LogInfo("[LANG-WARN] DisconnectPopup shown");
                 return true;
             }
-        }
-        catch (Exception ex)
-        {
-            Plugin.Logger.LogWarning("DisconnectPopup failed: " + ex.Message);
-        }
-        try
-        {
+            return false;
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static bool ShowGeneric(string popupText)
+    {
             GenericPopup src = null;
             var mdb = UnityEngine.Object.FindObjectOfType<ManageDataCollectionButton>(true);
             if (mdb != null && mdb.PopupPrefab != null) src = mdb.PopupPrefab;
@@ -182,12 +218,28 @@ internal static class LanguageWarning
             }
             Plugin.Logger.LogInfo("[LANG-WARN] native popup shown from " + src.name);
             return true;
-        }
-        catch (Exception ex)
+    }
+
+    /// <summary>Oyun bu düğmenin yazısını sağa yaslıyor; ortaya al.</summary>
+    private static void Ortala(TextMeshPro t, PassiveButton dugme)
+    {
+        try
         {
-            Plugin.Logger.LogWarning("Native popup failed: " + ex.Message);
-            return false;
+            if (dugme == null || t.transform == dugme.transform) return;
+            t.horizontalAlignment = HorizontalAlignmentOptions.Center;
+            // Pencere sıfır boydan büyüyerek açılıyor; dünya konumu kullanılamaz, düğmenin içindeki konum hesaplanır.
+            float x = t.rectTransform.rect.center.x * t.transform.localScale.x + t.transform.localPosition.x, olcek = 1f;
+            for (var u = t.transform.parent; u != null && u != dugme.transform; u = u.parent)
+            {
+                x = x * u.localScale.x + u.localPosition.x;
+                olcek *= u.localScale.x;
+            }
+            if (olcek == 0f) return;
+            var kutu = dugme.GetComponent<BoxCollider2D>();
+            var p = t.transform.localPosition;
+            t.transform.localPosition = new Vector3(p.x + ((kutu != null ? kutu.offset.x : 0f) - x) / olcek, p.y, p.z);
         }
+        catch (Exception ex) { Guvenli.Hata("TamamOrtala", ex); }
     }
 
     public static bool Show()
@@ -377,7 +429,11 @@ internal static class DisconnectPopupClosePatch
 {
     public static void Postfix()
     {
-        LanguageWarning.RestoreMenuClicks();
-        LanguageWarning.ClearPendingSoon();
+        try
+        {
+            LanguageWarning.RestoreMenuClicks();
+            LanguageWarning.ClearPendingSoon();
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(DisconnectPopupClosePatch), ex); }
     }
 }

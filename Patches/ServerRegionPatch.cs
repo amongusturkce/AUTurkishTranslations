@@ -24,7 +24,7 @@ internal static class IstanbulServer
 
         var region = new StaticHttpRegionInfo(
             RegionName,
-            StringNames.NoTranslation,
+            GuncelSabit.NoTranslation,
             RegionHost,
             servers);
 
@@ -112,8 +112,12 @@ internal static class MainMenuServerRegionPatch
 {
     public static void Postfix()
     {
-        if (ServerManager.InstanceExists)
-            IstanbulServer.EnsureRegistered(ServerManager.Instance);
+        try
+        {
+            if (ServerManager.InstanceExists)
+                IstanbulServer.EnsureRegistered(ServerManager.Instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(MainMenuServerRegionPatch), ex); }
     }
 }
 
@@ -122,8 +126,12 @@ internal static class ServerDropdownRegionPatch
 {
     public static void Prefix()
     {
-        if (ServerManager.InstanceExists)
-            IstanbulServer.EnsureRegistered(ServerManager.Instance);
+        try
+        {
+            if (ServerManager.InstanceExists)
+                IstanbulServer.EnsureRegistered(ServerManager.Instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(RegionMenuPatch), ex); }
     }
 }
 
@@ -132,7 +140,11 @@ internal static class RegionMenuPatch
 {
     public static void Prefix()
     {
-        if (ServerManager.InstanceExists)
-            IstanbulServer.EnsureRegistered(ServerManager.Instance);
+        try
+        {
+            if (ServerManager.InstanceExists)
+                IstanbulServer.EnsureRegistered(ServerManager.Instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(RegionMenuPatch), ex); }
     }
 }

@@ -118,7 +118,11 @@ internal static class RoleNamesGetStringPatch
 {
     public static void Postfix(StringNames __0, ref string __result)
     {
-        RoleNamesHelper.Apply(__0.ToString(), ref __result);
+        try
+        {
+            RoleNamesHelper.Apply(__0.ToString(), ref __result);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(RoleNamesGetStringPatch), ex); }
     }
 }
 
@@ -128,7 +132,11 @@ internal static class RoleNamesGetStringDefaultPatch
 {
     public static void Postfix(StringNames __0, ref string __result)
     {
-        RoleNamesHelper.Apply(__0.ToString(), ref __result);
+        try
+        {
+            RoleNamesHelper.Apply(__0.ToString(), ref __result);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(RoleNamesGetStringDefaultPatch), ex); }
     }
 }
 
@@ -138,7 +146,11 @@ internal static class RoleNamesStringKeyPatch
 {
     public static void Postfix(string __0, ref string __result)
     {
-        RoleNamesHelper.Apply(__0, ref __result);
+        try
+        {
+            RoleNamesHelper.Apply(__0, ref __result);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(RoleNamesStringKeyPatch), ex); }
     }
 }
 
@@ -147,14 +159,18 @@ internal static class RoleNamesSceneTextPatch
 {
     public static void Postfix(TextTranslatorTMP __instance)
     {
-        if (__instance == null || Plugin.EnglishRoleNames == null || !Plugin.EnglishRoleNames.Value)
-            return;
+        try
+        {
+            if (__instance == null || Plugin.EnglishRoleNames == null || !Plugin.EnglishRoleNames.Value)
+                return;
 
-        var tmp = __instance.GetComponent<TMP_Text>();
-        if (tmp == null) return;
+            var tmp = __instance.GetComponent<TMP_Text>();
+            if (tmp == null) return;
 
-        string text = tmp.text;
-        RoleNamesHelper.Apply(__instance.TargetText.ToString(), ref text);
-        if (text != tmp.text) tmp.text = text;
+            string text = tmp.text;
+            RoleNamesHelper.Apply(__instance.TargetText.ToString(), ref text);
+            if (text != tmp.text) tmp.text = text;
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(RoleNamesSceneTextPatch), ex); }
     }
 }

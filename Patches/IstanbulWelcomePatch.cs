@@ -75,17 +75,38 @@ internal static class IstanbulWelcome
 [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
 internal static class IstanbulWelcomeLobbyPatch
 {
-    public static void Postfix() => IstanbulWelcome.OnLobbyStart();
+    public static void Postfix()
+    {
+        try
+        {
+            IstanbulWelcome.OnLobbyStart();
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(IstanbulWelcomeLobbyPatch), ex); }
+    }
 }
 
 [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
 internal static class IstanbulWelcomeHudPatch
 {
-    public static void Postfix(HudManager __instance) => IstanbulWelcome.Tick(__instance);
+    public static void Postfix(HudManager __instance)
+    {
+        try
+        {
+            IstanbulWelcome.Tick(__instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(IstanbulWelcomeHudPatch), ex); }
+    }
 }
 
 [HarmonyPatch(typeof(ChatNotification), nameof(ChatNotification.SetUp))]
 internal static class IstanbulWelcomeRestorePatch
 {
-    public static void Prefix(ChatNotification __instance) => IstanbulWelcome.RestorePlayerIcon(__instance);
+    public static void Prefix(ChatNotification __instance)
+    {
+        try
+        {
+            IstanbulWelcome.RestorePlayerIcon(__instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(IstanbulWelcomeRestorePatch), ex); }
+    }
 }

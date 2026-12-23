@@ -78,6 +78,7 @@ public class OzelGunlerDavranis : MonoBehaviour
             {
                 _sahne = sh; _hemenTara = true;
                 OluleriAyikla();
+                Guvenli.Dene("Haber ekranı", () => { foreach (var h in FindObjectsOfType<AnnouncementPopUp>(true)) HaberKaydet(h); });
                 _menuNesne = FindObjectOfType<MainMenuManager>(); // yalnızca sahne değişince (eskiden 0,5 sn'de bir aranıyordu)
                 SahneKontrol(); return;
             }
@@ -225,10 +226,37 @@ public class OzelGunlerDavranis : MonoBehaviour
 
     /// <summary>Rol tanıtımı / oyun sonu: renkler anlam taşır (mürettebat mavisi), dokunma.</summary>
     private static bool OzelEkran(Component c) =>
-        c.GetComponentInParent<IntroCutscene>() != null || c.GetComponentInParent<EndGameManager>() != null
+        Haberde(c) || c.GetComponentInParent<IntroCutscene>() != null || c.GetComponentInParent<EndGameManager>() != null
         || c.GetComponentInParent<RolesSettingsMenu>() != null
         || c.GetComponentInParent<MeetingHud>() != null
         || c.GetComponentInParent<Minigame>() != null; // görev pencereleri (Görev Test Edici vb.): renkler anlam taşır // toplantı ekranı: oy simgeleri orijinal kalır // rol menüsü: mavi = mürettebat, kırmızı = sahtekâr
+
+    // ---- Haberler ekranı hiç boyanmaz (kapalıyken de taranır, o yüzden köküne bakılır)
+    private static readonly List<Transform> _haberler = new();
+
+    internal static void HaberKaydet(AnnouncementPopUp p)
+    {
+        if (p == null) return;
+        var kok = p.transform;
+        foreach (var h in _haberler) if (h != null && h.Pointer == kok.Pointer) return;
+        _haberler.RemoveAll(x => x == null);
+        _haberler.Add(kok);
+        Ornek?.HaberiGeriAl(kok);
+    }
+
+    private static bool Haberde(Component c)
+    {
+        foreach (var h in _haberler) if (h != null && c.transform.IsChildOf(h)) return true;
+        return false;
+    }
+
+    /// <summary>Ekran kaydedilmeden önce boyanmış parça varsa asıl hâline döner.</summary>
+    private void HaberiGeriAl(Transform kok)
+    {
+        _degisenSprite.RemoveAll(x => { if (x.sr == null || !x.sr.transform.IsChildOf(kok)) return false; x.sr.sprite = x.asil; return true; });
+        _degisenRenk.RemoveAll(x => { if (x.sr == null || !x.sr.transform.IsChildOf(kok)) return false; x.sr.color = x.asil; return true; });
+        _degisenYazi.RemoveAll(x => { if (x.t == null || !x.t.transform.IsChildOf(kok)) return false; x.t.color = x.asil; return true; });
+    }
 
     private static bool OyuncuParcasi(Component c)
     {
@@ -520,7 +548,7 @@ public class OzelGunlerDavranis : MonoBehaviour
             }
             string ad = sp0.name;
             bool secici = SeciciParca(ad);
-            if (KirmiziAtlas.Destek && (KirmiziParcalar.Contains(ad) || secici) && !KirmiziAtlas.Boyandi(sr.sprite))
+            if (KirmiziAtlas.Destek && (KirmiziParcalar.Contains(ad) || secici) && !KirmiziAtlas.Boyandi(sr.sprite) && !Haberde(sr))
             {
                 if (!_kirmiziSpriteler.TryGetValue(ad, out var yeni) || yeni == null)
                 {

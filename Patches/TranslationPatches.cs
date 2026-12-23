@@ -54,8 +54,12 @@ internal static class TranslationInitPatch
 {
     public static void Postfix()
     {
-        TranslationHelper.Reset();
-        TranslationHelper.ApplyToCurrentLanguage();
+        try
+        {
+            TranslationHelper.Reset();
+            TranslationHelper.ApplyToCurrentLanguage();
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TranslationInitPatch), ex); }
     }
 }
 
@@ -64,8 +68,12 @@ internal static class TranslationSetLanguagePatch
 {
     public static void Postfix()
     {
-        TranslationHelper.Reset();
-        TranslationHelper.ApplyToCurrentLanguage();
+        try
+        {
+            TranslationHelper.Reset();
+            TranslationHelper.ApplyToCurrentLanguage();
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TranslationSetLanguagePatch), ex); }
     }
 }
 
@@ -75,16 +83,33 @@ internal static class TranslationGetStringPatch
 {
     public static void Prefix()
     {
-        TranslationHelper.ApplyToCurrentLanguage();
+        try
+        {
+            TranslationHelper.ApplyToCurrentLanguage();
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TranslationGetStringPatch), ex); }
     }
 
     public static void Postfix(StringNames id, ref string __result)
     {
-        if (id == StringNames.OtherLanguage)
+        try
         {
-            __result = LanguageLabelHelper.GetOtherLabel();
+            if (id == GuncelSabit.OtherLanguage)
+            {
+                __result = LanguageLabelHelper.GetOtherLabel();
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TranslationGetStringPatch), ex); }
     }
+}
+
+/// <summary>Oyun yeni yazı ekleyince numaralar kayabilir; derlerken yazılan numara yerine adla bulunur.</summary>
+internal static class GuncelSabit
+{
+    public static readonly StringNames OtherLanguage = Bul("OtherLanguage", (StringNames)(-1));
+    public static readonly StringNames NoTranslation = Bul("NoTranslation", (StringNames)0);
+
+    private static StringNames Bul(string ad, StringNames yoksa) => Enum.TryParse<StringNames>(ad, out var v) ? v : yoksa;
 }
 
 internal static class LanguageLabelHelper
@@ -102,19 +127,23 @@ internal static class LanguageLabelHelper
 [HarmonyPatch(typeof(VersionShower), nameof(VersionShower.Start))]
 internal static class VersionShowerPatch
 {
-    private const string PatchTag = " | Türkçe Yama v2.7";
+    private const string PatchTag = " | Türkçe Yama v2.7.1";
 
     public static void Postfix(VersionShower __instance)
     {
-        if (__instance == null || __instance.text == null) return;
-        string s = __instance.text.text;
-        if (string.IsNullOrEmpty(s)) return;
+        try
+        {
+            if (__instance == null || __instance.text == null) return;
+            string s = __instance.text.text;
+            if (string.IsNullOrEmpty(s)) return;
 
-        s = s.Replace("(build num:", "(Derleme:");
-        if (!s.Contains("Türkçe Yama", StringComparison.Ordinal))
-            s += PatchTag;
+            s = s.Replace("(build num:", "(Derleme:");
+            if (!s.Contains("Türkçe Yama", StringComparison.Ordinal))
+                s += PatchTag;
 
-        __instance.text.text = s;
+            __instance.text.text = s;
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(VersionShowerPatch), ex); }
     }
 }
 
@@ -123,30 +152,34 @@ internal static class CreateGameConfirmLanguagePatch
 {
     public static void Postfix(CreateGameOptions __instance)
     {
-        if (__instance == null) return;
-        string target = LanguageLabelHelper.GetOtherLabel();
-        bool istanbul = LanguageLabelHelper.IsIstanbulSelected();
-        foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+        try
         {
-            if (tmp == null || string.IsNullOrEmpty(tmp.text)) continue;
-            string trimmed = tmp.text.Trim();
-            // İstanbul'da sohbet dili arka planda hep English gönderilir; kullanıcıya Türkçe göster.
-            if (istanbul && string.Equals(trimmed, "English", StringComparison.OrdinalIgnoreCase))
+            if (__instance == null) return;
+            string target = LanguageLabelHelper.GetOtherLabel();
+            bool istanbul = LanguageLabelHelper.IsIstanbulSelected();
+            foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
             {
-                tmp.text = "Türkçe";
-                continue;
-            }
-            if (string.Equals(trimmed, "Other", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(trimmed, "Diğer (Türkçe)", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(trimmed, "Türkçe", StringComparison.OrdinalIgnoreCase))
-            {
-                if (tmp.name.IndexOf("Lang", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    string.Equals(trimmed, "Other", StringComparison.OrdinalIgnoreCase))
+                if (tmp == null || string.IsNullOrEmpty(tmp.text)) continue;
+                string trimmed = tmp.text.Trim();
+                // İstanbul'da sohbet dili arka planda hep English gönderilir; kullanıcıya Türkçe göster.
+                if (istanbul && string.Equals(trimmed, "English", StringComparison.OrdinalIgnoreCase))
                 {
-                    tmp.text = target;
+                    tmp.text = "Türkçe";
+                    continue;
+                }
+                if (string.Equals(trimmed, "Other", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(trimmed, "Diğer (Türkçe)", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(trimmed, "Türkçe", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (tmp.name.IndexOf("Lang", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        string.Equals(trimmed, "Other", StringComparison.OrdinalIgnoreCase))
+                    {
+                        tmp.text = target;
+                    }
                 }
             }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(CreateGameConfirmLanguagePatch), ex); }
     }
 }
 
@@ -155,7 +188,11 @@ internal static class MainMenuTranslationPatch
 {
     public static void Postfix()
     {
-        TranslationHelper.ApplyToCurrentLanguage();
+        try
+        {
+            TranslationHelper.ApplyToCurrentLanguage();
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(MainMenuTranslationPatch), ex); }
     }
 }
 
@@ -164,12 +201,16 @@ internal static class TaskAdderTitlePatch
 {
     public static void Postfix(TaskAdderGame __instance)
     {
-        if (__instance == null) return;
-        foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+        try
         {
-            if (tmp != null && tmp.text == "Task Tester 2000")
-                tmp.text = "Görev Test Edici 2000";
+            if (__instance == null) return;
+            foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+            {
+                if (tmp != null && tmp.text == "Task Tester 2000")
+                    tmp.text = "Görev Test Edici 2000";
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(TaskAdderTitlePatch), ex); }
     }
 }
 
@@ -178,12 +219,16 @@ internal static class FriendsListRequestsLabelPatch
 {
     public static void Postfix(FriendsListUI __instance)
     {
-        if (__instance == null) return;
-        foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+        try
         {
-            if (tmp != null && string.Equals(tmp.text?.Trim(), "VIEW REQUESTS", StringComparison.OrdinalIgnoreCase))
-                tmp.text = "İSTEKLERİ GÖRÜNTÜLE";
+            if (__instance == null) return;
+            foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+            {
+                if (tmp != null && string.Equals(tmp.text?.Trim(), "VIEW REQUESTS", StringComparison.OrdinalIgnoreCase))
+                    tmp.text = "İSTEKLERİ GÖRÜNTÜLE";
+            }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(FriendsListRequestsLabelPatch), ex); }
     }
 }
 
@@ -192,35 +237,39 @@ internal static class FindGameMoreInfoLanguagePatch
 {
     public static void Postfix(FindGameMoreInfoPopup __instance)
     {
-        if (__instance == null) return;
-        if (__instance.languageText != null)
+        try
         {
-            string lt = __instance.languageText.text?.Trim();
-            if (string.Equals(lt, "Other", StringComparison.OrdinalIgnoreCase) ||
-                (LanguageLabelHelper.IsIstanbulSelected() && string.Equals(lt, "English", StringComparison.OrdinalIgnoreCase)) ||
-                string.Equals(lt, "Diğer (Türkçe)", StringComparison.OrdinalIgnoreCase))
+            if (__instance == null) return;
+            if (__instance.languageText != null)
             {
-                __instance.languageText.text = LanguageLabelHelper.GetOtherLabel();
-            }
-        }
-
-        foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
-        {
-            if (tmp == null || string.IsNullOrEmpty(tmp.text)) continue;
-            string s = tmp.text;
-            if (s.Length >= 2 && s[s.Length - 1] == 's' && char.IsDigit(s[s.Length - 2]))
-            {
-                bool allDigits = true;
-                for (int i = 0; i < s.Length - 1; i++)
+                string lt = __instance.languageText.text?.Trim();
+                if (string.Equals(lt, "Other", StringComparison.OrdinalIgnoreCase) ||
+                    (LanguageLabelHelper.IsIstanbulSelected() && string.Equals(lt, "English", StringComparison.OrdinalIgnoreCase)) ||
+                    string.Equals(lt, "Diğer (Türkçe)", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (!char.IsDigit(s[i]) && s[i] != '.' && s[i] != ',')
-                    {
-                        allDigits = false;
-                        break;
-                    }
+                    __instance.languageText.text = LanguageLabelHelper.GetOtherLabel();
                 }
-                if (allDigits) tmp.text = s + "n";
+            }
+
+            foreach (var tmp in __instance.GetComponentsInChildren<TextMeshPro>(true))
+            {
+                if (tmp == null || string.IsNullOrEmpty(tmp.text)) continue;
+                string s = tmp.text;
+                if (s.Length >= 2 && s[s.Length - 1] == 's' && char.IsDigit(s[s.Length - 2]))
+                {
+                    bool allDigits = true;
+                    for (int i = 0; i < s.Length - 1; i++)
+                    {
+                        if (!char.IsDigit(s[i]) && s[i] != '.' && s[i] != ',')
+                        {
+                            allDigits = false;
+                            break;
+                        }
+                    }
+                    if (allDigits) tmp.text = s + "n";
+                }
             }
         }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(FindGameMoreInfoLanguagePatch), ex); }
     }
 }

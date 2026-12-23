@@ -180,7 +180,7 @@ Confirm	Onayla
 PlayerColor	Renk
 PlayerHat	Şapka
 PlayerSkin	Kaplama
-PlayerPet	Evcil Hayvanlar
+PlayerPet	Yoldaşlar
 GameSettings	Oyun
 GameRecommendedSettings	Önerilen Ayarlar
 GameCustomSettings	Özel Ayarlar
@@ -412,7 +412,7 @@ CamSouth	Güney
 CamSouthwest	Güneybatı
 CamNorthwest	Kuzeybatı
 LoadingFailed	Yükleme Başarısız:
-PetFailFetchData	Evcil hayvan verisi alınamadı
+PetFailFetchData	Yoldaş verisi alınamadı
 BadResult	KÖTÜ SONUÇ
 More	{0} DAHA
 Processing	İşleniyor
@@ -921,8 +921,8 @@ EmergencyMeeting	ACİL TOPLANTI
 BodyReported	CESET BİLDİRİLDİ
 SkinLabel	KAPLAMALAR
 HatLabel	ŞAPKALAR
-PetStoreHeader	Evcil Hayvanlar
-PetLabel	EVCİL HAYVANLAR
+PetStoreHeader	Yoldaşlar
+PetLabel	YOLDAŞLAR
 AnnouncementLabel	DUYURU
 UploadingLabel	YÜKLENİYOR
 ConnectionLabel	Bağlantı:
@@ -937,11 +937,11 @@ MiraSkinBundle	MIRA HQ Kaplama Paketi
 PolusBundle	Polus Paketi
 PolusSkinBundle	Polus Harita Kaplama Paketi
 AirshipBundle	Airship Paketi
-PetAlien1	Beyinsülügü Evcil Hayvan Paketi
+PetAlien1	Beyinsülügü Yoldaş Paketi
 PetCrewmate	Mini Mürettebat Paketi
-PetAnimal	Hamster Evcil Hayvan Paketi
-PetAlien2	Yatakyengeci Evcil Hayvan Paketi
-PetStickmin	Stickmin Evcil Hayvan Paketi
+PetAnimal	Hamster Yoldaş Paketi
+PetAlien2	Yatakyengeci Yoldaş Paketi
+PetStickmin	Stickmin Yoldaş Paketi
 PrisonerSkin	Mahkum
 Cyborg_RHM	Yeniden Doğmuş Sağ Kol
 CCC_Officer	KAOS ÖNLEME MERKEZİ MÜDÜRÜ
@@ -952,7 +952,7 @@ CleanUp	Temizle
 ProgressLabel	İlerleme:
 TermsOfUseTitle	Kullanım Koşulları
 PPAndToUTitle	Gizlilik Politikası ve Kullanım Koşulları
-ErrorNotAuthenticated	Among Us sunucuları kimliğini doğrulayamadı.\r\n\nÇevrimiçi oynamak için Among Us hesabın olmalı.
+ErrorNotAuthenticated	Among Us sunucuları kimliğini doğrulayamadı.\n\nÇevrimiçi oynamak için Among Us hesabın olmalı.
 ComePlayDiscord	Discord'da Among Us Benimle Oyna!
 ShowAccountSupportID5	Hesap Destek ID'sini Göster
 ShowAccountSupportID4	Göstermek için 4 kez daha bas
@@ -1438,11 +1438,11 @@ Bundle.hats_newyears2018	Yeni Yıl Şapka Paketi 2018
 Bundle.map_airship	Airship Paketi
 Bundle.map_mira	MIRA Paketi
 Bundle.map_polus	Polus Paketi
-Bundle.pet_alien1	Brainslug Evcil Hayvan Paketi
-Bundle.pet_alien2	Bedcrab Evcil Hayvan Paketi
-Bundle.pet_animal	Animal Evcil Hayvan Paketi
-Bundle.pet_crewmate	Mürettebat Evcil Hayvan Paketi
-Bundle.pet_stickmin	Stickmin Evcil Hayvan Paketi
+Bundle.pet_alien1	Brainslug Yoldaş Paketi
+Bundle.pet_alien2	Bedcrab Yoldaş Paketi
+Bundle.pet_animal	Animal Yoldaş Paketi
+Bundle.pet_crewmate	Mürettebat Yoldaş Paketi
+Bundle.pet_stickmin	Stickmin Yoldaş Paketi
 StoreComingSoon	Yakında...
 StartCosmicubeLabel	BAŞLAT
 Bundle.star_bundle	Yıldız Paketi
@@ -1695,11 +1695,11 @@ Cosmetic.hat_w21_candycane_bubble	Baston Şeker - Sakız
 Cosmetic.hat_w21_candycane_chocolate	Baston Şeker - Naneli Çikolata
 Cosmetic.hat_w21_candycane_mint	Baston Şeker - Nane
 Cosmetic.skin_w21_tree	Dalların Ne Kadar Yeşil
-StatsRoleWins	{0} Rol Zaferleri:\t
-StatsEngineerVents	Mühendis Havalandırmaları:\t
-StatsScientistChargesGained	Bilim İnsanı Şarj Kazanımları:\t
-StatsGuardianAngelCrewmatesProtected	Koruyucu Melek Tarafından Başarıyla Korunan Mürettebat:\t
-StatsShapeshifterShiftedKills	Şekil Değiştirici Şekil Değiştirirken Öldürmeleri:\t
+StatsRoleWins	{0} Rol Zaferleri:	
+StatsEngineerVents	Mühendis Havalandırmaları:	
+StatsScientistChargesGained	Bilim İnsanı Şarj Kazanımları:	
+StatsGuardianAngelCrewmatesProtected	Koruyucu Melek Tarafından Başarıyla Korunan Mürettebat:	
+StatsShapeshifterShiftedKills	Şekil Değiştirici Şekil Değiştirirken Öldürmeleri:	
 QCOnlyInfo	Oynarken sadece Hızlı Sohbet kullanabileceksin ve sadece diğer Hızlı Sohbet kullanıcılarıyla oynayacaksın.
 FreeChatInfo	Oynarken Serbest Sohbet ve Hızlı Sohbet kullanabileceksin ve sadece diğer Serbest Sohbet kullanıcılarıyla oynayacaksın.
 FreeChatWarning	Serbest Sohbet'i kullanmak için giriş yapmalısın. Reşit olmayan bir hesapla giriş yaptıysan, Serbest Sohbet'i etkinleştirmek için Hesap sekmesine gidip veliden izin alman gerekir.
@@ -1846,7 +1846,7 @@ FriendListUnavailable	Arkadaş Listesi Kullanılamıyor
 ErrorSanction	{0} nedeniyle, hesabın {1} yasaklandı.
 SanctionDuration	{0} tarihine kadar
 SanctionPermanent	kalıcı olarak
-SanctionConduct	\r\nLütfen davranışlarını düşünmek ve <link="https://www.innersloth.com/code-of-conduct/">Davranış Kurallarımızı</link> hatırlamak için bu süreyi değerlendir!
+SanctionConduct	\nLütfen davranışlarını düşünmek ve <link="https://www.innersloth.com/code-of-conduct/">Davranış Kurallarımızı</link> hatırlamak için bu süreyi değerlendir!
 SanctionSexualMisconduct	cinsel içerikli uygunsuz davranışlarda bulunmak
 SanctionDoxing	kişisel bilgileri paylaşmak veya paylaşmakla tehdit etmek (doxing)
 SanctionIllegalActivity	yasa dışı faaliyetleri teşvik etmek veya bunlara katılmak
@@ -1952,7 +1952,7 @@ RuleTwoCrewmatesTitle	İyi saklan
 RuleThreeCrewmatesTitle	Son Saklanma
 RuleOneImpostorTitle	Hızlı öldür
 RuleTwoImpostorTitle	Av
-PetAction	EVCİL HAYVANINI SEV
+PetAction	YOLDAŞINI SEV
 EscapeTime	Saklanma Süresi
 FinalEscapeTime	Son Saklanma Süresi
 UseFlashlight	El Feneri Modu
@@ -2064,14 +2064,14 @@ Cosmetic.skin_Astronaut-Cyanskin	Astronot - Açık Mavi
 Cosmetic.skin_Astronaut-Orangeskin	Astronot - Turuncu
 HauntAbilityName	İzle
 RestorePurchases	Satın Alımları Geri Yükle
-StatsHidenSeekGamesCrewmateSurvived	Saklambaç Hayatta Kalınan Oyunlar:\t
-StatsHidenSeekTimesVented	Saklambaçta Kullanılan Havalandırmalar:\t
-StatsTimesPettedPet	Evcil Hayvan Aksiyonları:\t
+StatsHidenSeekGamesCrewmateSurvived	Saklambaç Hayatta Kalınan Oyunlar:	
+StatsHidenSeekTimesVented	Saklambaçta Kullanılan Havalandırmalar:	
+StatsTimesPettedPet	Yoldaş Aksiyonları:	
 StatsImpostorKills_HideAndSeek	Saklambaç Katil Öldürmeleri:	
-StatsFastestCrewmateWin_HideAndSeek	Saklambaç En Hızlı Mürettebat Zaferi:\t
+StatsFastestCrewmateWin_HideAndSeek	Saklambaç En Hızlı Mürettebat Zaferi:	
 StatsFastestImpostorWin_HideAndSeek	Saklambaç En Hızlı Katil Zaferi:	
 StatsHideAndSeekImpostorVictory	Saklambaç Katil Zaferleri:	
-StatsHideAndSeekCrewmateVictory	Saklambaç Mürettebat Zaferleri:\t
+StatsHideAndSeekCrewmateVictory	Saklambaç Mürettebat Zaferleri:	
 SeekButton	Ara
 ScrollList	Kaydırma Listesi
 ScrollNews	Haberleri Kaydır
@@ -2719,15 +2719,15 @@ DetectiveNotesEmpty	Bir cinayet işlenir işlenmez soruşturmaya başlayabilirim
 DetectiveNearLocation	{0} yakınında
 RolesHelp_Detective_01	Dedektif, cinayetleri çözmede usta olan bir Mürettebattır! Notları ile her cinayet hakkında önemli bilgileri kaydedebilir.
 RolesHelp_Detective_02	Dedektif daha sonra diğer Mürettebatı, cinayet anında nerede olduklarını öğrenmek için sorgulayabilir. Noktaları birleştir ve katili bul!
-StatsDetectiveQuestioned	Sorgulanan Mürettebat:\t
-StatsDetectiveCasesFilled	Tamamlanan Notlar:\t
+StatsDetectiveQuestioned	Sorgulanan Mürettebat:	
+StatsDetectiveCasesFilled	Tamamlanan Notlar:	
 DetectiveSuspectLimit	Vaka Başına Şüpheli Sayısı
 ViperRole	Engerek
 ViperBlurb	Cesetleri eritmek için öldür
 ViperBlurbMed	Asit kurbanları yavaşça eritir.
 ViperDissolveTime	Erime Süresi
 ViperAbility	ASİT
-StatsViperBodiesDissolved	Tamamen Eritilen Cesetler:\t
+StatsViperBodiesDissolved	Tamamen Eritilen Cesetler:	
 RolesHelp_Viper_01	Engerek, Mürettebatı öldürmek için ölümcül bir asit kullanır. Cesetler tamamen kaybolmadan önce üç aşamada yavaşça erir.
 RolesHelp_Viper_02	Zeki bir Engerek, öldürdüğü kimsenin asla bulunmamasını sağlar. Sabotajları kendi lehine en iyi şekilde kullan!
 QCWhereWasDead	{0} nerede öldürüldü?

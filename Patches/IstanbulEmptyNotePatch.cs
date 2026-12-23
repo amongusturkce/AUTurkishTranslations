@@ -95,8 +95,12 @@ internal static class FindAGameHandleListPatch
     public static void Postfix(FindAGameManager __instance,
         HttpMatchmakerManager.FindGamesListFilteredResponse response)
     {
-        int count = response?.Games?.Count ?? 0;
-        IstanbulEmptyNote.OnList(__instance, count);
+        try
+        {
+            int count = response?.Games?.Count ?? 0;
+            IstanbulEmptyNote.OnList(__instance, count);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(FindAGameHandleListPatch), ex); }
     }
 }
 
@@ -106,8 +110,12 @@ internal static class FindAGameUpdatePatch
     private static float _next;
     public static void Postfix(FindAGameManager __instance)
     {
-        if (Time.unscaledTime < _next) return;
-        _next = Time.unscaledTime + 0.15f;
-        IstanbulEmptyNote.Refresh(__instance);
+        try
+        {
+            if (Time.unscaledTime < _next) return;
+            _next = Time.unscaledTime + 0.15f;
+            IstanbulEmptyNote.Refresh(__instance);
+        }
+        catch (System.Exception ex) { Guvenli.Hata(nameof(FindAGameUpdatePatch), ex); }
     }
 }
